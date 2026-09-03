@@ -1,10 +1,14 @@
-webpack/*
-dist
-src/config.js
+// Router utils that are mainly vendor code
+app/lib/react-router/emotion-stream.js
+app/lib/react-router/recursiveFlatRoutes.js
 
-src/utils/plugins
-plugins-off
-plugins.off
+// new build output destination
+build
+
+// keep ignoring old build output until not using other branches
 tmp
-!tmp/.gitkeep
-codeshifts
+
+// React-router types files
+.react-router
+
+router-migration-guides
