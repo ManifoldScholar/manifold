@@ -25,13 +25,18 @@ jobs:
     steps:
       - id: tags
         run: |
+          semver="${{ inputs.semver }}"
           {
             echo 'tags<<TAGS_EOF'
             for channel in ${{ inputs.channel_tags }}; do
               echo "type=raw,value=$channel"
             done
-            if [[ -n "${{ inputs.semver }}" ]]; then
-              echo "type=raw,value=${{ inputs.semver }}"
+            if [[ -n "$semver" ]]; then
+              echo "type=raw,value=$semver"
+              if [[ "$semver" =~ ^([0-9]+)\.([0-9]+)\.[0-9]+$ ]]; then
+                echo "type=raw,value=${BASH_REMATCH[1]}"
+                echo "type=raw,value=${BASH_REMATCH[1]}.${BASH_REMATCH[2]}"
+              fi
             fi
             echo "type=sha"
             echo TAGS_EOF
