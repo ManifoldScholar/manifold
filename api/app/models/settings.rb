@@ -80,7 +80,7 @@ class Settings < ApplicationRecord
         display_name: auth.display_name,
         url: "#{Rails.application.config.manifold.api_url}/auth/#{auth.provider_name}/redirect"
       }
-    end
+    end.compact
   end
 
   def default_identity_provider
