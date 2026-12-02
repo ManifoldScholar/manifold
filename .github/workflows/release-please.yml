@@ -20,9 +20,10 @@ jobs:
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
+      version: ${{ steps.release.outputs.version }}
     steps:
       - if: github.ref_name == 'beta'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -139,3 +140,23 @@ jobs:
       channel_tags: ${{ needs.plan.outputs.channel_tags }}
       semver: ${{ needs.plan.outputs.semver }}
     secrets: inherit
+
+  promote-release:
+    needs: release
+    # Stable main releases only (does not have a '-')
+    if: ${{ needs.release.outputs.release_created == 'true' && github.ref_name == 'main' && !contains(needs.release.outputs.version, '-') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Reset release branch to the stable release commit
+        run: git push --force origin HEAD:refs/heads/release
+      - name: Trigger Manifold version update in related repos
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >-
+          gh workflow run update-manifold-version.yml
+          --repo "${{ github.repository }}"
+          -f version="${{ needs.release.outputs.version }}"
