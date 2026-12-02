@@ -38,10 +38,12 @@ export default function LibraryHeader() {
     matchType: "link",
     args: [page.attributes.slug]
   });
-  const links = () => {
+  const libraryLinks = () => {
     const routes = navigation.frontend(authentication, settings);
 
     const projectsLink = routes.find(l => l.route === "frontendProjects");
+
+    if (!projectsLink) return routes;
 
     if (settings.attributes.calculated?.hasProjectCollections) {
       projectsLink.dropdownContent = (
@@ -57,14 +59,20 @@ export default function LibraryHeader() {
     );
     routesWithDropdown.splice(1, 0, projectsLink);
 
+    return routesWithDropdown;
+  };
+
+  const links = () => {
+    const routes = libraryLinks();
+
     if (!pages) {
-      return routesWithDropdown;
+      return routes;
     }
 
     const pageLinks = pages
       .filter(page => page.attributes.showInHeader && !page.attributes.hidden)
       .map(pageToLinkAttrs);
-    return [...routesWithDropdown, ...pageLinks];
+    return [...routes, ...pageLinks];
   };
 
   const { libraryDisabled, homeRedirectUrl } = settings.attributes.general;
