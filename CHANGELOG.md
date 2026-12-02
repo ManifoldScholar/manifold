@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.0.0-rc.5](https://github.com/ManifoldScholar/manifold/compare/10.0.0-rc.4...10.0.0-rc.5) (2026-12-02)
+
+
+### Bug Fixes
+
+* **header:** guard projects link when library is disabled ([146d0c3](https://github.com/ManifoldScholar/manifold/commit/146d0c3bf74b619c833795342f63cab354182f0f))
+
 ## [10.0.0-rc.4](https://github.com/ManifoldScholar/manifold/compare/10.0.0-rc.3...10.0.0-rc.4) (2026-11-24)
 
 
