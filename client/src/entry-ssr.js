@@ -22,7 +22,11 @@ import createEmotionServer from "@emotion/server/create-instance";
 import createCache from "@emotion/cache";
 import { createServerFetchDataContext } from "hooks/api/contexts/InternalContext";
 import { setStoreGetter } from "helpers/ssrRequestContext";
-import { createStaticHandler, createStaticRouter } from "react-router";
+import {
+  createStaticHandler,
+  createStaticRouter,
+  isRouteErrorResponse
+} from "react-router";
 import createRouter from "./routes/createRouter";
 import { setStore } from "store/storeInstance";
 
@@ -42,6 +46,15 @@ const respondWithRedirect = (res, redirectLocation) => {
     "Content-Length": "0"
   });
   res.end();
+};
+
+const logRequestError = (stage, error, req) => {
+  ch.error(`SSR ${stage} failed: ${req.method} ${req.originalUrl || req.url}`);
+  if (error instanceof Response) {
+    console.error(`Thrown Response with status ${error.status}`);
+  } else {
+    console.error(error);
+  }
 };
 
 const renderComponentToBody = (component, stats, store, options = {}) => {
@@ -101,6 +114,23 @@ const render = async (req, res, store) => {
     return respondWithRedirect(res, redirectUrl);
   }
 
+  // React Router captures loader and route errors instead of throwing them,
+  // so log them here.
+  if (!(context instanceof Response) && context.errors) {
+    Object.entries(context.errors).forEach(([routeId, error]) => {
+      if (isRouteErrorResponse(error)) {
+        if (error.status === 404) return;
+        ch.error(
+          `SSR loader (route ${routeId}) returned ${error.status} ${
+            error.statusText
+          }: ${req.method} ${req.originalUrl || req.url}`
+        );
+      } else {
+        logRequestError(`loader (route ${routeId})`, error, req);
+      }
+    });
+  }
+
   // Create static router with the context
   const staticRouter = createStaticRouter(routes, context);
 
@@ -153,7 +183,7 @@ const render = async (req, res, store) => {
     }
 
     isError = true;
-    ch.error("Server-side render failed in server-react.js");
+    logRequestError("render", renderError, req);
     const errorComponent = exceptionRenderer(renderError);
     renderString = fatalErrorOutput(errorComponent, store);
   } finally {
@@ -244,15 +274,26 @@ const requestHandler = (req, res) => {
     // 1. Run manifold bootstrap
     // 2. Fetch any data, as the user
     // 3. Send the response to the user
+    const renderSafely = () => {
+      render(req, res, store).catch(error => {
+        logRequestError("request", error, req);
+        if (!res.headersSent) {
+          res.statusCode = 500;
+          res.setHeader("Content-Type", "text/plain");
+          res.end("Internal Server Error");
+        }
+      });
+    };
+
     /* eslint-disable max-len */
     performBootstrap(req, res, store).then(
       () => {
         ch.plain("App bootstrapped");
-        render(req, res, store);
+        renderSafely();
       },
-      () => {
-        ch.error("App bootstrap failed", "rain_cloud");
-        render(req, res, store);
+      error => {
+        logRequestError("bootstrap", error, req);
+        renderSafely();
       }
     );
   });
