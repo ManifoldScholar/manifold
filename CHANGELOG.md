@@ -1,5 +1,14 @@
 # Changelog
 
+## [10.0.1](https://github.com/ManifoldScholar/manifold/compare/10.0.0...10.0.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** remove nil identity providers from settings payload ([eee0e7a](https://github.com/ManifoldScholar/manifold/commit/eee0e7ae4c44ec81769633555bc992387ebf767f))
+* fix ProjectExportations::Perform autoinjected kwargs being overwritten ([049dcc4](https://github.com/ManifoldScholar/manifold/commit/049dcc45bc142b7a7cc18037613eecc4c034bb69))
+* fix render loop when joining a reading group ([754c4bc](https://github.com/ManifoldScholar/manifold/commit/754c4bcac4b71600fd79bb29b8b3064dd3656af3))
+
 ## [10.0.0](https://github.com/ManifoldScholar/manifold/compare/9.2.11...10.0.0) (2026-12-02)
 
 
