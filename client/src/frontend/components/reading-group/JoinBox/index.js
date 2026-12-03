@@ -1,8 +1,8 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { UIDConsumer } from "react-uid";
 import { useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { useCurrentUser } from "hooks";
 import withConfirmation from "hoc/withConfirmation";
 import { readingGroupsAPI, readingGroupMembershipsAPI, requests } from "api";
@@ -19,8 +19,10 @@ function JoinBox({ readingGroup, onJoin, confirm }) {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const location = useLocation();
+  const [, setSearchParams] = useSearchParams();
   const currentUser = useCurrentUser();
   const [code, setCode] = useState("");
+  const handledJoinCode = useRef(null);
 
   const messages = t("messages.reading_group.join", {
     name: readingGroup,
@@ -32,6 +34,19 @@ function JoinBox({ readingGroup, onJoin, confirm }) {
     const message = messages.join_failure_message;
     confirm(heading, message);
   }, [messages, confirm]);
+
+  // Removes the invitation code from the URL so the join prompt does not
+  // reappear on remount or reload.
+  const clearJoinParam = useCallback(() => {
+    setSearchParams(
+      prev => {
+        const next = new URLSearchParams(prev);
+        next.delete("join");
+        return next;
+      },
+      { replace: true }
+    );
+  }, [setSearchParams]);
 
   const doJoin = useCallback(
     readingGroupData => {
@@ -46,10 +61,11 @@ function JoinBox({ readingGroup, onJoin, confirm }) {
       const result = dispatch(fetch);
       result.promise.then(theResult => {
         setCode("");
+        clearJoinParam();
         onJoin(theResult);
       }, handleFailure);
     },
-    [currentUser, dispatch, onJoin, handleFailure]
+    [currentUser, dispatch, onJoin, handleFailure, clearJoinParam]
   );
 
   const openConfirmation = useCallback(
@@ -77,27 +93,34 @@ function JoinBox({ readingGroup, onJoin, confirm }) {
 
   useEffect(() => {
     const query = queryString.parse(location.search);
-    if (has(query, "join")) {
-      const joinCode = query.join;
-      setCode(joinCode);
-      // Fetch group immediately with the code from query
-      const fetch = request(
-        readingGroupsAPI.show(joinCode),
-        requests.feReadingGroupsLookup,
-        { suppressErrors: true }
-      );
-      const result = dispatch(fetch);
-      result.promise.then(
-        response => {
-          setTimeout(() => {
-            openConfirmation(response.data);
-          }, 0);
-        },
-        () => {
-          openNotFound();
-        }
-      );
+    if (!has(query, "join")) {
+      return;
     }
+    const joinCode = query.join;
+    // The callbacks in the dependency array change identity on every render,
+    // so this ref ensures each join code from the URL is looked up only once.
+    if (handledJoinCode.current === joinCode) {
+      return;
+    }
+    handledJoinCode.current = joinCode;
+    setCode(joinCode);
+    // Fetch group immediately with the code from query
+    const fetch = request(
+      readingGroupsAPI.show(joinCode),
+      requests.feReadingGroupsLookup,
+      { suppressErrors: true }
+    );
+    const result = dispatch(fetch);
+    result.promise.then(
+      response => {
+        setTimeout(() => {
+          openConfirmation(response.data);
+        }, 0);
+      },
+      () => {
+        openNotFound();
+      }
+    );
   }, [location.search, dispatch, openConfirmation, openNotFound]);
 
   const updateCode = event => {
