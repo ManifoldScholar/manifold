@@ -100,6 +100,12 @@ RSpec.describe "External auth (OIDC / SAML) callback", type: :request do
     let(:provider) { "saml" }
 
     it_behaves_like "an external auth callback"
+
+    it "accepts the cross-origin POST from the IdP's HTTP-POST binding" do
+      post "/auth/#{provider}/callback", headers: { "HTTP_ORIGIN" => "https://idp.example.com" }
+
+      expect(response).to have_http_status(:redirect)
+    end
   end
 
   # Regression: the deep-linking branch must not intercept resource-link launches.
