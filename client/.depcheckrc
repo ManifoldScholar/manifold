@@ -17,7 +17,7 @@ ignores: [
 
   # devDependencies
 
-  # used by yarn scripts
+  # used by package.json scripts
   "@babel/register",
   "rimraf",
 

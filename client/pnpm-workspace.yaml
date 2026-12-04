@@ -1,0 +1,18 @@
+# Supply-chain settings, carried over from the former .yarnrc.yml.
+
+# Don't install versions published less than 3 days ago (in minutes).
+minimumReleaseAge: 4320
+
+overrides:
+  shell-quote: "^1.12.0"
+  swagger-ui>react: "18.3.1"
+  swagger-ui>react-dom: "18.3.1"
+
+# Install scripts stay off, as they were under Yarn.
+allowBuilds:
+  "@scarf/scarf": false
+  "@tree-sitter-grammars/tree-sitter-yaml": false
+  core-js: false
+  core-js-pure: false
+  tree-sitter: false
+  tree-sitter-json: false
