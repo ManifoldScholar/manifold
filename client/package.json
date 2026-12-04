@@ -20,10 +20,10 @@
     "watch": "BUILD_IN=tmp/client/ npm-run-all clean _watch:banner --parallel _watch:ssr _watch:browser _build:ssr:rescue _serve:ssr:rescue",
     "fix": "pnpm fix:js",
     "lint": "pnpm lint:js",
-    "fix:js": "./script/lint-javascript --fix",
-    "fix:js:force": "./script/lint-javascript --no-ignore --fix",
+    "fix:js": "pnpm lint:js --fix",
+    "fix:js:force": "pnpm lint:js --fix --no-ignore",
     "fix:staged": "pnpm lint-staged",
-    "lint:js": "./script/lint-javascript",
+    "lint:js": "eslint --color --max-warnings=0 --cache --cache-location=tmp/.eslint-cache-full .",
     "depcheck": "depcheck",
     "_build": "npm-run-all clean --parallel _build:browser _build:ssr",
     "_build:browser": "IS_BUILD=true node --max_old_space_size=4096 -r @babel/register node_modules/webpack/bin/webpack.js --color --mode production --config ./webpack/config/browser-prd.config.js",
@@ -40,8 +40,7 @@
     "_wait:builds": "node script/wait.js --name=\"SSR\" --base=${BUILD_IN:-}dist/manifold/ --on=ssr/manifold-client-ssr-rescue.js,ssr/manifold-client-ssr.js,manifest.json"
   },
   "lint-staged": {
-    "*.js": "pnpm fix",
-    "*.scss": "pnpm fix"
+    "*.js": "eslint --fix --max-warnings=0"
   },
   "dependencies": {
     "@atlaskit/pragmatic-drag-and-drop": "^1.7.4",
