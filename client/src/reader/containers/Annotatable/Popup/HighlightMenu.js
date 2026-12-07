@@ -7,7 +7,9 @@ function HighlightMenu({
   actions,
   visible,
   clearSelection,
-  activeAnnotation
+  activeAnnotation,
+  activeEvent,
+  annotationHref
 }) {
   const { menus, activeMenu, handleKeyDown } = useAnnotationMenu({
     menuArray: ["main"],
@@ -24,6 +26,8 @@ function HighlightMenu({
       actions={actions}
       onKeyDown={handleKeyDown}
       activeAnnotation={activeAnnotation}
+      annotationIds={activeEvent?.annotationIds}
+      annotationHref={annotationHref}
     />
   );
 }
@@ -34,7 +38,9 @@ HighlightMenu.propTypes = {
   actions: PropTypes.object.isRequired,
   direction: PropTypes.oneOf(["up", "down"]),
   visible: PropTypes.bool,
-  activeAnnotation: PropTypes.object
+  activeAnnotation: PropTypes.object,
+  activeEvent: PropTypes.object,
+  annotationHref: PropTypes.string
 };
 
 export default HighlightMenu;
