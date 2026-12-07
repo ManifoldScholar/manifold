@@ -61,6 +61,7 @@ module V1
           typed_attribute :purchase_price, Types::Float.optional.meta(read_only: true)
           typed_attribute :purchase_call_to_action, Types::String.optional
           typed_attribute :description_formatted, Types::String.meta(read_only: true)
+          typed_attribute :description_plaintext, Types::String.optional.meta(read_only: true)
           typed_attribute :resource_kinds, Types::Array.of(Types::String).meta(read_only: true)
           typed_attribute :dark_mode, Types::Bool
           typed_attribute :image_credits, Types::String.optional
