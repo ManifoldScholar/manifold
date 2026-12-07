@@ -76,6 +76,12 @@ RSpec.describe V1::ProjectSerializer do
         hash = subject.serializable_hash
         expect(hash[:data][:attributes].keys).to include(*expected_attributes)
       end
+
+      it "includes a plaintext description for social cards" do
+        object.update!(description: "Some **bold** <em>text</em>")
+        hash = described_class.new(object.reload, params: { full: true }).serializable_hash
+        expect(hash[:data][:attributes][:descriptionPlaintext]).to eq("Some bold text")
+      end
     end
 
     context "when params includes a authorized_user" do
