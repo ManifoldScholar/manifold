@@ -13,6 +13,11 @@ RSpec.describe Page, type: :model do
     expect(page.slug).to eq("my-page")
   end
 
+  it "uses a pending slug over the title when created" do
+    page = FactoryBot.create(:page, title: "My Page", nav_title: nil, slug: nil, pending_slug: "custom-slug")
+    expect(page.reload.slug).to eq("custom-slug")
+  end
+
   context "when external page" do
     it "is invalid without an external_link" do
       page = FactoryBot.build(:page, is_external_link: true, external_link: nil)
