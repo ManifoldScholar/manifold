@@ -1597,6 +1597,14 @@ const routes = [
             }
           },
           {
+            element: <Settings.Diagnostics />,
+            path: "diagnostics",
+            handle: {
+              name: "backendSettingsDiagnostics",
+              helper: () => "/backend/settings/diagnostics"
+            }
+          },
+          {
             element: <Settings.Properties />,
             path: "properties",
             handle: {

@@ -609,6 +609,12 @@ class Navigation {
         route: "backendSettingsExportTargets",
         entity: "exportTarget",
         ability: "update"
+      },
+      {
+        label: "titles.diagnostics",
+        route: "backendSettingsDiagnostics",
+        entity: "settings",
+        ability: "update"
       }
     ];
   });
