@@ -1,15 +1,14 @@
-import React, { forwardRef, useRef } from "react";
+import React, { forwardRef, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Transforms, Editor, Element as SlateElement } from "slate";
 import { useSlate, ReactEditor } from "slate-react";
 import Modal from "./insert/Modal";
 import InsertIframeForm from "./insert/IframeForm";
-import { useConfirmation } from "hooks";
 import Utility from "global/components/utility";
 import Tooltip from "global/components/atomic/Tooltip";
 import TooltipContent from "./TooltipContent";
 import { hotkeys } from "./TooltipContent/content";
-import { insertModalHandlers } from "./utils";
+import { closeAndRestoreEditor } from "./utils";
 import { insertIframe } from "../../../utils/slate/transforms";
 import { isElementActive } from "../../../utils/slate/getters";
 import * as Styled from "./styles";
@@ -17,7 +16,7 @@ import * as Styled from "./styles";
 const IframeButton = ({ icon, size, ...rest }, ref) => {
   const editor = useSlate();
   const { selection } = editor ?? {};
-  const { confirm, confirmation } = useConfirmation();
+  const [modal, setModal] = useState(null);
   const urlRef = useRef(null);
   const titleRef = useRef(null);
   const { t } = useTranslation();
@@ -50,17 +49,16 @@ const IframeButton = ({ icon, size, ...rest }, ref) => {
 
     const heading = t("editor.forms.iframe_insert_heading");
     const form = <InsertIframeForm urlRef={urlRef} titleRef={titleRef} />;
-    const modalHandlers = insertModalHandlers(editor, selection);
-    if (confirm)
-      confirm({
-        heading,
-        icon,
-        form,
-        callback: modalHandlers.resolveWith(addIframe),
-        closeCallback: modalHandlers.closeCallback,
-        onDeactivate: modalHandlers.onDeactivate,
-        resolveLabel: t("actions.add")
-      });
+    const close = closeAndRestoreEditor(editor, selection, () =>
+      setModal(null)
+    );
+    setModal({
+      heading,
+      form,
+      onSubmit: () => addIframe(close),
+      onClose: close,
+      resolveLabel: t("actions.add")
+    });
   };
 
   const updateIframeData = e => {
@@ -92,21 +90,17 @@ const IframeButton = ({ icon, size, ...rest }, ref) => {
       />
     );
 
-    const modalHandlers = insertModalHandlers(editor, selection);
+    const close = closeAndRestoreEditor(editor, selection, () =>
+      setModal(null)
+    );
 
-    if (confirm)
-      confirm({
-        heading,
-        icon,
-        form,
-
-        callback: modalHandlers.resolveWith(updateIframe(attrs)),
-
-        closeCallback: modalHandlers.closeCallback,
-
-        onDeactivate: modalHandlers.onDeactivate,
-        resolveLabel: t("actions.add")
-      });
+    setModal({
+      heading,
+      form,
+      onSubmit: () => updateIframe(attrs)(close),
+      onClose: close,
+      resolveLabel: t("actions.add")
+    });
   };
 
   const [activeIframe] = isElementActive(editor, "iframe");
@@ -139,7 +133,7 @@ const IframeButton = ({ icon, size, ...rest }, ref) => {
         >
           {icon && <Utility.IconComposer icon={icon} size={size} />}
         </Styled.Button>
-        {confirmation && <Modal {...confirmation} />}
+        {modal && <Modal icon={icon} {...modal} />}
       </div>
     </Tooltip>
   );

@@ -2,17 +2,18 @@ import styled from "@emotion/styled";
 import {
   buttonUnstyled,
   defaultHoverStyle,
-  utilityPrimary,
-  fluidScale
+  utilityPrimary
 } from "theme/styles/mixins";
 import Utility from "global/components/utility";
-import Dialog from "global/components/dialog";
+import DrawerDialog from "./DrawerDialog";
 
-export const Form = styled.form`
+export const Fields = styled.div`
   > * + * {
     margin-block-start: 50px;
   }
 `;
+
+export const Form = styled.form``;
 
 export const CloseButton = styled.button`
   ${buttonUnstyled}
@@ -81,14 +82,12 @@ export const ModalBody = styled.div`
   width: 100%;
 `;
 
-export const Modal = styled(Dialog.Wrapper)`
-  max-width: 600px;
-  padding-block: ${fluidScale("50px", "30px")};
-  padding-inline: ${fluidScale("60px", "40px")};
-`;
-
 export const ButtonGroup = styled.div`
   display: flex;
   gap: 24px;
   margin-top: 64px;
+`;
+
+export const Dialog = styled(DrawerDialog)`
+  padding-block: 40px;
 `;

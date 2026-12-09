@@ -9,7 +9,7 @@ import * as Styled from "./styles";
 
 export default function BrowseModal(props) {
   const { icon, addLabel, closeModal, onSelect, format } = props;
-  const uid = useId();
+  const headingId = useId();
   const { t } = useTranslation();
 
   const [active, setActive] = useState(null);
@@ -38,22 +38,14 @@ export default function BrowseModal(props) {
   });
 
   return loaded ? (
-    <Styled.Modal
-      showCloseButton={false}
-      closeOnOverlayClick={false}
-      labelledBy={t("editor.forms.labelled_by_uid", { uid })}
-      describedBy={t("editor.forms.described_by_uid", { uid })}
-      onEsc={onCancel}
-    >
+    <Styled.Dialog onClose={closeModal} labelledBy={headingId} maxWidth={1000}>
       <Styled.Content>
         <Styled.ModalHeader className="dialog__header">
           <Styled.Heading>
             <Styled.HeaderIcon icon={icon} size={32} />
-            <h2 id={t("editor.forms.labelled_by_uid", { uid })}>
-              Browse Assets
-            </h2>
+            <h2 id={headingId}>Browse Assets</h2>
           </Styled.Heading>
-          <Styled.CloseButton onClick={onCancel} tabIndex={0}>
+          <Styled.CloseButton type="button" onClick={onCancel} tabIndex={0}>
             <Styled.CloseText>{t("actions.close")}</Styled.CloseText>
             <Styled.CloseIcon icon="close24" size={24} />
           </Styled.CloseButton>
@@ -68,6 +60,7 @@ export default function BrowseModal(props) {
         />
         <Styled.ButtonGroup>
           <Button
+            type="button"
             onClick={onAdd}
             data-id="accept"
             label={addLabel}
@@ -76,6 +69,7 @@ export default function BrowseModal(props) {
             background="outline-accent"
           />
           <Button
+            type="button"
             onClick={onCancel}
             data-id="reject"
             label={t("actions.cancel")}
@@ -84,6 +78,6 @@ export default function BrowseModal(props) {
           />
         </Styled.ButtonGroup>
       </Styled.Content>
-    </Styled.Modal>
+    </Styled.Dialog>
   ) : null;
 }
