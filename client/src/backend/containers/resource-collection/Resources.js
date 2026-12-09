@@ -2,7 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOutletContext } from "react-router-dom";
 import { resourceCollectionsAPI, projectsAPI } from "api";
-import { useListQueryParams, useFetch, useApiCallback } from "hooks";
+import {
+  useListQueryParams,
+  useFetch,
+  useApiCallback,
+  useNotification
+} from "hooks";
 import EntitiesList, {
   Search,
   ResourceRow
@@ -35,7 +40,17 @@ function ResourceCollectionResourcesContainer({
   });
 
   const addResource = useApiCallback(resourceCollectionsAPI.addResource);
-  const removeResource = useApiCallback(resourceCollectionsAPI.removeResource);
+  const removeResource = useApiCallback(
+    resourceCollectionsAPI.removeResource,
+    { suppressErrors: true } // supress 404 when removing a non-member
+  );
+
+  const notifyRemoveError = useNotification(() => ({
+    id: "RESOURCE_COLLECTION_REMOVE_RESOURCE_ERROR",
+    level: 2,
+    heading: t("resource_collections.remove_resource_error"),
+    expiration: 5000
+  }));
 
   // Track membership locally so each switch reflects its own request, however
   // quickly several are toggled.
@@ -78,9 +93,18 @@ function ResourceCollectionResourcesContainer({
       } else {
         await addResource(resourceCollection.id, resource.id);
       }
-    } catch {
-      setMembership(resource.id, isInCollection);
-      return;
+    } catch (error) {
+      // keep the optimistic update if desired state is already applied
+      const alreadyApplied = isInCollection
+        ? error?.status === 404
+        : error?.status === 409;
+
+      if (!alreadyApplied) {
+        setMembership(resource.id, isInCollection);
+        // Remove errors are suppressed globally, so report them here.
+        if (isInCollection) notifyRemoveError();
+        return;
+      }
     }
 
     changedRef.current = true;
