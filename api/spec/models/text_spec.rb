@@ -205,6 +205,36 @@ RSpec.describe Text, type: :model do
     subject { FactoryBot.create :text }
   end
 
+  describe "its text added event" do
+    let(:project) { FactoryBot.create(:project) }
+    let(:events) { Event.where(event_type: EventType[:text_added]) }
+
+    it "is created when the text is created in a project" do
+      expect do
+        perform_enqueued_jobs { FactoryBot.create(:text, project: project) }
+      end.to change(events, :count).by(1)
+    end
+
+    it "is not recreated when the text is updated after the event was deleted" do
+      text = perform_enqueued_jobs { FactoryBot.create(:text, project: project) }
+      events.where(subject: text).destroy_all
+
+      expect do
+        perform_enqueued_jobs { text.update!(description: "A new description") }
+      end.not_to change(events, :count)
+    end
+
+    it "is created when the text moves to another project" do
+      text = perform_enqueued_jobs { FactoryBot.create(:text, project: project) }
+      events.where(subject: text).destroy_all
+      other_project = FactoryBot.create(:project)
+
+      expect do
+        perform_enqueued_jobs { text.update!(project: other_project) }
+      end.to change(events.where(project: other_project), :count).by(1)
+    end
+  end
+
   it_behaves_like "a model with formatted attributes"
 
   it_behaves_like "a collectable"
