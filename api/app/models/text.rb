@@ -131,7 +131,7 @@ class Text < ApplicationRecord
 
   classy_enum_attr :license, class_name: "License", allow_nil: true
 
-  after_commit :trigger_text_added_event, on: [:create, :update]
+  after_commit :trigger_text_added_event, on: [:create, :update], if: -> { saved_change_to_project_id? }
   after_commit :inject_global_stylesheet, on: :create
 
   multisearches! :description, secondary_from: :description_plaintext
