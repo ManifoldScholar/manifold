@@ -560,6 +560,10 @@ module Validation
     params.permit(filter: [:keyword, :order])[:filter]
   end
 
+  def resource_collection_resource_id_params
+    params.require(:data).require(:id)
+  end
+
   def resource_filter_params
     params.permit(filter: [:keyword,
                            :kind,
