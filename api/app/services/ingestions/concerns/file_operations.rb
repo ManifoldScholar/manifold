@@ -245,7 +245,7 @@ module Ingestions
             next if target_file.exist?
 
             target_path.mkpath
-            zip_file.extract(f, target_file.to_s)
+            zip_file.extract(f, zip_path.to_s, destination_directory: extract_path.to_s)
             target_file.chmod(0o760)
           end
         end
