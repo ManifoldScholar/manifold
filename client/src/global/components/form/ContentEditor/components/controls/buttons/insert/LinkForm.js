@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { FormBaseInput as Input } from "../../../../../BaseInput";
 import { useTranslation } from "react-i18next";
 import * as Styled from "./styles";
 
 export default function InsertLinkForm({ urlRef, textRef, defaultValues }) {
   const { t } = useTranslation();
+  const uid = useId();
 
   const [formValues, setFormValues] = useState({
     text: defaultValues?.text || "",
@@ -12,10 +13,11 @@ export default function InsertLinkForm({ urlRef, textRef, defaultValues }) {
   });
 
   return (
-    <Styled.Form>
+    <Styled.Fields>
       <Input
         value={formValues.text}
         ref={textRef}
+        id={`${uid}-text`}
         name="text"
         label={t("editor.forms.link_text_label")}
         onChange={e => setFormValues({ ...formValues, text: e.target.value })}
@@ -23,10 +25,12 @@ export default function InsertLinkForm({ urlRef, textRef, defaultValues }) {
       <Input
         value={formValues.url}
         ref={urlRef}
+        id={`${uid}-url`}
+        required
         name="url"
         label={t("editor.forms.link_url_label")}
         onChange={e => setFormValues({ ...formValues, url: e.target.value })}
       />
-    </Styled.Form>
+    </Styled.Fields>
   );
 }

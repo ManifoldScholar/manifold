@@ -1,60 +1,62 @@
+import { useId } from "react";
 import PropTypes from "prop-types";
-import { useUID } from "react-uid";
 import { useTranslation } from "react-i18next";
 import Button from "global/components/atomic/Button";
 import * as Styled from "./styles";
 
-export default function InsertModal(props) {
-  const {
-    form,
-    resolve,
-    reject,
-    heading,
-    icon,
-    resolveLabel,
-    onDeactivate
-  } = props;
-  const uid = useUID();
+export default function InsertModal({
+  heading,
+  icon,
+  form,
+  resolveLabel,
+  onSubmit,
+  onClose
+}) {
+  const headingId = useId();
   const { t } = useTranslation();
 
-  const handleResolveClick = e => {
+  // The dialog is portaled out of the drawer, but React events still bubble
+  // through the component tree, so stop the submit from reaching any form
+  // that contains the editor.
+  const handleSubmit = e => {
     e.preventDefault();
-    resolve(e);
+    e.stopPropagation();
+    if (onSubmit) onSubmit();
   };
 
-  const handleRejectClick = e => {
+  const handleCloseClick = e => {
     e.preventDefault();
-    reject(e);
+    onClose();
   };
 
   return (
-    <Styled.Modal
+    <Styled.Dialog
+      onClose={onClose}
+      labelledBy={headingId}
       maxWidth={600}
-      showCloseButton={false}
-      closeOnOverlayClick={false}
-      labelledBy={t("editor.forms.labelled_by_uid", { uid })}
-      describedBy={t("editor.forms.described_by_uid", { uid })}
-      onEsc={props.reject}
-      onDeactivate={onDeactivate}
-      returnFocusOnDeactivate={false}
+      focusFirstInput
     >
-      <>
-        <Styled.ModalHeader className="dialog__header">
-          <Styled.Heading>
-            <Styled.HeaderIcon icon={icon} />
-            <h2 id={t("editor.forms.labelled_by_uid", { uid })}>{heading}</h2>
-          </Styled.Heading>
-          <Styled.CloseButton onClick={handleRejectClick} tabIndex={0}>
-            <Styled.CloseText>{t("actions.close")}</Styled.CloseText>
-            <Styled.CloseIcon icon="close24" size={24} />
-          </Styled.CloseButton>
-        </Styled.ModalHeader>
-        <Styled.ModalBody className="dialog__body">
+      <Styled.ModalHeader className="dialog__header">
+        <Styled.Heading>
+          <Styled.HeaderIcon icon={icon} />
+          <h2 id={headingId}>{heading}</h2>
+        </Styled.Heading>
+        <Styled.CloseButton
+          type="button"
+          onClick={handleCloseClick}
+          tabIndex={0}
+        >
+          <Styled.CloseText>{t("actions.close")}</Styled.CloseText>
+          <Styled.CloseIcon icon="close24" size={24} />
+        </Styled.CloseButton>
+      </Styled.ModalHeader>
+      <Styled.ModalBody className="dialog__body">
+        <Styled.Form onSubmit={handleSubmit}>
           {form}
           <Styled.ButtonGroup>
-            {typeof resolve === "function" && (
+            {typeof onSubmit === "function" && (
               <Button
-                onClick={handleResolveClick}
+                type="submit"
                 data-id="accept"
                 label={resolveLabel}
                 size="md"
@@ -62,26 +64,27 @@ export default function InsertModal(props) {
               />
             )}
             <Button
-              onClick={handleRejectClick}
+              type="button"
+              onClick={handleCloseClick}
               data-id="reject"
               label={t("actions.cancel")}
               size="md"
               background="outline"
             />
           </Styled.ButtonGroup>
-        </Styled.ModalBody>
-      </>
-    </Styled.Modal>
+        </Styled.Form>
+      </Styled.ModalBody>
+    </Styled.Dialog>
   );
 }
 
 InsertModal.displayName = "ContentEditor.Insert.Modal";
 
 InsertModal.propTypes = {
-  resolve: PropTypes.func,
-  reject: PropTypes.func.isRequired,
   heading: PropTypes.string,
-  onDeactivate: PropTypes.func,
-  options: PropTypes.object,
-  message: PropTypes.oneOfType([PropTypes.string, PropTypes.object])
+  icon: PropTypes.string,
+  form: PropTypes.node,
+  resolveLabel: PropTypes.string,
+  onSubmit: PropTypes.func,
+  onClose: PropTypes.func.isRequired
 };

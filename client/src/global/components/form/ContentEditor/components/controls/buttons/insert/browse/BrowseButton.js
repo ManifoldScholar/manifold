@@ -11,6 +11,7 @@ export default function BrowseButton(props) {
   return (
     <>
       <Button
+        type="button"
         onClick={e => {
           e.preventDefault();
           setIsOpen(true);

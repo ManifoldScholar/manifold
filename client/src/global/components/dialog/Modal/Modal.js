@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import classNames from "classnames";
 import IconComposer from "global/components/utility/IconComposer";
 import * as Styled from "./styles";
 import { useTranslation } from "react-i18next";
@@ -12,7 +13,9 @@ export default function Modal({
   dialog,
   children,
   showCloseButton,
-  maxWidth
+  maxWidth,
+  labelledBy,
+  className
 }) {
   const { t } = useTranslation();
 
@@ -33,11 +36,12 @@ export default function Modal({
     <Styled.Dialog
       id={id}
       ref={dialog.dialogRef}
+      aria-labelledby={labelledBy}
       onKeyDown={handleEsc}
       {...(!dialog.open ? { inert: "" } : {})}
     >
       <Styled.Wrapper>
-        <div className="dialog" style={style}>
+        <div className={classNames("dialog", className)} style={style}>
           {showCloseButton ? (
             <button
               onClick={dialog.onCloseClick}
@@ -62,5 +66,7 @@ Modal.propTypes = {
   dialog: PropTypes.object.isRequired,
   children: PropTypes.node.isRequired,
   showCloseButton: PropTypes.bool,
-  maxWidth: PropTypes.number
+  maxWidth: PropTypes.number,
+  labelledBy: PropTypes.string,
+  className: PropTypes.string
 };

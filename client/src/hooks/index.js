@@ -31,8 +31,6 @@ export { default as usePreventBodyScroll } from "./usePreventBodyScroll";
 
 export { default as useBlurOnLocationChange } from "./useBlurOnLocationChange";
 
-export { default as useConfirmation } from "./useConfirmation";
-
 export { default as useShowJournalsActive } from "./useShowJournalsActive";
 
 export { default as useShare } from "./useShare";
