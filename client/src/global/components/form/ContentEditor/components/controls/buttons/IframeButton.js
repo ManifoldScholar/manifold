@@ -9,7 +9,7 @@ import Utility from "global/components/utility";
 import Tooltip from "global/components/atomic/Tooltip";
 import TooltipContent from "./TooltipContent";
 import { hotkeys } from "./TooltipContent/content";
-import { onModalClose } from "./utils";
+import { insertModalHandlers } from "./utils";
 import { insertIframe } from "../../../utils/slate/transforms";
 import { isElementActive } from "../../../utils/slate/getters";
 import * as Styled from "./styles";
@@ -50,13 +50,15 @@ const IframeButton = ({ icon, size, ...rest }, ref) => {
 
     const heading = t("editor.forms.iframe_insert_heading");
     const form = <InsertIframeForm urlRef={urlRef} titleRef={titleRef} />;
+    const modalHandlers = insertModalHandlers(editor, selection);
     if (confirm)
       confirm({
         heading,
         icon,
         form,
-        callback: addIframe,
-        closeCallback: onModalClose(editor, selection),
+        callback: modalHandlers.resolveWith(addIframe),
+        closeCallback: modalHandlers.closeCallback,
+        onDeactivate: modalHandlers.onDeactivate,
         resolveLabel: t("actions.add")
       });
   };
@@ -90,13 +92,19 @@ const IframeButton = ({ icon, size, ...rest }, ref) => {
       />
     );
 
+    const modalHandlers = insertModalHandlers(editor, selection);
+
     if (confirm)
       confirm({
         heading,
         icon,
         form,
-        callback: updateIframe(attrs),
-        closeCallback: onModalClose(editor, selection),
+
+        callback: modalHandlers.resolveWith(updateIframe(attrs)),
+
+        closeCallback: modalHandlers.closeCallback,
+
+        onDeactivate: modalHandlers.onDeactivate,
         resolveLabel: t("actions.add")
       });
   };

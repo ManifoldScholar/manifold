@@ -11,7 +11,7 @@ import { insertImage } from "../../../utils/slate/transforms";
 import Tooltip from "global/components/atomic/Tooltip";
 import TooltipContent from "./TooltipContent";
 import { hotkeys } from "./TooltipContent/content";
-import { onModalClose } from "./utils";
+import { insertModalHandlers } from "./utils";
 import * as Styled from "./styles";
 
 const ImageButton = ({ icon, size, ...rest }, ref) => {
@@ -47,13 +47,15 @@ const ImageButton = ({ icon, size, ...rest }, ref) => {
 
     const heading = t("editor.forms.image_insert_heading");
     const form = <InsertImageForm urlRef={urlRef} altRef={altRef} />;
+    const modalHandlers = insertModalHandlers(editor, selection);
     if (confirm)
       confirm({
         heading,
         icon,
         form,
-        callback: addImage,
-        closeCallback: onModalClose(editor, selection),
+        callback: modalHandlers.resolveWith(addImage),
+        closeCallback: modalHandlers.closeCallback,
+        onDeactivate: modalHandlers.onDeactivate,
         resolveLabel: t("actions.add")
       });
   };
@@ -84,13 +86,19 @@ const ImageButton = ({ icon, size, ...rest }, ref) => {
       />
     );
 
+    const modalHandlers = insertModalHandlers(editor, selection);
+
     if (confirm)
       confirm({
         heading,
         icon,
         form,
-        callback: updateImage(attrs),
-        closeCallback: onModalClose(editor, selection),
+
+        callback: modalHandlers.resolveWith(updateImage(attrs)),
+
+        closeCallback: modalHandlers.closeCallback,
+
+        onDeactivate: modalHandlers.onDeactivate,
         resolveLabel: t("actions.update")
       });
   };
