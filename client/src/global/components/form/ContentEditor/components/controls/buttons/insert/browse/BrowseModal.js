@@ -21,6 +21,7 @@ export default function BrowseModal(props) {
 
   const onAdd = e => {
     e.preventDefault();
+    if (!active) return;
     onSelect(active);
     closeModal();
   };
@@ -70,6 +71,7 @@ export default function BrowseModal(props) {
             onClick={onAdd}
             data-id="accept"
             label={addLabel}
+            disabled={!active}
             size="md"
             background="outline-accent"
           />

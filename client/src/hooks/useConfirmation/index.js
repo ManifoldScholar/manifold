@@ -11,10 +11,18 @@ export default function useConfirmation() {
     form,
     resolveLabel,
     callback = null,
-    closeCallback
+    closeCallback,
+    onDeactivate
   }) => {
     const promise = new Promise((resolve, reject) => {
-      const values = { reject, heading, icon, form, resolveLabel };
+      const values = {
+        reject,
+        heading,
+        icon,
+        form,
+        resolveLabel,
+        onDeactivate
+      };
       if (callback) values.resolve = resolve;
       setConfirmation(values);
     });

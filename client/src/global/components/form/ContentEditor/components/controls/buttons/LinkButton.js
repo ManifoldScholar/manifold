@@ -9,7 +9,7 @@ import Modal from "./insert/Modal";
 import Tooltip from "global/components/atomic/Tooltip";
 import TooltipContent from "./TooltipContent";
 import { hotkeys } from "./TooltipContent/content";
-import { onModalClose } from "./utils";
+import { insertModalHandlers } from "./utils";
 import { wrapLink, unwrapLink } from "../../../utils/slate/transforms";
 import { isLinkActive } from "../../../utils/slate/getters";
 
@@ -52,13 +52,15 @@ const LinkButton = ({ icon, size, ...rest }, ref) => {
         defaultValues={defaultValues}
       />
     );
+    const modalHandlers = insertModalHandlers(editor, selection);
     if (confirm)
       confirm({
         heading,
         icon,
         form,
-        callback: addLink,
-        closeCallback: onModalClose(editor, selection),
+        callback: modalHandlers.resolveWith(addLink),
+        closeCallback: modalHandlers.closeCallback,
+        onDeactivate: modalHandlers.onDeactivate,
         resolveLabel: t("actions.add")
       });
   };
@@ -75,18 +77,20 @@ const LinkButton = ({ icon, size, ...rest }, ref) => {
       yOffset="43px"
       delay={0.5}
     >
-      <Styled.Button
-        name="link-modal-trigger"
-        ref={ref}
-        {...rest}
-        aria-label={t("editor.controls.labels.link")}
-        data-active={active}
-        onClick={getLinkData}
-        tabIndex={-1}
-      >
-        {icon && <Utility.IconComposer icon={icon} size={size} />}
+      <div>
+        <Styled.Button
+          name="link-modal-trigger"
+          ref={ref}
+          {...rest}
+          aria-label={t("editor.controls.labels.link")}
+          data-active={active}
+          onClick={getLinkData}
+          tabIndex={-1}
+        >
+          {icon && <Utility.IconComposer icon={icon} size={size} />}
+        </Styled.Button>
         {confirmation && <Modal {...confirmation} />}
-      </Styled.Button>
+      </div>
     </Tooltip>
   );
 };

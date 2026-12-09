@@ -5,7 +5,15 @@ import Button from "global/components/atomic/Button";
 import * as Styled from "./styles";
 
 export default function InsertModal(props) {
-  const { form, resolve, reject, heading, icon, resolveLabel } = props;
+  const {
+    form,
+    resolve,
+    reject,
+    heading,
+    icon,
+    resolveLabel,
+    onDeactivate
+  } = props;
   const uid = useUID();
   const { t } = useTranslation();
 
@@ -27,6 +35,8 @@ export default function InsertModal(props) {
       labelledBy={t("editor.forms.labelled_by_uid", { uid })}
       describedBy={t("editor.forms.described_by_uid", { uid })}
       onEsc={props.reject}
+      onDeactivate={onDeactivate}
+      returnFocusOnDeactivate={false}
     >
       <>
         <Styled.ModalHeader className="dialog__header">
@@ -71,6 +81,7 @@ InsertModal.propTypes = {
   resolve: PropTypes.func,
   reject: PropTypes.func.isRequired,
   heading: PropTypes.string,
+  onDeactivate: PropTypes.func,
   options: PropTypes.object,
   message: PropTypes.oneOfType([PropTypes.string, PropTypes.object])
 };

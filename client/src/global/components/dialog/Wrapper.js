@@ -19,7 +19,9 @@ export default function DialogWrapper({
   children,
   labelledBy,
   describedBy,
-  onEsc
+  onEsc,
+  onDeactivate,
+  returnFocusOnDeactivate = true
 }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -100,7 +102,9 @@ export default function DialogWrapper({
     <BodyClass className={"no-scroll"}>
       <FocusTrap
         focusTrapOptions={{
-          escapeDeactivates: handleEscape
+          escapeDeactivates: handleEscape,
+          onDeactivate,
+          returnFocusOnDeactivate
         }}
       >
         <div className="dialog-wrapper">
@@ -150,5 +154,7 @@ DialogWrapper.propTypes = {
   children: PropTypes.oneOfType([PropTypes.array, PropTypes.object]),
   labelledBy: PropTypes.string,
   describedBy: PropTypes.string,
-  onEsc: PropTypes.func
+  onEsc: PropTypes.func,
+  onDeactivate: PropTypes.func,
+  returnFocusOnDeactivate: PropTypes.bool
 };
