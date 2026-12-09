@@ -36,34 +36,27 @@ module API
             render_single_resource(@resource)
           end
 
-          # POST /resource_collections/:resource_collection_id/relationships/resources
-          #
-          # Adds one resource to the collection. Adding a resource that is
-          # already in the collection succeeds without changing anything.
           def create
             authorize_action_for @collection
-            resource = find_project_resource(resource_id_param)
-            @collection_resource = @collection.collection_resources
-              .find_or_create_by(resource: resource)
+            resource = find_project_resource(resource_collection_resource_id_params)
+            return head :conflict if @collection.collection_resources.exists?(resource:)
+
+            @collection_resource = @collection.collection_resources.create(resource: resource)
             render_single_resource(
               @collection_resource,
               serializer: ::V1::CollectionResourceSerializer,
-              ok_status: @collection_resource.previously_new_record? ? :created : :ok,
+              ok_status: :created,
               location: api_v1_resource_collection_relationships_collection_resource_url(
                 @collection, @collection_resource
               )
             )
           end
 
-          # DELETE /resource_collections/:resource_collection_id/relationships/resources/:id
-          #
-          # Removes one resource from the collection. Removing a resource that
-          # isn't in the collection succeeds without changing anything.
           def destroy
             authorize_action_for @collection
             resource = find_project_resource(params[:id])
-            @collection.collection_resources.where(resource: resource).destroy_all
-            head :no_content
+            destroyed = @collection.collection_resources.find_by(resource:)&.destroy
+            head destroyed ? :no_content : :not_found
           end
 
           private
@@ -76,13 +69,8 @@ module API
             @collection.project.resources.friendly.find(id)
           end
 
-          def resource_id_param
-            params.require(:data).require(:id)
-          end
-
           def set_collection
-            @collection = ResourceCollection.friendly
-              .find(params[:resource_collection_id])
+            @collection = ResourceCollection.friendly.find(params[:resource_collection_id])
           end
         end
       end
