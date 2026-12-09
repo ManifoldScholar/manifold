@@ -7,6 +7,7 @@
     "show_collection_projects": "Show collection only",
     "add_resource": "Add Resource to Collection",
     "remove_resource": "Remove Resource from Collection",
+    "remove_resource_error": "The resource could not be removed from the collection. Please try again.",
     "forms": {
       "title_label": "Title",
       "title_placeholder": "Enter a title",
