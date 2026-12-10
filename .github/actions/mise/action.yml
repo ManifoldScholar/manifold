@@ -1,0 +1,27 @@
+name: Install mise
+description: Install the mise release pinned in mise.toml, then the tools it names
+
+inputs:
+  install_args:
+    description: "Which tools from mise.toml to install, such as `node pnpm` or `ruby`"
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: "Read the pinned mise version"
+      id: version
+      shell: bash
+      run: |
+        version="$(sed -nE 's/^mise_version = "([^"]+)"$/\1/p' mise.toml)"
+        if [ -z "$version" ]; then
+          echo "::error file=mise.toml::vars.mise_version is not set"
+          exit 1
+        fi
+        echo "mise=$version" >> "$GITHUB_OUTPUT"
+
+    - name: "Install tools via mise"
+      uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      with:
+        version: ${{ steps.version.outputs.mise }}
+        install_args: ${{ inputs.install_args }}

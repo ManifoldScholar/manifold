@@ -6,6 +6,6 @@ ROOT="$(realpath "$(dirname "$0")/..")"
 
 cd "$ROOT"
 
-corepack enable
+mise install
 
-yarn
+pnpm install

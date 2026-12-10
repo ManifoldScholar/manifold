@@ -109,6 +109,8 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: ./client
+          build-contexts: |
+            root=.
           target: production
           push: true
           cache-from: type=gha
