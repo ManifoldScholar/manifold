@@ -39,6 +39,7 @@ function FrontendContainer() {
     <BodyClass className="browse">
       <BreadcrumbsProvider>
         <Utility.ScrollToTop />
+        <Utility.FocusMainOnNavigation />
         <SearchProvider>
           <Layout.Header />
           <main
