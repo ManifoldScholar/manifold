@@ -43,7 +43,7 @@ run in Docker as well, though most frontend developers prefer to run it locally.
 ### Prerequisites
 
 * [Docker](https://docs.docker.com/get-docker/) (with Docker Compose)
-* Node.js 22.17.1 and [Yarn](https://yarnpkg.com/) (only if running the client locally)
+* Node.js 22.24.0 and [Yarn](https://yarnpkg.com/) (only if running the client locally)
 
 ### Getting Started
 
