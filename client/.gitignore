@@ -5,18 +5,11 @@ node_modules/
 webpack-assets.json
 webpack-stats.json
 npm-debug.log
-yarn-error.log
 tmp/*
 !tmp/.gitkeep
 !tmp/sockets/
 !tmp/sockets/.gitkeep
 
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/sdks
-!.yarn/versions
-!.yarn/releases
 
 dist/manifold/www/browser.config.js
 dist/manifold/ssr/ssr.config.js

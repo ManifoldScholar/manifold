@@ -43,7 +43,7 @@ run in Docker as well, though most frontend developers prefer to run it locally.
 ### Prerequisites
 
 * [Docker](https://docs.docker.com/get-docker/) (with Docker Compose)
-* Node.js 22.24.0 and [Yarn](https://yarnpkg.com/) (only if running the client locally)
+* [mise](https://mise.jdx.dev/getting-started.html) (used to install pinned Ruby, Node, and pnpm versions)
 
 ### Getting Started
 
@@ -114,13 +114,26 @@ With the backend running, install dependencies and start the client:
 
 ```sh
 cp docker/client/client.env .env
+mise trust
+mise install
 cd client
-corepack enable
-yarn
-yarn watch
+pnpm install
+pnpm watch
 ```
 
 The client will be available at http://localhost:13100.
+
+### Changing the Ruby, Node or pnpm version
+
+The Ruby, Node and pnpm versions are pinned in `mise.toml`, the single source of truth for local
+development, CI and the Docker images. To change one, edit `mise.toml` and run `mise install`.
+Its postinstall hook rewrites the files that repeat these versions to match: `packageManager`
+and `engines.node` in `client/package.json`, `api/.ruby-version`, the Ruby version in
+`api/Gemfile` and `api/Gemfile.lock`, and the `FROM` lines in `api/Dockerfile`. Commit those files
+together. The `mise_version` in `mise.toml` is the mise release that CI and the client image
+install. The client image installs Node and pnpm with mise straight from `mise.toml`, so building
+it needs the repository root as an extra build context named `root`; `docker compose build`
+passes it for you.
 
 ### Working Inside Containers
 
@@ -131,7 +144,7 @@ Run a one-off command:
 
 ```sh
 ./api/bin/run bundle exec rails c
-./client/bin/run yarn test
+./client/bin/run pnpm test
 ```
 
 Open an interactive shell:

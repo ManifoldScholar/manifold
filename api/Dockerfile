@@ -1,5 +1,20 @@
+# syntax=docker/dockerfile:1
+
+# The Ruby version is managed from the repository's mise.toml; `mise install`
+# rewrites both FROM lines to match.
+
 # Stage 1: Build gems with native extensions
-FROM ruby:3.4-bookworm AS builder
+FROM ruby:3.4.13-bookworm AS builder
+
+# Install the RubyGems release that matches Gemfile.lock's BUNDLED WITH (the
+# two are released in lockstep), so `bundle install` runs that Bundler instead
+# of installing it and restarting.
+RUN --mount=type=bind,source=Gemfile.lock,target=/tmp/Gemfile.lock <<EOF
+    set -ex
+    version="$(sed -n '/^BUNDLED WITH$/{n;s/^ *//p}' /tmp/Gemfile.lock)"
+    test -n "$version"
+    gem update --system "$version"
+EOF
 
 RUN mkdir -pv /bundle/bin
 
@@ -9,6 +24,7 @@ ENV BUNDLE_PATH=/bundle \
 
 RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
     build-essential \
+    git \
     libglib2.0-dev \
     libicu-dev \
     libsndfile1-dev \
@@ -20,7 +36,7 @@ COPY Gemfile /srv/app/Gemfile
 COPY Gemfile.lock /srv/app/Gemfile.lock
 WORKDIR /srv/app
 
-RUN gem update --system 4.1.2 && bundle install
+RUN bundle install
 
 # Strip build artifacts from gems to reduce size
 RUN find /bundle -name "*.c" -delete \
@@ -28,9 +44,16 @@ RUN find /bundle -name "*.c" -delete \
     && rm -rf /bundle/cache/*.gem
 
 # Stage 2: Slim runtime image (production target)
-FROM ruby:3.4-slim-bookworm AS base
+FROM ruby:3.4.13-slim-bookworm AS base
 
 LABEL service=manifold-api
+
+RUN --mount=type=bind,source=Gemfile.lock,target=/tmp/Gemfile.lock <<EOF
+    set -ex
+    version="$(sed -n '/^BUNDLED WITH$/{n;s/^ *//p}' /tmp/Gemfile.lock)"
+    test -n "$version"
+    gem update --system "$version"
+EOF
 
 RUN mkdir -pv /bundle/bin
 
@@ -73,7 +96,6 @@ RUN rm -rf /var/lib/apt/lists/*
 
 RUN npm install -g mammoth@^1.4.16
 
-RUN gem update --system 4.1.2
 
 RUN sed -i '/<policy domain="coder" rights="none" pattern="PDF" \/>/d' /etc/ImageMagick-6/policy.xml
 
