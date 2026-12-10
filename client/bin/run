@@ -2,13 +2,13 @@
 
 # Run a command inside the manifold client container
 # Usage: ./client/bin/run <command>
-# Example: ./client/bin/run yarn test
+# Example: ./client/bin/run pnpm test
 
 CONTAINER_NAME="manifold-client"
 
 if [ $# -eq 0 ]; then
     echo "Usage: ./client/bin/run <command>"
-    echo "Example: ./client/bin/run yarn test"
+    echo "Example: ./client/bin/run pnpm test"
     exit 1
 fi
 

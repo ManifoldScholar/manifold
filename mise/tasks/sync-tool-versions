@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+#MISE description = "Sync the client's package.json, and the API's .ruby-version, Gemfile, Gemfile.lock and Dockerfile, with the tool versions in mise.toml (called as part of a hook)"
+#MISE hide = true
+#MISE env = { "MISE_RUBY_VERSION" = "{{vars.ruby_version}}", "MISE_PNPM_VERSION" = "{{vars.pnpm_version}}", "MISE_NODE_ENGINE" = "{{vars.node_engine}}" }
+
+root="$(cd "$(dirname "$0")/../.." && pwd)" || exit 1
+
+# `-i.bak` is the in-place form of sed that both BSD and GNU sed accept.
+
+# The client is the only Node project in this repository.
+cd "$root/client" || exit 1
+
+if [ -f package.json ]; then
+  : "${MISE_PNPM_VERSION:?pnpm_version is not set in the mise environment}"
+  : "${MISE_NODE_ENGINE:?node_engine is not set in the mise environment}"
+  npm pkg set "packageManager=pnpm@$MISE_PNPM_VERSION" \
+    "engines.node=$MISE_NODE_ENGINE"
+fi
+
+# The API is the only Ruby project in this repository.
+cd "$root/api" || exit 1
+
+if [ -f Gemfile ]; then
+  : "${MISE_RUBY_VERSION:?ruby_version is not set in the mise environment}"
+  echo "$MISE_RUBY_VERSION" > .ruby-version
+  sed -i.bak -E "s/^ruby \"[^\"]+\"/ruby \"${MISE_RUBY_VERSION}\"/" Gemfile
+  rm Gemfile.bak
+  if [ -f Gemfile.lock ]; then
+    sed -i.bak -E "/^RUBY VERSION$/,/^$/ s/^( +ruby ).*/\1${MISE_RUBY_VERSION}/" Gemfile.lock
+    rm Gemfile.lock.bak
+  fi
+fi
+
+if [ -f Dockerfile ]; then
+  # Pin the official Ruby images to the exact version. Only the numeric part
+  # of the tag is replaced; a variant suffix such as `-slim-bookworm` is kept.
+  sed -i.bak -E "s/^(FROM (--platform=[^ ]+ )?ruby:)[0-9.]+/\1${MISE_RUBY_VERSION}/" Dockerfile
+  rm Dockerfile.bak
+fi
+
+# client/Dockerfile needs no rewrite: it installs Node and pnpm with mise from
+# mise.toml.

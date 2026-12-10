@@ -1,4 +1,6 @@
 name: "Setup Ruby"
+description: Install Ruby via mise, then install the API's gems
+
 runs:
   using: "composite"
   steps:
@@ -8,10 +10,27 @@ runs:
         sudo apt-get update
         sudo apt-get -yqq install imagemagick libpq-dev libvips libvips-dev
 
-    - name: "Install Ruby 3.4"
-      uses: ruby/setup-ruby@v1
+    - name: "Install Ruby via mise"
+      uses: ./.github/actions/mise
       with:
-        bundler: 2.6.2
-        bundler-cache: true
-        ruby-version: 3.4.13
-        working-directory: api
+        install_args: "ruby"
+
+    - name: "Configure Bundler"
+      shell: bash
+      working-directory: "./api"
+      run: bundle config set --local path vendor/bundle
+
+    - name: "Restore gems"
+      uses: actions/cache@v6
+      with:
+        path: api/vendor/bundle
+        key: ${{ runner.os }}-gems-${{ hashFiles('mise.toml') }}-${{ hashFiles('api/Gemfile.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-gems-${{ hashFiles('mise.toml') }}-
+
+    - name: "Install gems"
+      shell: bash
+      working-directory: "./api"
+      run: |
+        bundle install
+        bundle clean

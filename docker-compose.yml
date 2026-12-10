@@ -67,6 +67,8 @@ services:
     stdin_open: true
     build:
       context: client
+      additional_contexts:
+        root: .
       target: development
     ports:
       - "13100:13100" # Rescue
