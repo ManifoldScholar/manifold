@@ -20,7 +20,7 @@ COPY Gemfile /srv/app/Gemfile
 COPY Gemfile.lock /srv/app/Gemfile.lock
 WORKDIR /srv/app
 
-RUN gem update --system 4.0.9 && bundle install
+RUN gem update --system 4.1.2 && bundle install
 
 # Strip build artifacts from gems to reduce size
 RUN find /bundle -name "*.c" -delete \
@@ -73,7 +73,7 @@ RUN rm -rf /var/lib/apt/lists/*
 
 RUN npm install -g mammoth@^1.4.16
 
-RUN gem update --system 4.0.9
+RUN gem update --system 4.1.2
 
 RUN sed -i '/<policy domain="coder" rights="none" pattern="PDF" \/>/d' /etc/ImageMagick-6/policy.xml
 
