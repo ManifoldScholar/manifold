@@ -1,5 +1,5 @@
 # Stage 1: Install dependencies and copy source
-FROM node:22.17.1 AS base
+FROM node:22.24.0 AS base
 
 WORKDIR /srv/app
 
@@ -30,7 +30,7 @@ ENV BUILD_IN=""
 
 RUN yarn build:prod
 
-FROM node:22.17.1-slim AS production
+FROM node:22.24.0-slim AS production
 
 LABEL service=manifold-client
 
