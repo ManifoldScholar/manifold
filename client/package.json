@@ -71,7 +71,7 @@
     "focus-trap-react": "11.x",
     "he": "^1.2.0",
     "html-react-parser": "^5.2.6",
-    "http-proxy-middleware": "^2.0.12",
+    "http-proxy-middleware": "^4.2.2",
     "http-shutdown": "^1.2.2",
     "i18next": "^26.4.4",
     "immutability-helper": "^3.x",
