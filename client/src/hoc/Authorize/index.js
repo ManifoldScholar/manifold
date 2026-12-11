@@ -31,9 +31,9 @@ export default function Authorize(props) {
       if (redirectProp === true) {
         const pathKey = location.pathname.split("/")?.[1];
         const availableRedirects = [
-          "projects/all",
+          "projects",
           "backend/dashboard",
-          "journals/all",
+          "journals",
           "groups"
         ];
         return pathKey

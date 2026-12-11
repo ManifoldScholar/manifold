@@ -37,6 +37,7 @@ module V1
     typed_attribute :hero_alt_text, Types::String.optional
     typed_attribute :description, Types::String.optional
     typed_attribute :description_formatted, Types::String.meta(read_only: true)
+    typed_attribute :description_plaintext, Types::String.optional.meta(read_only: true)
     typed_attribute :logo_styles, Types::Serializer::Attachment.meta(read_only: true)
     typed_attribute :logo_alt_text, Types::String.optional
     typed_attribute :logo_meta, Types::Serializer::Attachment.meta(read_only: true)

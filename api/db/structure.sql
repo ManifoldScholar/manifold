@@ -3008,7 +3008,7 @@ CREATE TABLE public.settings (
     press_logo_updated_at_deprecated timestamp without time zone,
     integrations jsonb DEFAULT '{}'::jsonb,
     secrets jsonb DEFAULT '{}'::jsonb,
-    email jsonb DEFAULT '{}'::jsonb,
+    email jsonb DEFAULT '{}'::jsonb NOT NULL,
     press_logo_footer_file_name_deprecated character varying,
     press_logo_footer_content_type_deprecated character varying,
     press_logo_footer_file_size_deprecated integer,
@@ -3024,8 +3024,8 @@ CREATE TABLE public.settings (
     fa_cache jsonb DEFAULT '{}'::jsonb NOT NULL,
     ingestion jsonb DEFAULT '{}'::jsonb,
     rate_limiting jsonb DEFAULT '{}'::jsonb NOT NULL,
-    lti jsonb DEFAULT '{}'::jsonb NOT NULL,
-    oai jsonb DEFAULT '{}'::jsonb
+    oai jsonb DEFAULT '{"admin_email": "admin@manifold.app", "repository_name": "Manifold", "directory_enabled": true}'::jsonb,
+    lti jsonb DEFAULT '{}'::jsonb NOT NULL
 );
 
 
@@ -3163,22 +3163,6 @@ ALTER SEQUENCE public.tags_id_seq OWNED BY public.tags.id;
 
 
 --
--- Name: text_export_transitions; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.text_export_transitions (
-    id uuid DEFAULT gen_random_uuid() NOT NULL,
-    to_state text NOT NULL,
-    metadata jsonb DEFAULT '{}'::jsonb,
-    sort_key integer NOT NULL,
-    text_export_id uuid NOT NULL,
-    most_recent boolean NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
-);
-
-
---
 -- Name: text_exports; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -3253,11 +3237,9 @@ CREATE VIEW public.text_export_statuses AS
     te.fingerprint AS export_fingerprint,
     (t.fingerprint = te.fingerprint) AS current,
     (t.fingerprint <> te.fingerprint) AS stale,
-    COALESCE(tr.to_state, 'pending'::text) AS state,
     te.created_at AS exported_at
-   FROM ((public.texts t
-     JOIN public.text_exports te ON ((t.id = te.text_id)))
-     LEFT JOIN public.text_export_transitions tr ON (((tr.text_export_id = te.id) AND tr.most_recent)));
+   FROM (public.texts t
+     JOIN public.text_exports te ON ((t.id = te.text_id)));
 
 
 --
@@ -4541,14 +4523,6 @@ ALTER TABLE ONLY public.taggings
 
 ALTER TABLE ONLY public.tags
     ADD CONSTRAINT tags_pkey PRIMARY KEY (id);
-
-
---
--- Name: text_export_transitions text_export_transitions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.text_export_transitions
-    ADD CONSTRAINT text_export_transitions_pkey PRIMARY KEY (id);
 
 
 --
@@ -6754,27 +6728,6 @@ CREATE UNIQUE INDEX index_tags_on_name ON public.tags USING btree (name);
 
 
 --
--- Name: index_text_export_transitions_on_text_export_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_text_export_transitions_on_text_export_id ON public.text_export_transitions USING btree (text_export_id);
-
-
---
--- Name: index_text_export_transitions_parent_most_recent; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_text_export_transitions_parent_most_recent ON public.text_export_transitions USING btree (text_export_id, most_recent) WHERE most_recent;
-
-
---
--- Name: index_text_export_transitions_parent_sort; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_text_export_transitions_parent_sort ON public.text_export_transitions USING btree (text_export_id, sort_key);
-
-
---
 -- Name: index_text_exports_on_asset_data; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -7473,14 +7426,6 @@ CREATE STATISTICS public.text_section_nodes_depth_stats (ndistinct, dependencies
 
 ALTER TABLE ONLY public.entitlement_user_links
     ADD CONSTRAINT fk_rails_02d4c48235 FOREIGN KEY (entitlement_id) REFERENCES public.entitlements(id) ON DELETE CASCADE;
-
-
---
--- Name: text_export_transitions fk_rails_08379f239c; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.text_export_transitions
-    ADD CONSTRAINT fk_rails_08379f239c FOREIGN KEY (text_export_id) REFERENCES public.text_exports(id) ON DELETE CASCADE;
 
 
 --
@@ -8370,15 +8315,12 @@ INSERT INTO "schema_migrations" (version) VALUES
 ('20261110043020'),
 ('20261023230025'),
 ('20261021172201'),
-('20261013234117'),
-('20261013234017'),
 ('20260507182648'),
 ('20260507182640'),
 ('20260420000001'),
 ('20260406000002'),
 ('20260406000001'),
 ('20260305225814'),
-('20260209183815'),
 ('20260127185424'),
 ('20260127162821'),
 ('20260126221732'),

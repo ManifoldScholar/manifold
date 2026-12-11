@@ -106,7 +106,9 @@ RSpec.describe Ingestions::Concerns::FileOperations do
       allow(Zip::File).to receive(:open).and_yield(zip_file)
       allow(zip_file).to receive(:each)
         .and_yield(symlink_entry).and_yield(traversal_entry).and_yield(safe_entry)
-      allow(zip_file).to receive(:extract) { |_entry, dest| FileUtils.touch(dest) }
+      allow(zip_file).to receive(:extract) do |_entry, entry_path, destination_directory:|
+        FileUtils.touch(File.join(destination_directory, entry_path))
+      end
 
       host.send(:extract, "archive.zip", extract_dir)
     end
@@ -114,7 +116,7 @@ RSpec.describe Ingestions::Concerns::FileOperations do
     after { FileUtils.remove_entry(extract_dir) }
 
     it "extracts safe entries while skipping symlink and unsafe entries" do
-      expect(zip_file).to have_received(:extract).with(safe_entry, anything).once
+      expect(zip_file).to have_received(:extract).with(safe_entry, "chapter1.txt", destination_directory: extract_dir).once
     end
 
     it "warns about each skipped entry" do

@@ -1,24 +1,23 @@
-import React, { forwardRef, useRef } from "react";
+import React, { forwardRef, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Transforms, Editor, Element as SlateElement } from "slate";
 import { useSlate, ReactEditor } from "slate-react";
 import Utility from "global/components/utility";
 import Modal from "./insert/Modal";
-import { useConfirmation } from "hooks";
 import InsertImageForm from "./insert/ImageForm";
 import { isElementActive } from "../../../utils/slate/getters";
 import { insertImage } from "../../../utils/slate/transforms";
 import Tooltip from "global/components/atomic/Tooltip";
 import TooltipContent from "./TooltipContent";
 import { hotkeys } from "./TooltipContent/content";
-import { onModalClose } from "./utils";
+import { closeAndRestoreEditor } from "./utils";
 import * as Styled from "./styles";
 
 const ImageButton = ({ icon, size, ...rest }, ref) => {
   const { t } = useTranslation();
   const editor = useSlate();
   const { selection } = editor ?? {};
-  const { confirm, confirmation } = useConfirmation();
+  const [modal, setModal] = useState(null);
   const urlRef = useRef(null);
   const altRef = useRef(null);
 
@@ -47,15 +46,16 @@ const ImageButton = ({ icon, size, ...rest }, ref) => {
 
     const heading = t("editor.forms.image_insert_heading");
     const form = <InsertImageForm urlRef={urlRef} altRef={altRef} />;
-    if (confirm)
-      confirm({
-        heading,
-        icon,
-        form,
-        callback: addImage,
-        closeCallback: onModalClose(editor, selection),
-        resolveLabel: t("actions.add")
-      });
+    const close = closeAndRestoreEditor(editor, selection, () =>
+      setModal(null)
+    );
+    setModal({
+      heading,
+      form,
+      onSubmit: () => addImage(close),
+      onClose: close,
+      resolveLabel: t("actions.add")
+    });
   };
 
   const updateImageData = e => {
@@ -84,15 +84,17 @@ const ImageButton = ({ icon, size, ...rest }, ref) => {
       />
     );
 
-    if (confirm)
-      confirm({
-        heading,
-        icon,
-        form,
-        callback: updateImage(attrs),
-        closeCallback: onModalClose(editor, selection),
-        resolveLabel: t("actions.update")
-      });
+    const close = closeAndRestoreEditor(editor, selection, () =>
+      setModal(null)
+    );
+
+    setModal({
+      heading,
+      form,
+      onSubmit: () => updateImage(attrs)(close),
+      onClose: close,
+      resolveLabel: t("actions.update")
+    });
   };
 
   const [active] = isElementActive(editor, "img");
@@ -122,7 +124,7 @@ const ImageButton = ({ icon, size, ...rest }, ref) => {
         >
           {icon && <Utility.IconComposer icon={icon} size={size} />}
         </Styled.Button>
-        {confirmation && <Modal {...confirmation} />}
+        {modal && <Modal icon={icon} {...modal} />}
       </div>
     </Tooltip>
   );

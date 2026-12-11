@@ -199,7 +199,7 @@ Rails.application.routes.draw do
         scope module: :resource_collections do
           namespace :relationships do
             resources :collection_resources, only: [:index, :show]
-            resources :resources, only: [:index]
+            resources :resources, only: [:index, :create, :destroy]
             resources :annotations, only: [:index]
           end
         end

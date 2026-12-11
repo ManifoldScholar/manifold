@@ -11,6 +11,7 @@ class CollectionResource < ApplicationRecord
   # Associations
   belongs_to :resource_collection, counter_cache: true
   belongs_to :resource
+
   has_one :project, through: :resource_collection
 
   # Concerns

@@ -1,4 +1,4 @@
-import { forwardRef, useRef, cloneElement } from "react";
+import { forwardRef, useRef, useState, cloneElement } from "react";
 import PropTypes from "prop-types";
 import { FocusTrap } from "focus-trap-react";
 import classNames from "classnames";
@@ -31,6 +31,7 @@ function DrawerContent(props, forwardedRef) {
 
   const internalRef = useRef(null);
   const ref = forwardedRef ?? internalRef;
+  const [portalTarget, setPortalTarget] = useState(null);
 
   usePreventBodyScroll(lockScroll && open);
 
@@ -48,6 +49,12 @@ function DrawerContent(props, forwardedRef) {
     });
     return Promise.all(results);
   };
+
+  // While a native modal dialog is open, it manages the tab order and makes
+  // everything outside it inert, so the trap must leave Tab alone. Checking
+  // the event target is not enough: tabbing past the dialog's last element
+  // moves focus to the browser's own UI, and the next Tab then targets <body>.
+  const modalDialogOpen = () => !!document.querySelector("dialog:modal");
 
   const handleEscape = e => {
     e.preventDefault();
@@ -117,7 +124,7 @@ function DrawerContent(props, forwardedRef) {
       {showNotifications && (
         <Notifications scope="drawer" style="drawer" animate={false} />
       )}
-      <DrawerContext.Provider value={{ headerId }}>
+      <DrawerContext.Provider value={{ headerId, portalTarget }}>
         {!!children &&
           (typeof children === "string"
             ? children
@@ -126,6 +133,15 @@ function DrawerContent(props, forwardedRef) {
               }))}
       </DrawerContext.Provider>
     </Inner>
+  );
+
+  const drawerChildren = (
+    <>
+      {inner}
+      {/* A place for descendants to portal native modal dialogs so they are
+          inside the drawer's focus trap but outside any form in the drawer. */}
+      <div ref={setPortalTarget} style={{ display: "contents" }} />
+    </>
   );
 
   return focusTrap && lockScroll ? (
@@ -138,16 +154,18 @@ function DrawerContent(props, forwardedRef) {
         escapeDeactivates: handleEscape,
         returnFocusOnDeactivate,
         fallbackFocus: () => ref.current,
-        preventScroll: context === "reader"
+        preventScroll: context === "reader",
+        isKeyForward: e => e.key === "Tab" && !e.shiftKey && !modalDialogOpen(),
+        isKeyBackward: e => e.key === "Tab" && e.shiftKey && !modalDialogOpen()
       }}
     >
       <Drawer key="drawer" {...drawerProps}>
-        {inner}
+        {drawerChildren}
       </Drawer>
     </FocusTrap>
   ) : (
     <Drawer key="drawer" {...drawerProps}>
-      {inner}
+      {drawerChildren}
     </Drawer>
   );
 }
