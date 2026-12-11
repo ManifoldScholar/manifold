@@ -556,7 +556,8 @@ const routes = [
                     handle: {
                       name: "backendTextSectionIngestIngest",
                       helper: (t, i) =>
-                        `/backend/projects/text/${t}/sections/ingestion/${i}/ingest`
+                        `/backend/projects/text/${t}/sections/ingestion/${i}/ingest`,
+                      drawer: "ingestion"
                     }
                   },
                   {

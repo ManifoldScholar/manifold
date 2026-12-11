@@ -2,11 +2,10 @@ import styled from "@emotion/styled";
 import {
   buttonUnstyled,
   defaultHoverStyle,
-  utilityPrimary,
-  fluidScale
+  utilityPrimary
 } from "theme/styles/mixins";
 import Utility from "global/components/utility";
-import Dialog from "global/components/dialog";
+import DrawerDialog from "../DrawerDialog";
 
 export const Form = styled.form`
   > * + * {
@@ -77,20 +76,6 @@ export const Heading = styled.span`
   }
 `;
 
-export const Modal = styled(Dialog.Wrapper)`
-  max-inline-size: 1000px;
-  max-block-size: 85dvh;
-  oveflow: auto;
-  padding-block-start: ${fluidScale("50px", "40px")};
-  padding-block-end: ${fluidScale("40px", "40px")};
-  padding-inline: ${fluidScale("60px", "40px")};
-  overflow: hidden;
-
-  .dialog-overlay:has(+ &) {
-    display: none;
-  }
-`;
-
 export const Content = styled.div`
   display: flex;
   flex-direction: column;
@@ -124,4 +109,8 @@ export const ListWrapper = styled.div`
 
 export const Pagination = styled(Utility.Pagination)`
   margin-block-start: 36px;
+`;
+
+export const Dialog = styled(DrawerDialog)`
+  padding-block: 40px;
 `;

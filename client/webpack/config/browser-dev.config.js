@@ -52,7 +52,8 @@ const browserConfig = {
         "X-Requested-With, content-type, Authorization"
     },
     static: {
-      directory: paths.root
+      directory: paths.root,
+      watch: false
     }
   },
   plugins: [new ReactRefreshWebpackPlugin()],

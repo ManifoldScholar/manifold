@@ -62,7 +62,8 @@
         "copy": "Copy URL",
         "copy_selection": "Copy link to selection",
         "remove_highlight": "Remove Highlight",
-        "copy_highlight": "Copy Highlight"
+        "copy_highlight": "Copy Highlight",
+        "view_annotations": "View $t(glossary.annotation_title_case_other)"
       },
       "visibility": {
         "all_reading_groups": "All $t(glossary.reading_group_title_case_other)",

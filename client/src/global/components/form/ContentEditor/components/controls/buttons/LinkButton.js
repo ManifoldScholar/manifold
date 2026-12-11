@@ -1,15 +1,14 @@
-import React, { forwardRef, useRef } from "react";
+import React, { forwardRef, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Editor, Range } from "slate";
 import { useSlate, ReactEditor } from "slate-react";
 import Utility from "global/components/utility";
 import InsertLinkForm from "./insert/LinkForm";
-import { useConfirmation } from "hooks";
 import Modal from "./insert/Modal";
 import Tooltip from "global/components/atomic/Tooltip";
 import TooltipContent from "./TooltipContent";
 import { hotkeys } from "./TooltipContent/content";
-import { onModalClose } from "./utils";
+import { closeAndRestoreEditor } from "./utils";
 import { wrapLink, unwrapLink } from "../../../utils/slate/transforms";
 import { isLinkActive } from "../../../utils/slate/getters";
 
@@ -18,7 +17,7 @@ import * as Styled from "./styles";
 const LinkButton = ({ icon, size, ...rest }, ref) => {
   const editor = useSlate();
   const active = isLinkActive(editor);
-  const { confirm, confirmation } = useConfirmation();
+  const [modal, setModal] = useState(null);
   const urlRef = useRef(null);
   const textRef = useRef(null);
   const { t } = useTranslation();
@@ -52,15 +51,16 @@ const LinkButton = ({ icon, size, ...rest }, ref) => {
         defaultValues={defaultValues}
       />
     );
-    if (confirm)
-      confirm({
-        heading,
-        icon,
-        form,
-        callback: addLink,
-        closeCallback: onModalClose(editor, selection),
-        resolveLabel: t("actions.add")
-      });
+    const close = closeAndRestoreEditor(editor, selection, () =>
+      setModal(null)
+    );
+    setModal({
+      heading,
+      form,
+      onSubmit: () => addLink(close),
+      onClose: close,
+      resolveLabel: t("actions.add")
+    });
   };
 
   return (
@@ -75,18 +75,20 @@ const LinkButton = ({ icon, size, ...rest }, ref) => {
       yOffset="43px"
       delay={0.5}
     >
-      <Styled.Button
-        name="link-modal-trigger"
-        ref={ref}
-        {...rest}
-        aria-label={t("editor.controls.labels.link")}
-        data-active={active}
-        onClick={getLinkData}
-        tabIndex={-1}
-      >
-        {icon && <Utility.IconComposer icon={icon} size={size} />}
-        {confirmation && <Modal {...confirmation} />}
-      </Styled.Button>
+      <div>
+        <Styled.Button
+          name="link-modal-trigger"
+          ref={ref}
+          {...rest}
+          aria-label={t("editor.controls.labels.link")}
+          data-active={active}
+          onClick={getLinkData}
+          tabIndex={-1}
+        >
+          {icon && <Utility.IconComposer icon={icon} size={size} />}
+        </Styled.Button>
+        {modal && <Modal icon={icon} {...modal} />}
+      </div>
     </Tooltip>
   );
 };
