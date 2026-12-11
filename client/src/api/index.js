@@ -18,6 +18,7 @@ export resourcesAPI from "./resources/resources";
 export sectionsAPI from "./resources/sections";
 export settingsAPI from "./resources/settings";
 export statisticsAPI from "./resources/statistics";
+export diagnosticsAPI from "./resources/diagnostics";
 export subjectsAPI from "./resources/subjects";
 export textCategoriesAPI from "./resources/textCategories";
 export textsAPI from "./resources/texts";

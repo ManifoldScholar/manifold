@@ -7,6 +7,7 @@ import Email from "./Email";
 import Ingestion from "./Ingestion";
 import Subjects from "./subjects";
 import Content from "./Content";
+import Diagnostics from "./Diagnostics";
 
 export default {
   Properties,
@@ -17,5 +18,6 @@ export default {
   Email,
   Ingestion,
   Subjects,
-  Content
+  Content,
+  Diagnostics
 };

@@ -329,6 +329,7 @@ Rails.application.routes.draw do
       post "passwords/admin_reset_password" => "passwords#admin_reset_password"
 
       get "ping", to: "status#ping", via: %i[get head]
+      get "diagnostics", to: "status#diagnostics"
 
       get "*path", to: "errors#error_404", via: :all
     end
