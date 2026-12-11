@@ -15,7 +15,7 @@ module Packaging
 
           file = Tempfile.open(["bagit", ".zip"], encoding: "ascii-8bit")
 
-          Zip::File.open(file, Zip::File::CREATE) do |zipfile|
+          Zip::File.open(file, create: true) do |zipfile|
             build_path.find do |path|
               next if path == build_path || path.basename.fnmatch(".*")
 

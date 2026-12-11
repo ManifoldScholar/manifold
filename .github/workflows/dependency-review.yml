@@ -1,0 +1,26 @@
+name: Dependency Review
+
+# Flag pull requests that add dependencies with known vulnerabilities.
+# https://github.com/actions/dependency-review-action
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: "Checkout code"
+        uses: actions/checkout@v7
+
+      - name: "Review dependency changes"
+        uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: moderate
+          comment-summary-in-pr: on-failure
+          show-patched-versions: true

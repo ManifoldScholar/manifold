@@ -9,7 +9,7 @@ module Auth
 
     layout "auth"
 
-    skip_before_action :verify_authenticity_token, if: :lti?
+    skip_before_action :verify_authenticity_token, if: -> { lti? || action_name == "authorize" }
 
     after_action :set_frame_options
 

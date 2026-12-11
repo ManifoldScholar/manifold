@@ -7,11 +7,24 @@ import EventTracker, { EVENTS } from "global/components/EventTracker";
 import { getJournalBreadcrumbs } from "./helpers";
 import lh from "helpers/linkHandler";
 
+// Legacy paths that now live elsewhere; `:id` matches them before NotFound can.
+const REDIRECT_IDS = ["all", "project-collections", "project-collection"];
+
+function getRedirectPath(id, pathname) {
+  if (id === "all") return lh.link("frontendProjectsAll");
+
+  const slug = pathname.split("/")[3];
+  return slug
+    ? lh.link("frontendProjectCollection", slug)
+    : lh.link("frontendProjectCollections");
+}
+
 export default function ProjectWrapper() {
   const { id } = useParams();
+  const isRedirect = REDIRECT_IDS.includes(id);
   const { data: project } = useFetch({
     request: [projectsAPI.show, id],
-    condition: id !== "all"
+    condition: !isRedirect
   });
   const location = useLocation();
   const isHomePage = location.pathname === `/projects/${id}`;
@@ -24,7 +37,16 @@ export default function ProjectWrapper() {
     ? getJournalBreadcrumbs(project, t, libraryDisabled)
     : null;
 
-  if (id === "all") return <Navigate to={lh.link("frontendProjectsAll")} />;
+  if (isRedirect)
+    return (
+      <Navigate
+        to={{
+          pathname: getRedirectPath(id, location.pathname),
+          search: location.search
+        }}
+        replace
+      />
+    );
 
   return (
     <>

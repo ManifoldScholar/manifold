@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import PropTypes from "prop-types";
 import Menu from "../parts/Menu";
@@ -11,9 +12,12 @@ function Highlight({
   direction,
   actions,
   onKeyDown,
-  activeAnnotation
+  activeAnnotation,
+  annotationIds,
+  annotationHref
 }) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const [copied, setCopied] = useState(false);
 
@@ -44,6 +48,18 @@ function Highlight({
       onKeyDown={onKeyDown}
     >
       <Styled.Actions>
+        {!!annotationIds?.length && (
+          <MenuItem
+            menu={menu}
+            onClick={() => {
+              if (annotationHref) navigate(annotationHref);
+              actions.openViewAnnotationsDrawer(annotationIds);
+            }}
+            kind="any"
+            label={t("reader.menus.popup.view_annotations")}
+            icon="interactAnnotate24"
+          />
+        )}
         <MenuItem
           menu={menu}
           onClick={() => actions.destroyAnnotation(activeAnnotation)}
@@ -74,7 +90,9 @@ Highlight.propTypes = {
   actions: PropTypes.object.isRequired,
   direction: PropTypes.oneOf(["up", "down"]),
   visible: PropTypes.bool,
-  activeAnnotation: PropTypes.object
+  activeAnnotation: PropTypes.object,
+  annotationIds: PropTypes.arrayOf(PropTypes.string),
+  annotationHref: PropTypes.string
 };
 
 export default Highlight;

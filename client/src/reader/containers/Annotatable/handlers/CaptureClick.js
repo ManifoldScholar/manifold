@@ -73,28 +73,22 @@ export default class AnnotatableCaptureClick extends Component {
     const el = isMathMLNode(event.target)
       ? selectionHelpers.closest(event.target, "[data-mathml]")
       : event.target;
-    if (this.doesElementContainAnnotationAndHighlight(el))
-      this.handleDisambiguationClick(event, el);
     if (this.doesElementContainRemovableHighlight(el))
       return this.handleRemovableHighlightClick(event, el);
     if (this.doesElementContainAnnotation(el))
       return this.handleAnnotationClick(event, el);
   };
 
-  handleDisambiguationClick(eventIgnored, el) {
-    this.setState({
-      showAnnotationsInDrawer: event => {
-        this.clearNativeSelection();
-        this.handleAnnotationClick(event, el);
-      }
-    });
-  }
-
   handleRemovableHighlightClick(event, el) {
     event.preventDefault();
     event.stopPropagation();
     const id = el.dataset.removableHighlightId;
-    this.props.updateActiveAnnotation(id, event);
+    // When the highlight overlaps annotations, pass their ids so the highlight
+    // menu can offer to open them.
+    const eventInfo = this.doesElementContainAnnotation(el)
+      ? { annotationIds: this.elementAnnotationIds(el) }
+      : {};
+    this.props.updateActiveAnnotation(id, event, eventInfo);
   }
 
   handleAnnotationClick(event, el) {

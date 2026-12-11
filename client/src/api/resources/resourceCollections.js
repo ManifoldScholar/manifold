@@ -27,6 +27,24 @@ export default {
     };
   },
 
+  addResource(id, resourceId) {
+    return {
+      endpoint: `/api/v1/resource_collections/${id}/relationships/resources`,
+      method: "POST",
+      options: {
+        body: JSON.stringify({ data: { type: "resources", id: resourceId } })
+      }
+    };
+  },
+
+  removeResource(id, resourceId) {
+    return {
+      endpoint: `/api/v1/resource_collections/${id}/relationships/resources/${resourceId}`,
+      method: "DELETE",
+      options: {}
+    };
+  },
+
   destroy(id) {
     return {
       endpoint: `/api/v1/resource_collections/${id}`,

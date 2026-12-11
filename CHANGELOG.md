@@ -1,5 +1,40 @@
 # Changelog
 
+## [10.0.3](https://github.com/ManifoldScholar/manifold/compare/10.0.2...10.0.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* add and remove collection resources one at a time ([85eaf70](https://github.com/ManifoldScholar/manifold/commit/85eaf70db92851ef889944699fae91f090bacbba)), closes [#3592](https://github.com/ManifoldScholar/manifold/issues/3592) [#3591](https://github.com/ManifoldScholar/manifold/issues/3591)
+* add project-collections redirects ([ac1bd70](https://github.com/ManifoldScholar/manifold/commit/ac1bd70b45eeb852b9cfd13d3764c2ab6f833673))
+* apply custom slug when creating a page ([9d06190](https://github.com/ManifoldScholar/manifold/commit/9d061906f5b623cbc13a7876559dadbf1b8aab31)), closes [#3830](https://github.com/ManifoldScholar/manifold/issues/3830)
+* **ci:** upgrade Rubygems to 4.1.2 ([e75352f](https://github.com/ManifoldScholar/manifold/commit/e75352fc634f0f689607c4f2b1818d5dbb29284a))
+* **client:** disable static file watching in webpack-dev-server ([8efc546](https://github.com/ManifoldScholar/manifold/commit/8efc546ea90007c206f5415df648387726ba480a))
+* **client:** handle new RC CRUD failure error codes ([7754aa9](https://github.com/ManifoldScholar/manifold/commit/7754aa9f5ac3a102749588808f874e8b392b1f6b))
+* create text added event only on project reference change ([6dc929e](https://github.com/ManifoldScholar/manifold/commit/6dc929ef380d59494cbcf83eb84e60e9c6e86cb3)), closes [#3037](https://github.com/ManifoldScholar/manifold/issues/3037)
+* let readers open annotations under their own highlights ([070d5ef](https://github.com/ManifoldScholar/manifold/commit/070d5efd218a15eb3577b9bb26e758a9c698f642)), closes [#3770](https://github.com/ManifoldScholar/manifold/issues/3770)
+* open ingestion drawer for section ingest step ([d0a920e](https://github.com/ManifoldScholar/manifold/commit/d0a920ee8e2f2b37c0fd5beee9b51b1d650d04b4))
+* rich-text editor insert modal input, focus, and scroll ([982042d](https://github.com/ManifoldScholar/manifold/commit/982042ddecc7d1f02ee47bb935e003140b0dc239))
+* send plaintext descriptions for projects and journals ([a96cca5](https://github.com/ManifoldScholar/manifold/commit/a96cca513c9d232143d8d4cbeda0000241d01e93)), closes [#3955](https://github.com/ManifoldScholar/manifold/issues/3955)
+* update RubyZip extract and open signatures for v3 ([0729721](https://github.com/ManifoldScholar/manifold/commit/0729721c6ec6937368c84066bf8762e66a04eb09))
+* use native dialog for rich-text editor insert modals ([babe889](https://github.com/ManifoldScholar/manifold/commit/babe88937583e50a4a06dffe419cf22d1460acc7))
+
+## [10.0.2](https://github.com/ManifoldScholar/manifold/compare/10.0.1...10.0.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* skip CSRF check on SAML-POST callback ([f077b93](https://github.com/ManifoldScholar/manifold/commit/f077b939cdc32f87756914bc30df3e7a411e667d))
+
+## [10.0.1](https://github.com/ManifoldScholar/manifold/compare/10.0.0...10.0.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** remove nil identity providers from settings payload ([eee0e7a](https://github.com/ManifoldScholar/manifold/commit/eee0e7ae4c44ec81769633555bc992387ebf767f))
+* fix ProjectExportations::Perform autoinjected kwargs being overwritten ([049dcc4](https://github.com/ManifoldScholar/manifold/commit/049dcc45bc142b7a7cc18037613eecc4c034bb69))
+* fix render loop when joining a reading group ([754c4bc](https://github.com/ManifoldScholar/manifold/commit/754c4bcac4b71600fd79bb29b8b3064dd3656af3))
+
 ## [10.0.0](https://github.com/ManifoldScholar/manifold/compare/9.2.11...10.0.0) (2026-12-02)
 
 

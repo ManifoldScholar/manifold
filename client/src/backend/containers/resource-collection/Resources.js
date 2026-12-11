@@ -1,7 +1,13 @@
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOutletContext } from "react-router-dom";
 import { resourceCollectionsAPI, projectsAPI } from "api";
-import { useListQueryParams, useFetch, useApiCallback } from "hooks";
+import {
+  useListQueryParams,
+  useFetch,
+  useApiCallback,
+  useNotification
+} from "hooks";
 import EntitiesList, {
   Search,
   ResourceRow
@@ -14,7 +20,7 @@ function ResourceCollectionResourcesContainer({
   entitiesListSearchParams
 }) {
   const { t } = useTranslation();
-  const { resourceCollection } = useOutletContext();
+  const { resourceCollection, refresh: refreshCollection } = useOutletContext();
 
   const { project, resources: collectionResources } =
     resourceCollection?.relationships ?? {};
@@ -33,43 +39,76 @@ function ResourceCollectionResourcesContainer({
     dependencies: [filters]
   });
 
-  const updateCollection = useApiCallback(resourceCollectionsAPI.update);
+  const addResource = useApiCallback(resourceCollectionsAPI.addResource);
+  const removeResource = useApiCallback(
+    resourceCollectionsAPI.removeResource,
+    { suppressErrors: true } // supress 404 when removing a non-member
+  );
+
+  const notifyRemoveError = useNotification(() => ({
+    id: "RESOURCE_COLLECTION_REMOVE_RESOURCE_ERROR",
+    level: 2,
+    heading: t("resource_collections.remove_resource_error"),
+    expiration: 5000
+  }));
+
+  // Track membership locally so each switch reflects its own request, however
+  // quickly several are toggled.
+  const [memberIds, setMemberIds] = useState(
+    () => new Set((collectionResources ?? []).map(r => r.id))
+  );
+
+  // The collection in the outlet context lists its resources. Reload it after
+  // leaving this screen so other screens don't show stale membership.
+  const changedRef = useRef(false);
+  const refreshCollectionRef = useRef(refreshCollection);
+  refreshCollectionRef.current = refreshCollection;
+  useEffect(
+    () => () => {
+      const reload = refreshCollectionRef.current;
+      if (changedRef.current && reload) reload();
+    },
+    []
+  );
 
   if (!resourceCollection) return null;
 
-  const updateResources = async data => {
-    const adjustedResources = data.map(r => {
-      return {
-        id: r.id,
-        type: r.type
-      };
+  const setMembership = (id, isMember) =>
+    setMemberIds(prev => {
+      const next = new Set(prev);
+      if (isMember) next.add(id);
+      else next.delete(id);
+      return next;
     });
 
-    const update = {
-      type: "resourceCollections",
-      id: resourceCollection.id,
-      relationships: { resources: { data: adjustedResources } }
-    };
-
-    await updateCollection(resourceCollection.id, update);
-
-    refresh();
-  };
-
-  const addRemoveResource = (event, resource) => {
+  const addRemoveResource = async (event, resource) => {
     event.preventDefault();
 
-    const isInCollection = !!collectionResources.find(
-      r => r.id === resource.id
-    );
+    const isInCollection = memberIds.has(resource.id);
+    setMembership(resource.id, !isInCollection);
 
-    if (isInCollection) {
-      const update = collectionResources.filter(r => r.id !== resource.id);
-      return updateResources(update);
+    try {
+      if (isInCollection) {
+        await removeResource(resourceCollection.id, resource.id);
+      } else {
+        await addResource(resourceCollection.id, resource.id);
+      }
+    } catch (error) {
+      // keep the optimistic update if desired state is already applied
+      const alreadyApplied = isInCollection
+        ? error?.status === 404
+        : error?.status === 409;
+
+      if (!alreadyApplied) {
+        setMembership(resource.id, isInCollection);
+        // Remove errors are suppressed globally, so report them here.
+        if (isInCollection) notifyRemoveError();
+        return;
+      }
     }
 
-    const update = [...collectionResources, resource];
-    return updateResources(update);
+    changedRef.current = true;
+    refresh();
   };
 
   const toggleCollectionOnly = event => {
@@ -95,7 +134,7 @@ function ResourceCollectionResourcesContainer({
       entityComponentProps={{
         showSwitch: true,
         onSwitchChange: addRemoveResource,
-        switchValue: id => !!collectionResources.find(r => r.id === id)
+        switchValue: id => memberIds.has(id)
       }}
       title={t("glossary.resource_title_case_other")}
       titleStyle="bar"
