@@ -26,6 +26,7 @@ export default function BackendContainer() {
     <BodyClass className={"backend bg-neutral90"}>
       <>
         <Utility.ScrollToTop />
+        <Utility.FocusMainOnNavigation />
         <Layout.GlobalHeader />
         <Authorize
           kind={[
