@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import Frontend from "./Frontend";
 import Backend from "./Backend";

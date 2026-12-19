@@ -1,4 +1,4 @@
-import React, { PureComponent } from "react";
+import { PureComponent } from "react";
 import PropTypes from "prop-types";
 import TextList from "components/frontend/text-list/List";
 import { pick } from "lodash-es";

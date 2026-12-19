@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import EntityCollection from "components/frontend/entity/Collection/EntityCollection";
 import AllLink from "components/frontend/event/AllLink";

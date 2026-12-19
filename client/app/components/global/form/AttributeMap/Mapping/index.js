@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { withTranslation } from "react-i18next";
 import { dropTargetForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";

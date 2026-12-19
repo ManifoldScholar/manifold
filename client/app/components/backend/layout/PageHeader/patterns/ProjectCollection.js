@@ -1,4 +1,3 @@
-import React from "react";
 import Utility from "../utility";
 import * as Styled from "./styles";
 

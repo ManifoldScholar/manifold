@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import CollectablesList from "./CollectablesList";
 import { collectedShape } from "../SortableCategories/types/helpers";

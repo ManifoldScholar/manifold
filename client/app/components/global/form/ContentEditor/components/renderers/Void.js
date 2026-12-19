@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import { useFocused, useSelected } from "slate-react";
 import Utility from "components/global/utility";
 import HtmlLabel from "./HtmlLabel";

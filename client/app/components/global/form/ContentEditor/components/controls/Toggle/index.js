@@ -1,4 +1,3 @@
-import React from "react";
 import IconComposer from "components/global/utility/IconComposer";
 import * as Styled from "./styles";
 

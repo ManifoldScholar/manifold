@@ -1,4 +1,4 @@
-import React, { PureComponent } from "react";
+import { PureComponent } from "react";
 import PropTypes from "prop-types";
 import { isEmpty } from "lodash-es";
 import Meta from "components/global/meta";

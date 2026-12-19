@@ -1,4 +1,3 @@
-import React from "react";
 import { config } from "ace-builds";
 import Editor from "react-ace";
 

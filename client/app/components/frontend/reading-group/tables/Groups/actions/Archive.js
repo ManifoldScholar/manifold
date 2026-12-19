@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import Action from "components/global/table/Action";
 import { useArchiveOrActivateGroup } from "components/frontend/reading-group/hooks";

@@ -1,4 +1,3 @@
-import React from "react";
 import { chunk, has } from "lodash-es";
 import * as Styled from "./styles";
 

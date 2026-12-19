@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import PropTypes from "prop-types";
 import { SignInUpOverlayContext } from "components/global/sign-in-up/Overlay/context";
 import AnnotatableDebug from "./handlers/Debug";

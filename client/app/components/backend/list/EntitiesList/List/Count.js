@@ -1,4 +1,4 @@
-import React, { PureComponent } from "react";
+import { PureComponent } from "react";
 import Utility from "components/global/utility";
 import PropTypes from "prop-types";
 import { isBoolean } from "lodash-es";

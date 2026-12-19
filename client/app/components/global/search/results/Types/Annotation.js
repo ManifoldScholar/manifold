@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import { useTranslation, Trans } from "react-i18next";
 import withSearchResultHelper from "./searchResultHelper";

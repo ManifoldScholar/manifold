@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import { forwardRef } from "react";
 import { useSlate } from "slate-react";
 import { useTranslation } from "react-i18next";
 import Utility from "components/global/utility";

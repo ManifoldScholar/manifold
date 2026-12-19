@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import Texts from "./Texts";

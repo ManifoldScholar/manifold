@@ -1,4 +1,4 @@
-import React, { forwardRef, useRef, useState } from "react";
+import { forwardRef, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Transforms, Editor, Element as SlateElement } from "slate";
 import { useSlate, ReactEditor } from "slate-react";

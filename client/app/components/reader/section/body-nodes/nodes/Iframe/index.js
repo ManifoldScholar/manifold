@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import validatedNode from "../../higher-order/ValidatedNode";
 import H5p from "./H5p";
 import { get } from "lodash-es";

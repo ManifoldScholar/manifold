@@ -1,4 +1,3 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
 import IconComposer from "components/global/utility/IconComposer";
 import Skeleton from "components/frontend/collecting/ContentSkeleton";

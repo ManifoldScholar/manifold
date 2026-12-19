@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import { breakpoints } from "theme/styles/variables/media";
 import * as Styled from "./styles";

@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import { forwardRef } from "react";
 
 import { maybeHtml, maybeReactNode } from "helpers/maybeHtml";
 import { useTranslation } from "react-i18next";

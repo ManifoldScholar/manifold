@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import { get, isEmpty } from "lodash-es";
 import { useTranslation } from "react-i18next";

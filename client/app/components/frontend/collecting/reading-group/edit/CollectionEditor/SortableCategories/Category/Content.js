@@ -1,4 +1,3 @@
-import * as React from "react";
 import { CategoryHeader, MarkdownBody, CategoryBody } from "../parts";
 import * as Styled from "./styles";
 

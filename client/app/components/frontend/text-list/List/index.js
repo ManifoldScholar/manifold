@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import PropTypes from "prop-types";
 import Text from "components/frontend/text/Text";
 import * as Styled from "./styles";

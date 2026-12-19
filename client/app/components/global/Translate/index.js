@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import { Trans, useTranslation } from "react-i18next";
 // react-i18next extends i18next's functionality

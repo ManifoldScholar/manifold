@@ -1,4 +1,3 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
 import MetadataContent from "../Content";
 import { getGenericMetadataProps } from "../helpers";

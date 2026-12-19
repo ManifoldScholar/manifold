@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import AcceptTermsCheckbox from "components/global/sign-in-up/AcceptTerms/AcceptTermsCheckbox";
 import PropTypes from "prop-types";

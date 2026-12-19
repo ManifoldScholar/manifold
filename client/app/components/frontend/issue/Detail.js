@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import CollectionNavigation from "components/frontend/CollectionNavigation";
 import EntityCollection from "components/frontend/entity/Collection/EntityCollection";

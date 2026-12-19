@@ -1,4 +1,4 @@
-import React, { Fragment } from "react";
+import { Fragment } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { maybeHtml, maybeReactNode } from "helpers/maybeHtml";

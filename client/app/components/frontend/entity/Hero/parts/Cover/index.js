@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import EntityAvatar from "components/global/atomic/EntityAvatar";
 import * as Styled from "./styles";

@@ -1,4 +1,4 @@
-import React, { PureComponent } from "react";
+import { PureComponent } from "react";
 import PropTypes from "prop-types";
 import Texts from "./Texts";
 import Tooltip from "components/global/atomic/Tooltip";

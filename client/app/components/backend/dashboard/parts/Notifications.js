@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import IconComposer from "components/global/utility/IconComposer";
 
 export default class Notifications extends Component {

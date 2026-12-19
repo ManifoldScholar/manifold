@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import ClientOnly from "components/global/utility/ClientOnly";
 import * as Styled from "./styles";

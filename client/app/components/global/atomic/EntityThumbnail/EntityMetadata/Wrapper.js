@@ -1,4 +1,3 @@
-import React from "react";
 import ProjectMetadata from "./patterns/ProjectMetadata";
 import ProjectCollectionMetadata from "./patterns/ProjectCollectionMetadata";
 import JournalMetadata from "./patterns/JournalMetadata";

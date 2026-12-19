@@ -1,4 +1,3 @@
-import React from "react";
 import Skeleton from "components/frontend/collecting/ContentSkeleton";
 import * as Styled from "components/frontend/toc/Node/styles";
 

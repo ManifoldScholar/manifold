@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import { useRevalidator } from "react-router";
 import { useListFilters, useApiCallback } from "hooks";

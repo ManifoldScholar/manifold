@@ -1,4 +1,3 @@
-import * as React from "react";
 import { useDisclosureContext } from "../context";
 import * as Styled from "./styles";
 

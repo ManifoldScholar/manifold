@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { rteElements, inlineNodes, markElements } from "../../utils/elements";
 import { formatNodeLabel } from "../../utils/slate/general";

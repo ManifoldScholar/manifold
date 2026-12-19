@@ -1,4 +1,3 @@
-import React from "react";
 import { useHtmlBreadcrumbs } from "../../contexts/htmlBreadcrumbsContext";
 import HtmlLabel from "./HtmlLabel";
 import { getHtmlOutlineStyles } from "./styles";

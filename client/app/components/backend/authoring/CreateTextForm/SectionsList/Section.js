@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import PropTypes from "prop-types";
 import IconComposer from "components/global/utility/IconComposer";
 import PopoverMenu from "components/global/popover/Menu";

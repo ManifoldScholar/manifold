@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import Form from "components/global/form";
 import FormContainer from "components/global/form/Container";

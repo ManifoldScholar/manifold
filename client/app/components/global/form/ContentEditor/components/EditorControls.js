@@ -1,4 +1,3 @@
-import React from "react";
 import { ToolbarRTE, ToolbarHTML, ToggleBar } from "./controls";
 import * as Styled from "./styles";
 

@@ -1,4 +1,3 @@
-import React from "react";
 import { isString } from "lodash-es";
 import IconComposer from "components/global/utility/IconComposer";
 import classNames from "classnames";

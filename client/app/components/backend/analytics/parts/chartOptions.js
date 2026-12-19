@@ -1,4 +1,3 @@
-import React from "react";
 import { format, isDate } from "date-fns";
 
 const HIGHLIGHT_COLOR = "#61CAFF";

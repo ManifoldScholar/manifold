@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router";
 import { Trans, useTranslation } from "react-i18next";
 import Warning from "components/frontend/content-block/parts/Warning/Warning";

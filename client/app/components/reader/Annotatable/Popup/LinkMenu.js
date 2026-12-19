@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import { Menus } from "components/reader/annotation/popup";
 import { useAnnotationMenu } from "components/reader/annotation/popup/hooks";
