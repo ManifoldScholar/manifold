@@ -5,7 +5,6 @@ import { useAuthentication, useLogout, useSettings } from "hooks";
 import { useSignInUpOverlay } from "components/global/sign-in-up/Overlay/context";
 import Link from "./Link";
 
- 
 export default function UserLinks({ backendButton, closeNavigation }) {
   const { t } = useTranslation();
   const authentication = useAuthentication();
@@ -141,7 +140,6 @@ export default function UserLinks({ backendButton, closeNavigation }) {
     </ul>
   );
 }
- 
 
 UserLinks.displayName = "Navigation.Mobile.UserLinks";
 

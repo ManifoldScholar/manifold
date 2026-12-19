@@ -47,7 +47,7 @@ export default function FormSelect({
     stringValue => {
       return stringValue === null
         ? null
-        : valueMap.get(stringValue) ?? stringValue;
+        : (valueMap.get(stringValue) ?? stringValue);
     },
     [valueMap]
   );
@@ -73,14 +73,14 @@ export default function FormSelect({
   const WrapperTag = rounded
     ? Styled.TertiarySelectWrapper
     : styleType === "primary"
-    ? Styled.PrimarySelectWrapper
-    : Styled.SecondarySelectWrapper;
+      ? Styled.PrimarySelectWrapper
+      : Styled.SecondarySelectWrapper;
 
   const SelectComponent = rounded
     ? Styled.TertiarySelect
     : styleType === "primary"
-    ? Styled.PrimarySelect
-    : Styled.SecondarySelect;
+      ? Styled.PrimarySelect
+      : Styled.SecondarySelect;
 
   const IconComponent = rounded ? Styled.IconTertiary : Styled.Icon;
 

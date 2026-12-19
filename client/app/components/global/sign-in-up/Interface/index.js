@@ -65,8 +65,8 @@ export default function SignInUpInterface({
       view === "update"
         ? "existing"
         : view === "create-update"
-        ? "new"
-        : undefined
+          ? "new"
+          : undefined
   };
 
   const View = VIEW_COMPONENT[view];

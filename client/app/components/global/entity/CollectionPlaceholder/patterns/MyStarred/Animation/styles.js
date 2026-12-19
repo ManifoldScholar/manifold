@@ -15,8 +15,9 @@ const blocks = blockArray.map(
       /* stagger block skeleton fade-in */
       --skeleton-delay: ${animationDelay * block - animationDelay}ms;
       /* stagger collecting icon fill and block title transition, and time to start when third skeleton is faded in */
-      --content-delay: ${animationDelay * (block + blockArray.length - 2) -
-        animationDelay}ms;
+      --content-delay: ${
+        animationDelay * (block + blockArray.length - 2) - animationDelay
+      }ms;
     }
   `
 );

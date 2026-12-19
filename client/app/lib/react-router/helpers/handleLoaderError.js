@@ -26,7 +26,6 @@ export default function handleLoaderError(error) {
     throw data(error.body, { status: error.body.status });
   }
 
-   
   console.error("[handleLoaderError] non-Response error:", error);
   throw data(
     { message: error?.message ?? "Unexpected loader error" },

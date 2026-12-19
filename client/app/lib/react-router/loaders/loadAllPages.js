@@ -1,4 +1,3 @@
- 
 import { queryApi } from "api";
 
 const CONCURRENCY = 4;

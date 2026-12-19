@@ -20,8 +20,10 @@ export const Popover = styled.div`
   border: none;
   box-shadow: 5px 15px 35px 8px ${rgba("neutralBlack", 0.13)};
   opacity: 0;
-  transition: opacity ${defaultTransitionProps},
-    display ${defaultTransitionProps}, overlay ${defaultTransitionProps};
+  transition:
+    opacity ${defaultTransitionProps},
+    display ${defaultTransitionProps},
+    overlay ${defaultTransitionProps};
   transition-behavior: allow-discrete;
 
   &:popover-open {
@@ -38,7 +40,10 @@ export const Popover = styled.div`
     margin: 0;
     margin-block-start: 0.75rem;
     position-area: block-end span-inline-end;
-    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
   }
 `;
 

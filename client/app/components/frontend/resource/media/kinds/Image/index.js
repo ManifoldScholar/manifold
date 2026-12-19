@@ -2,11 +2,8 @@ import PropTypes from "prop-types";
 import * as Styled from "./styles";
 
 function ResourceMediaImage({ resource, fixedAspectRatio }) {
-  const {
-    attachmentAltText,
-    attachmentStyles,
-    attachmentMeta
-  } = resource?.attributes ?? {};
+  const { attachmentAltText, attachmentStyles, attachmentMeta } =
+    resource?.attributes ?? {};
   const src = attachmentStyles?.large ?? attachmentStyles?.medium;
   const { width, height } =
     attachmentMeta?.large ?? attachmentMeta?.medium ?? {};

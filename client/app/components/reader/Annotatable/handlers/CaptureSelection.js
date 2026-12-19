@@ -41,8 +41,9 @@ class AnnotatableCaptureSelection extends Component {
 
       // include native selection on the off chance that the popup wasn't triggered
       // happens after hot-reload in dev, probably unlikely in prod
-      const nativeSelection = this.mapNativeSelection(this.nativeSelection)
-        ?.text;
+      const nativeSelection = this.mapNativeSelection(
+        this.nativeSelection
+      )?.text;
 
       const selection = manifoldSelection ?? nativeSelection;
 

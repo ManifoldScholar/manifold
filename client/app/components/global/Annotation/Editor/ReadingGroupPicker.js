@@ -27,8 +27,8 @@ export default function ReadingGroupPicker({
     currentGroupId === "public"
       ? publicLabel
       : currentGroupId === "private"
-      ? privateLabel
-      : currentGroupData?.attributes.name || privateLabel;
+        ? privateLabel
+        : currentGroupData?.attributes.name || privateLabel;
 
   useEffect(() => {
     const handleClick = event => {

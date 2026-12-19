@@ -242,8 +242,8 @@ export const getHtmlOutlineStyles = (nodeName, darkMode) => {
   const color = rteElements.includes(nodeName)
     ? "green"
     : inlineNodes.includes(nodeName) || markElements.includes(nodeName)
-    ? "blue"
-    : "violet";
+      ? "blue"
+      : "violet";
 
   return {
     outline: "2px dotted",

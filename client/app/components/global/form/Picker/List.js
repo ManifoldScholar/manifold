@@ -79,7 +79,6 @@ export default class PickerListComponent extends PureComponent {
     return <Row {...props} clickable={false} utility={utility} />;
   };
 
-   
   render() {
     return (
       <div className={this.props.className}>
@@ -95,5 +94,4 @@ export default class PickerListComponent extends PureComponent {
       </div>
     );
   }
-   
 }

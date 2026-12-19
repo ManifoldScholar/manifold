@@ -27,7 +27,6 @@ function Highlight({
     }
   }, [copied]);
 
-   
   const onCopyClick = () => {
     if (!activeAnnotation?.attributes?.subject) return;
 
@@ -37,7 +36,6 @@ function Highlight({
         setCopied(true);
       });
   };
-   
 
   return (
     <Menu

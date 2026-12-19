@@ -86,8 +86,8 @@ export default function useListFilters({
   const showReset = !resetState
     ? false
     : !activeTypes.length
-    ? !!filters?.keyword
-    : !isEqual(resetState, filters);
+      ? !!filters?.keyword
+      : !isEqual(resetState, filters);
 
   const onReset = useCallback(() => {
     const newState = resetState || initialState;

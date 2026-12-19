@@ -40,10 +40,11 @@ export const Marker = styled.button`
   color: var(--strong-color);
   background-color: var(--button-bg-color);
   cursor: pointer;
-  margin-inline-start: .5ch;
+  margin-inline-start: 0.5ch;
   transform: scale(calc(100% - (3 - var(--reader-font-size-index)) * 5%))
     translateY(calc(2px + (3 - var(--reader-font-size-index)) * 1px));
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps};
 
   ${({ $active }) =>

@@ -8,7 +8,6 @@ import express from "express";
 import { createProxyMiddleware } from "http-proxy-middleware";
 import morgan from "morgan";
 
- 
 import * as build from "./build/server/index.js";
 
 const SHUTDOWN_TIMEOUT = 10000;
@@ -77,10 +76,7 @@ const site = new URL(clientUrl);
 // the port from an internal `Host`, and use this site's scheme when a proxy
 // handles HTTPS without saying so.
 app.use((req, res, next) => {
-  const originalHost = req
-    .get("x-forwarded-host")
-    ?.split(",")[0]
-    .trim();
+  const originalHost = req.get("x-forwarded-host")?.split(",")[0].trim();
   if (originalHost) req.headers.host = originalHost;
   if (req.headers.host === site.host) {
     req.headers["x-forwarded-proto"] ??= site.protocol.slice(0, -1);

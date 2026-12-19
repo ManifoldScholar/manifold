@@ -1,8 +1,10 @@
 import styled from "styled-components";
-import { respond,
+import {
+  respond,
   buttonUnstyled,
   defaultTransitionProps,
-  utilityPrimary } from "theme/styles/mixins";
+  utilityPrimary
+} from "theme/styles/mixins";
 
 export const Tab = styled.button`
   ${buttonUnstyled}
@@ -16,7 +18,8 @@ export const Tab = styled.button`
   background: var(--box-bg-color);
   padding: 10px 12px;
   white-space: nowrap;
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps};
 
   &:first-child {

@@ -32,7 +32,11 @@ export default function BrowseModal(props) {
 
   const filters = useMemo(() => ({ format }), [format]);
 
-  const { data: assets, meta: assetsMeta, loaded } = useFetch(
+  const {
+    data: assets,
+    meta: assetsMeta,
+    loaded
+  } = useFetch(
     () => ingestionSourcesAPI.index(id, filters, pagination),
     [id, filters, pagination],
     { condition: !!id }

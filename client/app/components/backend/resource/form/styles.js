@@ -44,7 +44,8 @@ export const Item = styled.label`
   align-items: center;
   padding: 18px 10px;
   border: 1px solid var(--color-neutral-ui-dull-light);
-  transition: background-color var(--transition-duration-fast)
+  transition:
+    background-color var(--transition-duration-fast)
       var(--transition-timing-function),
     border-color ${defaultTransitionProps};
 

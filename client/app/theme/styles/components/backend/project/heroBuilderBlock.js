@@ -11,8 +11,9 @@ const HERO_BLOCK_PADDING = 24;
 export default `
   .hero-builder-block {
     ${panelRounded}
-    padding: ${HERO_BLOCK_PADDING}px ${HERO_BLOCK_PADDING}px ${HERO_BLOCK_PADDING /
-  2}px;
+    padding: ${HERO_BLOCK_PADDING}px ${HERO_BLOCK_PADDING}px ${
+      HERO_BLOCK_PADDING / 2
+    }px;
     margin-top: 18px;
     margin-bottom: 21px;
 

@@ -59,10 +59,10 @@ export function NavigationBlockerProvider({ children }) {
     setConfirmMessage(activeBlocker.message);
   }, [blocker]);
 
-  const value = useMemo(() => ({ registerBlocker, unregisterBlocker }), [
-    registerBlocker,
-    unregisterBlocker
-  ]);
+  const value = useMemo(
+    () => ({ registerBlocker, unregisterBlocker }),
+    [registerBlocker, unregisterBlocker]
+  );
 
   return (
     <NavigationBlockerContext.Provider value={value}>

@@ -42,9 +42,8 @@ export default class SetCSSProperty extends PureComponent {
   setMeasuredProperty = () => {
     if (!this.measuredRef?.current) return;
 
-    const measurement = this.measuredRef.current.getBoundingClientRect()[
-      this.props.measurement
-    ];
+    const measurement =
+      this.measuredRef.current.getBoundingClientRect()[this.props.measurement];
     document.documentElement.style.setProperty(
       this.props.propertyName,
       `${measurement}px`

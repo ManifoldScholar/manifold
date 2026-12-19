@@ -36,14 +36,14 @@ export default function ResourceListItem({
     kind === "image"
       ? { src: attachmentStyles?.mediumLandscape, alt: attachmentAltText || "" }
       : variantThumbnailStyles?.mediumLandscape
-      ? {
-          src: variantThumbnailStyles.mediumLandscape,
-          alt: variantThumbnailAltText || ""
-        }
-      : {
-          src: attachmentStyles?.mediumLandscape,
-          alt: ""
-        };
+        ? {
+            src: variantThumbnailStyles.mediumLandscape,
+            alt: variantThumbnailAltText || ""
+          }
+        : {
+            src: attachmentStyles?.mediumLandscape,
+            alt: ""
+          };
 
   return resource ? (
     <li>

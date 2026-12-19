@@ -22,9 +22,7 @@ export default function HighContrastControls({
             className={classNames({
               "appearance-menu__button-base": true,
               "appearance-menu__high-contrast": true,
-              [`appearance-menu__high-contrast--${
-                option ? "high" : "low"
-              }`]: true,
+              [`appearance-menu__high-contrast--${option ? "high" : "low"}`]: true,
               "appearance-menu__high-contrast--active": highContrast === option
             })}
             aria-labelledby={`${uidSeed}-${option.toString()}`}

@@ -18,7 +18,8 @@ export const Link = styled.a`
   width: 100%;
   padding: 8px 20px;
   text-decoration: none;
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps};
 
   &:hover,

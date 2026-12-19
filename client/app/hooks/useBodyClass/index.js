@@ -5,9 +5,7 @@ const activeClasses = new Set();
 
 const updateBodyClass = () => {
   if (typeof document !== "undefined") {
-    document.body.className = Array.from(activeClasses)
-      .join(" ")
-      .trim();
+    document.body.className = Array.from(activeClasses).join(" ").trim();
   }
 };
 

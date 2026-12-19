@@ -10,12 +10,8 @@ import { generateFragmentFromRange } from "../helpers/text-fragments-polyfill/fr
 import * as Styled from "./styles";
 
 export default function AnnotatablePopup(props) {
-  const {
-    selectionState,
-    annotatableRef,
-    activeEvent,
-    activeAnnotation
-  } = props;
+  const { selectionState, annotatableRef, activeEvent, activeAnnotation } =
+    props;
   const popupRef = useRef();
 
   const showLinkMenu = activeEvent?.annotationIds && activeEvent?.link;

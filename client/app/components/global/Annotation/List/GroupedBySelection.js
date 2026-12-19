@@ -42,12 +42,8 @@ export default class GroupedList extends PureComponent {
   };
 
   render() {
-    const {
-      annotations,
-      saveAnnotation,
-      loginHandler,
-      closeDrawer
-    } = this.props;
+    const { annotations, saveAnnotation, loginHandler, closeDrawer } =
+      this.props;
 
     return (
       <div className="annotation-selection">

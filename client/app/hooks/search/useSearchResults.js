@@ -9,10 +9,10 @@ import PropTypes from "prop-types";
 const SearchResultsContext = createContext(null);
 
 export function SearchResultsProvider({ results, resultsMeta, children }) {
-  const value = useMemo(() => ({ results, resultsMeta }), [
-    results,
-    resultsMeta
-  ]);
+  const value = useMemo(
+    () => ({ results, resultsMeta }),
+    [results, resultsMeta]
+  );
 
   return (
     <SearchResultsContext.Provider value={value}>

@@ -154,8 +154,8 @@ export const getAnnotationProps = ({
   const interactiveTag = interactiveAttributes.href
     ? "a"
     : textAnnotationIds?.length > 0
-    ? "mark"
-    : null;
+      ? "mark"
+      : null;
 
   return {
     classes,

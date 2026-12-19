@@ -10,10 +10,10 @@ export default function CookiesForm({ submit, errors = [], actionData }) {
   const { t } = useTranslation();
   const settings = useSettings();
 
-  const manifoldAnalyticsEnabled = !settings?.attributes?.general
-    ?.disableInternalAnalytics;
-  const googleAnalyticsEnabled = !!settings?.attributes?.integrations
-    ?.gaFourTrackingId;
+  const manifoldAnalyticsEnabled =
+    !settings?.attributes?.general?.disableInternalAnalytics;
+  const googleAnalyticsEnabled =
+    !!settings?.attributes?.integrations?.gaFourTrackingId;
 
   const { currentUser } = useAuthentication();
   const { consentManifoldAnalytics, consentGoogleAnalytics } =

@@ -70,8 +70,8 @@ export default function Marker({ annotation }) {
   const kind = resource
     ? resource.attributes.kind
     : collection
-    ? "collection"
-    : "file";
+      ? "collection"
+      : "file";
 
   const icon = `resource${capitalize(kind)}64`;
 

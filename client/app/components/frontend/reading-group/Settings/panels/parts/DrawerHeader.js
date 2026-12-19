@@ -11,10 +11,8 @@ import Dialog from "components/global/dialog";
 export default function DrawerHeader({ readingGroup }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const {
-    confirm: confirmDelete,
-    confirmation: deleteConfirmation
-  } = useConfirmation();
+  const { confirm: confirmDelete, confirmation: deleteConfirmation } =
+    useConfirmation();
 
   const destroyGroup = useApiCallback(readingGroupsAPI.destroy);
 

@@ -8,7 +8,6 @@ import {
   ResponsiveContainer
 } from "recharts";
 
- 
 function LoadableChart({
   data,
   chartProps,

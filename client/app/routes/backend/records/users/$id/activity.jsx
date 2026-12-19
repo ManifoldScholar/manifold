@@ -77,10 +77,8 @@ export default function UserActivityRoute() {
 
   const deleteMembership = useApiCallback(readingGroupMembershipsAPI.destroy);
 
-  const {
-    listRef: rgListRef,
-    rememberRemoval: rememberMembershipRemoval
-  } = useFocusAfterRemoval(rgMemberships);
+  const { listRef: rgListRef, rememberRemoval: rememberMembershipRemoval } =
+    useFocusAfterRemoval(rgMemberships);
 
   const onDeleteMembership = (id, name, rg) => {
     confirm({

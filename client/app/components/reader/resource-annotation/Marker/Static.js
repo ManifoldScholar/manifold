@@ -17,8 +17,8 @@ export default function StaticMarker({ annotation }) {
   const kind = resource
     ? resource.attributes.kind
     : collection
-    ? "collection"
-    : "file";
+      ? "collection"
+      : "file";
 
   return (
     <Styled.Marker as="span" $static>

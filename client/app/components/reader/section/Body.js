@@ -24,10 +24,10 @@ export default function Body(props) {
     () => new BodyNodes.Helpers.NodeTreeIterator(props),
     [...deps]
   );
-  const elements = useMemo(() => iterator.visit(section.attributes.bodyJSON), [
-    iterator,
-    section.attributes.bodyJSON
-  ]);
+  const elements = useMemo(
+    () => iterator.visit(section.attributes.bodyJSON),
+    [iterator, section.attributes.bodyJSON]
+  );
 
   return (
     <ResourceMarkerContextProvider

@@ -28,8 +28,8 @@ export default function EditTrack({ loaderData: track }) {
   const resource = useOutletContext();
 
   const trackTitle = track?.attributes
-    ? track.attributes.label ??
-      t(`records.tracks.kind_${track?.attributes.kind}`)
+    ? (track.attributes.label ??
+      t(`records.tracks.kind_${track?.attributes.kind}`))
     : null;
 
   return (

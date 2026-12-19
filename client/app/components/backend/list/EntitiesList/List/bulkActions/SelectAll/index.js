@@ -29,8 +29,8 @@ export default function SelectAll({
   const ariaState = allPageSelected
     ? "true"
     : idsSelectedCount
-    ? "mixed"
-    : "false";
+      ? "mixed"
+      : "false";
 
   return (
     <>

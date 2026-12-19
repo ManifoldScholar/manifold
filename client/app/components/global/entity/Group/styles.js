@@ -16,7 +16,8 @@ export const Box = styled(AtomicBox)`
 
 export const Icon = styled(IconComposer)`
   display: inline-block;
-  transition: opacity ${defaultTransitionProps},
+  transition:
+    opacity ${defaultTransitionProps},
     transform ${defaultTransitionProps};
   transform: translateY(3px);
 

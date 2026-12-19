@@ -20,8 +20,9 @@ export function show(size, display = "inherit") {
 }
 
 export function fluidShrink(maxWidth, breakpoint = containerWidth.inner) {
-  return `min(${(parseInt(maxWidth, 10) / parseInt(breakpoint, 10)) *
-    100}vw, ${maxWidth})`;
+  return `min(${
+    (parseInt(maxWidth, 10) / parseInt(breakpoint, 10)) * 100
+  }vw, ${maxWidth})`;
 }
 
 // Interactions

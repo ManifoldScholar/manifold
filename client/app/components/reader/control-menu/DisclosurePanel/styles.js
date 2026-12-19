@@ -7,7 +7,8 @@ export const Panel = styled.div`
   .panel {
     inline-size: 100%;
     max-inline-size: 100dvw;
-    transition: transform ${defaultTransitionProps},
+    transition:
+      transform ${defaultTransitionProps},
       opacity ${defaultTransitionProps};
 
     ${respond(`inline-size: auto;`, 50)}

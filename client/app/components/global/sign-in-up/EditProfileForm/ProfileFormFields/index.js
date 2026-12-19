@@ -13,10 +13,8 @@ export default function ProfileFormFields({ mode }) {
   const formData = useContext(FormContext);
   const email = formData.getModelValue("attributes[email]");
 
-  const {
-    disallowEmailChange,
-    hideLocalLogin
-  } = settings?.attributes?.authentication ?? {};
+  const { disallowEmailChange, hideLocalLogin } =
+    settings?.attributes?.authentication ?? {};
 
   return (
     <>

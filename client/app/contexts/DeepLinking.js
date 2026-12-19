@@ -106,9 +106,10 @@ export function DeepLinkingProvider({ children }) {
     });
   }, []);
 
-  const has = useCallback(item => items.some(i => keyFor(i) === keyFor(item)), [
-    items
-  ]);
+  const has = useCallback(
+    item => items.some(i => keyFor(i) === keyFor(item)),
+    [items]
+  );
 
   // Session validation
   const [status, setStatus] = useState("loading");
@@ -230,12 +231,10 @@ export function useDeepLinking() {
 // Selection-only view, kept so existing consumers need no changes.
 export function useSelection() {
   const { items, add, remove, has } = useDeepLinking();
-  return useMemo(() => ({ items, add, remove, has }), [
-    items,
-    add,
-    remove,
-    has
-  ]);
+  return useMemo(
+    () => ({ items, add, remove, has }),
+    [items, add, remove, has]
+  );
 }
 
 export default DeepLinkingContext;

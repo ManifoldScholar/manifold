@@ -32,12 +32,8 @@ export default function Thumbnail({
 
   const entity = resource ?? collection;
 
-  const {
-    setResourceThumbs,
-    thumbCount,
-    layoutVersion,
-    fontsReady
-  } = useContext(ResourceMarkerContext);
+  const { setResourceThumbs, thumbCount, layoutVersion, fontsReady } =
+    useContext(ResourceMarkerContext);
 
   const [visible, setVisible] = useState(false);
   const [el, setEl] = useState(null);
@@ -144,16 +140,16 @@ export default function Thumbnail({
     kind === "image"
       ? { src: attachmentStyles?.mediumLandscape, alt: attachmentAltText || "" }
       : variantThumbnailStyles?.mediumLandscape
-      ? {
-          src: variantThumbnailStyles.mediumLandscape,
-          alt: variantThumbnailAltText || ""
-        }
-      : {
-          src:
-            thumbnailStyles?.mediumLandscape ??
-            attachmentStyles?.mediumLandscape,
-          alt: ""
-        };
+        ? {
+            src: variantThumbnailStyles.mediumLandscape,
+            alt: variantThumbnailAltText || ""
+          }
+        : {
+            src:
+              thumbnailStyles?.mediumLandscape ??
+              attachmentStyles?.mediumLandscape,
+            alt: ""
+          };
 
   const WrapperComponent = hidden ? Styled.PositionerWrapper : Styled.Wrapper;
   const wrapperProps = hidden

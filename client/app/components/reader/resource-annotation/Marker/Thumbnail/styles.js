@@ -21,7 +21,8 @@ export const Label = styled.span`
     var(--color-base-neutral40),
     var(--color-base-neutral75)
   );
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps},
     border-color ${defaultTransitionProps};
 `;
@@ -40,7 +41,8 @@ export const Content = styled.span`
   );
   border-bottom-left-radius: 6px;
   border-bottom-right-radius: 6px;
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps},
     border-color ${defaultTransitionProps};
 
@@ -68,8 +70,10 @@ export const Wrapper = styled.span`
   color: var(--color);
   cursor: pointer;
   transform: translateX(-50px);
-  transition: opacity ${defaultTransitionProps},
-    transform ${defaultTransitionProps}, box-shadow ${defaultTransitionProps},
+  transition:
+    opacity ${defaultTransitionProps},
+    transform ${defaultTransitionProps},
+    box-shadow ${defaultTransitionProps},
     color ${defaultTransitionProps};
 
   ${({ $visible }) => $visible && `opacity: 1; transform: translateX(0);`}

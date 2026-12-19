@@ -87,7 +87,8 @@ export const Link = styled(NavLink)`
   padding: 10px ${linkLateralPadding};
   text-decoration: none;
   background-color: var(--box-bg-color);
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps};
 
   ${({ $padded }) =>

@@ -134,7 +134,8 @@ export const Button = styled.button`
   padding: 10px 12px;
   text-decoration: none;
   background-color: var(--box-bg-color);
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps};
   align-self: end;
 

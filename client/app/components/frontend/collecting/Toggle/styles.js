@@ -173,7 +173,8 @@ export const Inner = styled.div`
   background-color: var(--toggle-bg-color);
   border-radius: 0.667em;
   box-shadow: var(--toggle-shadow, none);
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps};
 
   ${({ $view, $outlined }) => viewStyles($view, $outlined)}

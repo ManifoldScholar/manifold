@@ -22,13 +22,16 @@ export const Wrapper = styled("div")`
       transform: translateY(-13px);
     }
 
-    ${($count || $searchCount) &&
+    ${
+      ($count || $searchCount) &&
       `
-      @container (max-inline-size: ${$containerWrapPoint ||
-        entityFilterForm.flexBasis($count, $searchCount)}) {
+      @container (max-inline-size: ${
+        $containerWrapPoint || entityFilterForm.flexBasis($count, $searchCount)
+      }) {
         transform: translateY(0);
       }
-    `}
+    `
+    }
   `};
 `;
 

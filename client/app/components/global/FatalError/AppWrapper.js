@@ -47,14 +47,13 @@ export default function FatalErrorAppWrapper(props) {
         userMessage={
           isPost
             ? error.body
-            :
-            isRG
-            ? isAdmin
-              ? t("errors.access_denied.authorization_admin_reading_group")
-              : t("errors.access_denied.authorization_reading_group")
-            : t("errors.access_denied.authorization", {
-                title
-              })
+            : isRG
+              ? isAdmin
+                ? t("errors.access_denied.authorization_admin_reading_group")
+                : t("errors.access_denied.authorization_reading_group")
+              : t("errors.access_denied.authorization", {
+                  title
+                })
         }
         contained
         hideStatus

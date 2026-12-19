@@ -23,10 +23,10 @@ export default function EditProfileForm({ hideOverlay, mode }) {
     google: "yes"
   });
 
-  const manifoldAnalyticsEnabled = !settings?.attributes?.general
-    ?.disableInternalAnalytics;
-  const googleAnalyticsEnabled = !!settings?.attributes?.integrations
-    ?.gaFourTrackingId;
+  const manifoldAnalyticsEnabled =
+    !settings?.attributes?.general?.disableInternalAnalytics;
+  const googleAnalyticsEnabled =
+    !!settings?.attributes?.integrations?.gaFourTrackingId;
 
   const { addNotification } = useNotifications();
 

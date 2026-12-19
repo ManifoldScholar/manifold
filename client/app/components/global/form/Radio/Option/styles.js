@@ -27,7 +27,7 @@ export const WrapperLabel = styled.label`
 
   ${respond(`font-size: 16px;`, 60)}
 
-  not:(.search-query__filter-list-group) > & + & {
+  not: (.search-query__filter-list-group) > & + & {
     margin-top: 18px;
   }
 
@@ -110,7 +110,6 @@ export const RadioToggle = styled.span`
   ${RadioInput}:checked ~ &::before {
     opacity: 1;
   }
-
 `;
 
 export const ToggleLabel = styled.span`

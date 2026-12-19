@@ -54,9 +54,7 @@ class ColorScheme extends Component {
   }
 
   lighten(hexValue) {
-    return `${colorHelper(hexValue)
-      .lighten(5)
-      .toHexString()}`;
+    return `${colorHelper(hexValue).lighten(5).toHexString()}`;
   }
 
   setColorScheme() {

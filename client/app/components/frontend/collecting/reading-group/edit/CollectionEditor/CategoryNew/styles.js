@@ -21,7 +21,8 @@ export const Button = styled.button`
   letter-spacing: 0.089em;
   background-color: var(--button-tertiary-bg-color);
   border-radius: var(--box-border-radius);
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps};
 
   &:hover,

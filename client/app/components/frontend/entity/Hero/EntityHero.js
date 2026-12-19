@@ -44,8 +44,8 @@ export default function EntityHero({
     theme === "journal"
       ? Styled.JournalWrapper
       : theme === "issue"
-      ? Styled.IssueWrapper
-      : Styled.Wrapper;
+        ? Styled.IssueWrapper
+        : Styled.Wrapper;
 
   return (
     <WrapperComponent

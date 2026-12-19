@@ -39,9 +39,10 @@ export default function useFormField(name, options = {}) {
   } = options;
   const context = useContext(FormContext);
   const path = useMemo(() => brackets2dots(name), [name]);
-  const readPath = useMemo(() => (readFrom ? brackets2dots(readFrom) : null), [
-    readFrom
-  ]);
+  const readPath = useMemo(
+    () => (readFrom ? brackets2dots(readFrom) : null),
+    [readFrom]
+  );
 
   const value = useMemo(() => {
     if (!context) return undefined;

@@ -130,8 +130,8 @@ export const getAnnotationStyles = (
   const tag = interactiveAttributes.href
     ? "a"
     : removableHighlightId && removableHighlightId !== "selection"
-    ? "button"
-    : null;
+      ? "button"
+      : null;
 
   return {
     classes,

@@ -48,8 +48,8 @@ export default function MobileBreadcrumb({ links, journalIsActive }) {
         ? firstMatch.path === "/projects"
           ? { label: "titles.journals", path: "/journals" }
           : firstMatch.path === "/backend/projects"
-          ? { label: "titles.journals", path: "/backend/journals" }
-          : firstMatch
+            ? { label: "titles.journals", path: "/backend/journals" }
+            : firstMatch
         : firstMatch;
 
     if (first) {

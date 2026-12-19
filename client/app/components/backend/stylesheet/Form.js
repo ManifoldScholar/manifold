@@ -13,9 +13,10 @@ export default function StylesheetForm({
   cancelUrl
 }) {
   const { t } = useTranslation();
-  const fetchTextSections = useCallback(() => sectionsAPI.forText(textId), [
-    textId
-  ]);
+  const fetchTextSections = useCallback(
+    () => sectionsAPI.forText(textId),
+    [textId]
+  );
 
   return (
     <section>

@@ -39,8 +39,8 @@ function FiltersGroup(props) {
     filters?.length && !hideSearch
       ? t("filters.reset_search_and_filters")
       : filters?.length
-      ? t("filters.reset_filters")
-      : t("filters.reset_search");
+        ? t("filters.reset_filters")
+        : t("filters.reset_search");
 
   return (
     <Styled.Wrapper

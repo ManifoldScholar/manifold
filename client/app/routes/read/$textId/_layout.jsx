@@ -4,7 +4,11 @@ import Layout from "components/reader/layout";
 import Footers from "components/global/Footers";
 import Header from "components/reader/Header";
 import { textsAPI } from "api";
-import { useBodyClass, useAuthentication, useReaderLocationChange } from "hooks";
+import {
+  useBodyClass,
+  useAuthentication,
+  useReaderLocationChange
+} from "hooks";
 import { ReaderContext } from "app/contexts";
 import EventTracker, { EVENTS } from "components/global/EventTracker";
 import { readerReducer, initialReaderState } from "app/contexts/readerReducer";
@@ -50,9 +54,10 @@ export default function ReaderRoute({ loaderData: text }) {
 
   useReaderLocationChange(dispatch);
 
-  const contextValue = useMemo(() => ({ ...readerState, dispatch }), [
-    readerState
-  ]);
+  const contextValue = useMemo(
+    () => ({ ...readerState, dispatch }),
+    [readerState]
+  );
 
   const { colorScheme, highContrast } = readerState.colors;
   const bodyClass = `reader scheme-${colorScheme || "light"} ${

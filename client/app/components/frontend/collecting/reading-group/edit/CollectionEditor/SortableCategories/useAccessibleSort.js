@@ -40,57 +40,62 @@ export default function useAccessibleSort(
 
   const [targetCategory, setTargetCategory] = useState(null);
 
-  const onCollectableMove = sourceId => ({ id, type, direction }) => {
-    const target = getTargetCategory(
-      sourceId,
-      [...categories, { id: "$uncategorized$" }],
-      direction,
-      t
-    );
+  const onCollectableMove =
+    sourceId =>
+    ({ id, type, direction }) => {
+      const target = getTargetCategory(
+        sourceId,
+        [...categories, { id: "$uncategorized$" }],
+        direction,
+        t
+      );
 
-    if (!target) return;
+      if (!target) return;
 
-    setTargetCategory(target.id);
+      setTargetCategory(target.id);
 
-    const result = handleAddCollectableToCategory(
-      { data: { id, type, categoryId: sourceId } },
-      { id: target.id },
-      mappings
-    );
-    onCollectableDrop(result, { data: { id, type } });
-    announce(
-      t("messages.item_moved_category", {
-        category: target.title || t("common.uncategorized")
-      })
-    );
-  };
-
-  const onCollectableSort = sourceId => ({ id, type, direction }) => {
-    const list = mappings[sourceId][type];
-
-    const startIndex = list.findIndex(m => m === id);
-    const finishIndex = direction === "down" ? startIndex + 1 : startIndex - 1;
-
-    const result = {
-      ...mappings,
-      [sourceId]: {
-        ...mappings[sourceId],
-        [type]: reorderWithEdge({
-          axis: "vertical",
-          list,
-          startIndex,
-          indexOfTarget: finishIndex,
-          closestEdgeOfTarget: direction === "down" ? "bottom" : "top"
+      const result = handleAddCollectableToCategory(
+        { data: { id, type, categoryId: sourceId } },
+        { id: target.id },
+        mappings
+      );
+      onCollectableDrop(result, { data: { id, type } });
+      announce(
+        t("messages.item_moved_category", {
+          category: target.title || t("common.uncategorized")
         })
-      }
+      );
     };
-    onCollectableDrop(result, { data: { id, type } });
-    announce(
-      t("messages.item_moved_position", {
-        direction
-      })
-    );
-  };
+
+  const onCollectableSort =
+    sourceId =>
+    ({ id, type, direction }) => {
+      const list = mappings[sourceId][type];
+
+      const startIndex = list.findIndex(m => m === id);
+      const finishIndex =
+        direction === "down" ? startIndex + 1 : startIndex - 1;
+
+      const result = {
+        ...mappings,
+        [sourceId]: {
+          ...mappings[sourceId],
+          [type]: reorderWithEdge({
+            axis: "vertical",
+            list,
+            startIndex,
+            indexOfTarget: finishIndex,
+            closestEdgeOfTarget: direction === "down" ? "bottom" : "top"
+          })
+        }
+      };
+      onCollectableDrop(result, { data: { id, type } });
+      announce(
+        t("messages.item_moved_position", {
+          direction
+        })
+      );
+    };
 
   const onCategoryMove = element => (id, direction) => {
     const startIndex = categories.findIndex(c => c.id === id);

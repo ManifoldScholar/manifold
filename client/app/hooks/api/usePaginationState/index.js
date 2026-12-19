@@ -28,11 +28,10 @@ export default function usePaginationState(
     [size, setSize]
   );
 
-  const pagination = useMemo(() => ({ number, size, collectionProjects }), [
-    number,
-    size,
-    collectionProjects
-  ]);
+  const pagination = useMemo(
+    () => ({ number, size, collectionProjects }),
+    [number, size, collectionProjects]
+  );
 
   return [pagination, setPageNumber, setPageSize];
 }

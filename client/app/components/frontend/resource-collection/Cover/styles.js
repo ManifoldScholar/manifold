@@ -24,7 +24,8 @@ export const Cover = styled("div")`
   background-repeat: no-repeat;
   background-position: 50% 50%;
   background-size: cover;
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     box-shadow ${defaultTransitionProps};
 
   ${({ $isPlaceholder }) =>

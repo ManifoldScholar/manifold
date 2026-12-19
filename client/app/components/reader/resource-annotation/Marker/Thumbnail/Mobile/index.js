@@ -39,15 +39,16 @@ export default function ThumbnailMobile({
     kind === "image"
       ? { src: attachmentStyles?.smallLandscape, alt: attachmentAltText || "" }
       : variantThumbnailStyles?.smallLandscape
-      ? {
-          src: variantThumbnailStyles.smallLandscape,
-          alt: variantThumbnailAltText || ""
-        }
-      : {
-          src:
-            thumbnailStyles?.smallLandscape ?? attachmentStyles?.smallLandscape,
-          alt: ""
-        };
+        ? {
+            src: variantThumbnailStyles.smallLandscape,
+            alt: variantThumbnailAltText || ""
+          }
+        : {
+            src:
+              thumbnailStyles?.smallLandscape ??
+              attachmentStyles?.smallLandscape,
+            alt: ""
+          };
 
   return active ? (
     <Styled.Wrapper

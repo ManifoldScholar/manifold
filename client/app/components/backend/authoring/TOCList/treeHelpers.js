@@ -15,10 +15,7 @@ const nodeToUids = n => {
 };
 
 const getFinalParentChildren = children => {
-  return children
-    .map(nodeToUids)
-    .flat(100)
-    .filter(Boolean);
+  return children.map(nodeToUids).flat(100).filter(Boolean);
 };
 
 const formatTreeItem = (entry, parentId, depth = 1, finalParent) => {
@@ -47,8 +44,8 @@ const formatTreeItem = (entry, parentId, depth = 1, finalParent) => {
   const children = setFinalParent
     ? getFinalParentChildren(entry.children)
     : !finalParent
-    ? entry.children.map(c => (c ? c.uid : undefined)).filter(Boolean)
-    : [];
+      ? entry.children.map(c => (c ? c.uid : undefined)).filter(Boolean)
+      : [];
 
   return [
     {

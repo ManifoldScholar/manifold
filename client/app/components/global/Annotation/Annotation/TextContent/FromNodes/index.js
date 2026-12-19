@@ -63,7 +63,7 @@ function AnnotationWithNodes({
 
   const finalStack = siftHaystack();
   const nodesToRender =
-    finalStack?.children ?? finalStack?.content ? [finalStack] : undefined;
+    (finalStack?.children ?? finalStack?.content) ? [finalStack] : undefined;
 
   const { currentAnnotationStyle: annotationStyle } = useReadingGroups();
 

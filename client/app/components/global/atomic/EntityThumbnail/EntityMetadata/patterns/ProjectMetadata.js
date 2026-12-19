@@ -34,8 +34,8 @@ export default function ProjectMetadata({ entity, ...props }) {
     const date = draft
       ? null
       : showUpdated
-      ? data.updatedAt
-      : data.publicationDate;
+        ? data.updatedAt
+        : data.publicationDate;
 
     const prefix = showUpdated
       ? t("dates.updated_title_case")

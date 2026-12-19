@@ -4,10 +4,8 @@ import Badge from "../Badge";
 import * as Styled from "./styles";
 
 function ResourceCollectionTitle({ resourceCollection, titleAs = "h1" }) {
-  const {
-    titleFormatted,
-    collectionResourcesCount
-  } = resourceCollection.attributes;
+  const { titleFormatted, collectionResourcesCount } =
+    resourceCollection.attributes;
 
   return (
     <Styled.Container>

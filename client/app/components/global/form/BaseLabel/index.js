@@ -14,8 +14,8 @@ export default function BaseLabel({
     styleType === "primary"
       ? Styled.PrimaryLabel
       : styleType === "secondary"
-      ? Styled.SecondaryLabel
-      : Styled.TertiaryLabel;
+        ? Styled.SecondaryLabel
+        : Styled.TertiaryLabel;
 
   return (
     <Label

@@ -21,8 +21,8 @@ export default function JournalProperties() {
 
   // Maybe extract to a global setting in the future when set of features is enabled/disabled
   // based on the instance's external IDP
-  const showExternalId = !!settings?.attributes?.authentication
-    ?.identityProviders?.length;
+  const showExternalId =
+    !!settings?.attributes?.authentication?.identityProviders?.length;
 
   const createSubjectFromValue = name => {
     return createSubject({ type: "subject", attributes: { name } });

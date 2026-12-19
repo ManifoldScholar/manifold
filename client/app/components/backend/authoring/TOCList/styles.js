@@ -128,9 +128,9 @@ export const Inner = styled.div`
   ${({ $isDragging }) =>
     $isDragging && `background-color: var(--drawer-bg-color)`}
 
-    &:has(${ButtonGroup}:hover) {
-      background-color: var(--drawer-bg-color);
-    }
+  &:has(${ButtonGroup}:hover) {
+    background-color: var(--drawer-bg-color);
+  }
 
   ${({ $isTarget, $targetBlocked }) =>
     $isTarget &&

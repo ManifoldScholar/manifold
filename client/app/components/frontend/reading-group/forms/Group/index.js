@@ -9,10 +9,7 @@ import * as Styled from "./styles";
 import { clientUrl } from "lib/config";
 
 const generateToken = (length = 8) => {
-  const rand = () =>
-    Math.random(0)
-      .toString(36)
-      .substr(2);
+  const rand = () => Math.random(0).toString(36).substr(2);
   const token = tokenLength =>
     (rand() + rand() + rand() + rand()).substr(0, tokenLength);
   return token(length).toUpperCase();
@@ -31,8 +28,8 @@ function ReadingGroupForm({
   const { currentUser } = useAuthentication();
   const settings = useSettings();
 
-  const allowPublic = !settings?.attributes?.general
-    ?.disablePublicReadingGroups;
+  const allowPublic =
+    !settings?.attributes?.general?.disablePublicReadingGroups;
   const isNew = mode === "new";
 
   const [courseEnabled, setCourseEnabled] = useState(

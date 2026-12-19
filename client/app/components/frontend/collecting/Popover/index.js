@@ -74,7 +74,6 @@ function CollectingPopover({
   function settle(collectionId) {
     setPendingIds(previous => previous.filter(value => value !== collectionId));
     setOptimistic(previous => {
-       
       const { [collectionId]: _settled, ...rest } = previous;
       return rest;
     });

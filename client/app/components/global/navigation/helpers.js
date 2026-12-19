@@ -32,7 +32,8 @@ export const getAdminModeLabel = ({ currentUser, mode, t }) => {
 
 const FE_ROUTE_MAP = {
   resourceCollectionResource: {
-    regex: /^\/projects\/([A-Za-z0-9-]+)\/resource-collection\/([A-Za-z0-9-]+)\/resource/,
+    regex:
+      /^\/projects\/([A-Za-z0-9-]+)\/resource-collection\/([A-Za-z0-9-]+)\/resource/,
     link: `/backend/projects/resource`
   },
   resourceCollection: {

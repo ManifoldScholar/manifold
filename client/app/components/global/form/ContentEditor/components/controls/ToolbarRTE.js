@@ -44,12 +44,8 @@ export default function ToolbarRTE({ onClickUndo, onClickRedo, darkMode }) {
     ancestors = getAncestors(editor, iterator);
   }
 
-  const {
-    setSelectedCrumb,
-    selectedCrumb,
-    editingCrumb,
-    setEditingCrumb
-  } = useHtmlBreadcrumbs();
+  const { setSelectedCrumb, selectedCrumb, editingCrumb, setEditingCrumb } =
+    useHtmlBreadcrumbs();
 
   /* eslint-disable react-hooks/exhaustive-deps -- reset only when the selection changes */
   useEffect(() => {
@@ -231,8 +227,8 @@ export default function ToolbarRTE({ onClickUndo, onClickRedo, darkMode }) {
                 const color = rteElements.includes(tag)
                   ? "green"
                   : inlineNodes.includes(tag)
-                  ? "blue"
-                  : "violet";
+                    ? "blue"
+                    : "violet";
 
                 return (
                   <Fragment key={a}>

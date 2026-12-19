@@ -28,8 +28,8 @@ function SectionsList({
     error === "reorder"
       ? t("errors.section_reorder")
       : Array.isArray(error)
-      ? error.map(e => e.detail).join(". ")
-      : error;
+        ? error.map(e => e.detail).join(". ")
+        : error;
 
   const onReorder = async ({ id, title, position, ...rest }) => {
     setError(null);

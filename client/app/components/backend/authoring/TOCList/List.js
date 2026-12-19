@@ -156,8 +156,8 @@ export default function TOCList({ tree, setTree, textId, error, setError }) {
     error === "reorder"
       ? t("errors.toc_reorder")
       : Array.isArray(error)
-      ? error.map(e => e.detail).join(". ")
-      : error;
+        ? error.map(e => e.detail).join(". ")
+        : error;
 
   if (!tree) return null;
 

@@ -53,7 +53,11 @@ function ReaderFullNotesContainer({ closeCallback }) {
   const [filters, setFilters] = useFilterState(initialFilters);
 
   const isMe = currentGroupId === "me" || currentGroupId === "orphaned";
-  const { data: annotations, meta, refresh } = useFetch(
+  const {
+    data: annotations,
+    meta,
+    refresh
+  } = useFetch(
     () =>
       isMe
         ? meAPI.annotations(filters, pagination)

@@ -68,10 +68,7 @@ export const Kind = styled.label`
 
   ${respond(`flex-basis: calc(25% - ${GRID_GAP});`, 60)}
 
-  ${respond(
-    `flex-basis: calc(20% - ${GRID_GAP});`,
-    80
-  )}
+  ${respond(`flex-basis: calc(20% - ${GRID_GAP});`, 80)}
 
   &:hover,
   &:focus-within,

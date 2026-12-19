@@ -10,8 +10,8 @@ export const maybeHtml = item => {
   return isHtml
     ? { dangerouslySetInnerHTML: { ...item } }
     : hasTags
-    ? { dangerouslySetInnerHTML: { __html: item } }
-    : {};
+      ? { dangerouslySetInnerHTML: { __html: item } }
+      : {};
 };
 
 export const maybeReactNode = item => {

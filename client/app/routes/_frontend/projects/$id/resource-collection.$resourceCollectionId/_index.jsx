@@ -104,8 +104,12 @@ export default function ResourceCollectionDetailRoute({ loaderData }) {
   const settings = useSettings();
   const libraryDisabled = settings?.attributes?.general?.libraryDisabled;
 
-  const { data: resources, meta, initialAnnotations, initialAnnotationsMeta } =
-    loaderData || {};
+  const {
+    data: resources,
+    meta,
+    initialAnnotations,
+    initialAnnotationsMeta
+  } = loaderData || {};
 
   const { filters, setFilters } = useListSearchParams({
     defaultFilters: DEFAULT_FILTERS

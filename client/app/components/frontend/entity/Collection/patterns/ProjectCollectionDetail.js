@@ -17,10 +17,8 @@ function ProjectCollectionDetailEntityCollection({
   limit,
   ...passThroughProps
 }) {
-  const {
-    title,
-    descriptionFormatted: description
-  } = projectCollection.attributes;
+  const { title, descriptionFormatted: description } =
+    projectCollection.attributes;
   const headerLayout = getHeaderLayout(projectCollection);
   const image = getHeroImage(headerLayout, projectCollection);
   const imageAlt = projectCollection.attributes.heroAltText;

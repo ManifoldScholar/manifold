@@ -29,7 +29,8 @@ const pillBase = css`
   gap: 8px;
   width: max-content;
   cursor: pointer;
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps},
     border-color ${defaultTransitionProps};
 `;

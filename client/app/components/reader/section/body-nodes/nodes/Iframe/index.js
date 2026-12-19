@@ -50,8 +50,11 @@ class IframeNode extends Component {
   // Inline styles to pass through to the iframe. Width and height are omitted
   // because the responsive wrapper controls the frame's dimensions.
   get style() {
-    const { width: widthIgnored, height: heightIgnored, ...filteredStyle } =
-      this.props.attributes.style || {};
+    const {
+      width: widthIgnored,
+      height: heightIgnored,
+      ...filteredStyle
+    } = this.props.attributes.style || {};
     return filteredStyle;
   }
 

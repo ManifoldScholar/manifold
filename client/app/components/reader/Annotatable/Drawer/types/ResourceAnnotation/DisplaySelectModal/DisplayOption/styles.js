@@ -18,7 +18,8 @@ export const Option = styled.div`
   justify-content: center;
   flex-direction: column;
   align-items: center;
-  transition: background-color var(--transition-duration-default),
+  transition:
+    background-color var(--transition-duration-default),
     outline-color var(--transition-duration-default);
 
   > * + * {

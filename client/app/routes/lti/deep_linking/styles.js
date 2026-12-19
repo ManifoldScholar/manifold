@@ -20,7 +20,9 @@ export const Main = styled.main`
   padding-block-start: 70px;
   padding-block-end: 120px;
   padding-right: 24px;
-  transition: padding-right 0.25s ease, transform 0.25s ease;
+  transition:
+    padding-right 0.25s ease,
+    transform 0.25s ease;
 
   &:has(nav[data-lti-breadcrumb]) {
     padding-block-start: 30px;

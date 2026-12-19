@@ -34,7 +34,7 @@ export const Input = styled.input`
 export const Button = styled.button`
   ${buttonUnstyled}
   ${utilityPrimary}
-padding: 0 22px;
+  padding: 0 22px;
   margin-left: 12px;
   font-size: inherit;
   color: var(--strong-color);

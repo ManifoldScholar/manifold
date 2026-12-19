@@ -15,12 +15,8 @@ export default function UserGroupEntitlementForm({
   fetcher
 }) {
   const { t } = useTranslation();
-  const {
-    options,
-    updateOptions,
-    optionToLabel,
-    optionToValue
-  } = useEntitlementSubjectTypeahead();
+  const { options, updateOptions, optionToLabel, optionToValue } =
+    useEntitlementSubjectTypeahead();
 
   const isEdit = !!entitlement;
 

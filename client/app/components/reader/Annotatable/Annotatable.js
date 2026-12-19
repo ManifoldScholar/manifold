@@ -48,9 +48,10 @@ export class Annotatable extends Component {
 
   componentDidUpdate(prevProps, prevState) {
     if (!isEqual(this.props.annotations, prevProps.annotations)) {
-      const lastAnnotation = this.state.renderedAnnotations[
-        this.state.renderedAnnotations.length - 1
-      ];
+      const lastAnnotation =
+        this.state.renderedAnnotations[
+          this.state.renderedAnnotations.length - 1
+        ];
       // if the user just removed a highlight, make sure we don't overwrite it
       const wasRemoved = lastAnnotation?.attributes.removed;
       if (wasRemoved) {
@@ -386,13 +387,8 @@ export class Annotatable extends Component {
 
   selectionAnnotationFromAnnotation = annotation => {
     if (!annotation) return null;
-    const {
-      endChar,
-      endNode,
-      startChar,
-      startNode,
-      subject
-    } = annotation.attributes;
+    const { endChar, endNode, startChar, startNode, subject } =
+      annotation.attributes;
     return {
       endChar,
       endNode,
@@ -493,7 +489,7 @@ export class Annotatable extends Component {
         selection.setPosition(selectionNode, 1);
       }
     } catch (error) {
-      console.warn(error);  
+      console.warn(error);
     }
   };
 

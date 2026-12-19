@@ -18,7 +18,8 @@ export const Select = styled.select`
   border-radius: 6px;
   cursor: pointer;
   appearance: none;
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps};
 
   &:hover:not(:disabled) {

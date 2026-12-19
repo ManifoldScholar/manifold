@@ -6,9 +6,10 @@ export default function useSearch() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const query = useMemo(() => parseQueryFromUrl(location.search), [
-    location.search
-  ]);
+  const query = useMemo(
+    () => parseQueryFromUrl(location.search),
+    [location.search]
+  );
 
   const setQuery = useCallback(
     (patch, path) => {

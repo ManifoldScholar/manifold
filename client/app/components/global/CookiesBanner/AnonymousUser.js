@@ -26,13 +26,13 @@ export default function AnonymousUserBanner() {
         consentManifoldAnalytics: !manifoldAnalyticsEnabled
           ? null
           : typeof manifold === "boolean"
-          ? manifold
-          : all,
+            ? manifold
+            : all,
         consentGoogleAnalytics: !googleAnalyticsEnabled
           ? null
           : typeof google === "boolean"
-          ? google
-          : all
+            ? google
+            : all
       };
 
       cookie.write("anonAnalyticsConsent", JSON.stringify(prefs), {

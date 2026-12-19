@@ -15,7 +15,7 @@ export default function JournalSummaryEmpty({ journalSlug }) {
       ]}
     />
   );
-   
+
   return (
     <EntityCollection
       BodyComponent={() => (

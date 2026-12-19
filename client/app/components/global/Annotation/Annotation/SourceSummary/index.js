@@ -26,10 +26,8 @@ class SourceSummary extends React.PureComponent {
   }
 
   get source() {
-    const {
-      textTitleFormatted,
-      textSectionTitle
-    } = this.props.annotation.attributes;
+    const { textTitleFormatted, textSectionTitle } =
+      this.props.annotation.attributes;
 
     return (
       <Trans

@@ -160,7 +160,8 @@ export const Action = styled.button`
   border: 1px solid var(--color-base-neutral10);
   border-radius: 16px;
   transform: var(--Action-transform);
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps};
 
   &:hover {

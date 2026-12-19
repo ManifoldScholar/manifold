@@ -43,12 +43,8 @@ export default class TableCell extends React.PureComponent {
   }
 
   get listItemContainerClassNames() {
-    const {
-      columnPosition,
-      rowPosition,
-      textStyle,
-      viewportVisibility
-    } = this.props;
+    const { columnPosition, rowPosition, textStyle, viewportVisibility } =
+      this.props;
     return classNames({
       "table__list-item-container": !textStyle,
       "table__list-header-container": textStyle,

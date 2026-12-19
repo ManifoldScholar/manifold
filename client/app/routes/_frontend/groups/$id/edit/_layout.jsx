@@ -2,7 +2,8 @@ import {
   useNavigate,
   useParams,
   useOutletContext,
-  useLocation, useRevalidator
+  useLocation,
+  useRevalidator
 } from "react-router";
 import { useTranslation } from "react-i18next";
 import { readingGroupsAPI, collectingAPI, queryApi } from "api";

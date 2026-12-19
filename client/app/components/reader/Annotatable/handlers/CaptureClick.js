@@ -94,7 +94,8 @@ export default class AnnotatableCaptureClick extends Component {
   handleAnnotationClick(event, el) {
     const link = selectionHelpers.closest(el, "a");
 
-    const hashRegex = /#annotation-[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}/g;
+    const hashRegex =
+      /#annotation-[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}/g;
     const isAnnotationClick = hashRegex.test(link.hash);
 
     // Prevent native fragment navigation; annotation hashes are pushed

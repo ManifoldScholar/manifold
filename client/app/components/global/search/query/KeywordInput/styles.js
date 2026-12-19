@@ -20,7 +20,8 @@ export const Wrapper = styled.div`
   font-family: var(--font-family-sans);
   font-weight: var(--font-weight-regular);
   color: var(--color-base-neutral90);
-  transition: background-color ${defaultTransitionProps},
+  transition:
+    background-color ${defaultTransitionProps},
     color ${defaultTransitionProps};
 
   svg {

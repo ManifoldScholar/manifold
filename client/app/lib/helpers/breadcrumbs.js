@@ -97,18 +97,18 @@ export const getResourceBreadcrumbs = (
           }
         ]
       : resource
-      ? [
-          {
-            to: `/backend/projects/resource/${resource.id}`,
-            label: resource.attributes.title
-          }
-        ]
-      : [
-          {
-            to: `/backend/projects/${project.id}/resources/new`,
-            label: t("common.new")
-          }
-        ];
+        ? [
+            {
+              to: `/backend/projects/resource/${resource.id}`,
+              label: resource.attributes.title
+            }
+          ]
+        : [
+            {
+              to: `/backend/projects/${project.id}/resources/new`,
+              label: t("common.new")
+            }
+          ];
 
   return belongsToJournalIssue && project.relationships.journal
     ? [

@@ -1,4 +1,3 @@
- 
 import analytics from "./analytics.json";
 import entitlements from "./entitlements.json";
 import journals from "./journals.json";

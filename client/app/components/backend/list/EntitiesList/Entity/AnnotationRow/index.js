@@ -52,9 +52,7 @@ function AnnotationRow({
     >
       <Utility.IconComposer icon="delete32" size={26} />
     </button>
-  ) : (
-    undefined
-  );
+  ) : undefined;
 
   return (
     <Styled.Item className="entity-row entity-list__entity scheme-dark">

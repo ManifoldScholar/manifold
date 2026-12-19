@@ -56,8 +56,8 @@ export default function ApiDocsRoute({ loaderData }) {
             <p className="description">
               Nearly all changes to data stored in a Manifold installation occur over
               Manifold's API with a base URL of <em>${apiUrl}${
-          schema.basePath
-        }</em>.
+                schema.basePath
+              }</em>.
               The API is a <a href="https://en.wikipedia.org/wiki/Representational_state_transfer">
                 REST API
               </a>

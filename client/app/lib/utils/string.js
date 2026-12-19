@@ -36,10 +36,7 @@ export function hash(str) {
 
 export function capitalize(s, all = false) {
   if (all) {
-    return s
-      .split(" ")
-      .map(capitalize)
-      .join(" ");
+    return s.split(" ").map(capitalize).join(" ");
   }
   return s && s[0].toUpperCase() + s.slice(1);
 }
