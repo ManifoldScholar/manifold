@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+# Run the browser tests against a production build of the client and a fresh API,
+# in containers of their own.
+#
+# Usage: client/bin/e2e [playwright options]
+#
+# KEEP_STACK=1 leaves the containers running, so that the next run starts faster.
+# Run this again without it to remove them.
+
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
+
+compose() {
+  docker compose --project-name manifold-e2e \
+    --file docker-compose.yml --file docker-compose.e2e.yml "$@"
+}
+
+finish() {
+  status=$?
+  if [ "$status" -ne 0 ]; then
+    compose logs --tail 50 web client || true
+  fi
+  if [ -z "${KEEP_STACK:-}" ]; then
+    compose down --volumes --remove-orphans
+  fi
+  exit "$status"
+}
+trap finish EXIT
+
+compose up --build --detach --wait --wait-timeout 600 web client
+compose exec --no-TTY web bin/rails runner - < client/e2e/seed.rb
+
+pnpm --dir client test:e2e "$@"

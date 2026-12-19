@@ -14,3 +14,7 @@ tmp/*
 build/*
 
 .env.local
+
+# Browser tests
+/playwright-report/
+/test-results/

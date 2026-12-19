@@ -1,0 +1,22 @@
+# Overrides for the browser tests, which client/bin/e2e runs in their own Compose
+# project. The ports differ from development's so that both can run at once.
+services:
+  seaweedfs:
+    ports: !override []
+  web:
+    ports: !override ["127.0.0.1:23110:13110"]
+    environment:
+      CLIENT_BROWSER_API_URL: http://localhost:23110
+      CLIENT_URL: http://localhost:23100
+      DOMAIN: localhost
+      MANIFOLD_SETTINGS_STORAGE_PRIMARY: file
+  client:
+    build:
+      target: production
+    ports: !override ["127.0.0.1:23100:23100"]
+    environment:
+      NODE_ENV: production
+      CLIENT_SERVER_PORT: "23100"
+      CLIENT_URL: http://localhost:23100
+      CLIENT_BROWSER_API_URL: http://localhost:23110
+    volumes: !override []

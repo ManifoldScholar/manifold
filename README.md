@@ -164,6 +164,30 @@ The `spec` container is available for running the API test suite:
 docker compose exec spec bin/rspec
 ```
 
+### Running Client Tests
+
+Unit and component tests run with [Vitest](https://vitest.dev) and don't need the API:
+
+```sh
+cd client
+pnpm test        # or `pnpm test:watch`
+```
+
+Keep tests beside the code they cover. `*.test.js` files run in Node, for loaders, actions, and
+helpers. `*.test.jsx` files run in a simulated browser, for components and hooks. The helpers in
+`client/app/test` build loader arguments and answer API requests.
+
+Browser tests run with [Playwright](https://playwright.dev) against a production build and a fresh
+API, in containers of their own. They cover only the most important tasks:
+
+```sh
+cd client
+pnpm exec playwright install chromium   # once
+./bin/e2e
+```
+
+To use an installed copy of Chrome instead, set `E2E_CHANNEL=chrome`.
+
 ## About Manifold
 
 #### License
