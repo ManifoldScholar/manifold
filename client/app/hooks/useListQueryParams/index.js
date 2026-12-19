@@ -42,7 +42,7 @@ export default function useListQueryParams({
   }, [page, number]);
 
   // Filters
-  const filtersReset = useRef(initFilters);
+  const filtersReset = useRef(initFilters ?? {});
 
   const [filters, setFilterState] = useState({
     ...initFilters,
@@ -83,8 +83,8 @@ export default function useListQueryParams({
 
   // Legacy reset function for entityListSearchProps; frontend uses setFilters
   const onReset = useCallback(() => {
-    setFilters(filtersReset?.current);
-    updateFilterParams(filtersReset?.current);
+    setFilters(filtersReset.current);
+    updateFilterParams(filtersReset.current);
   }, [setFilters, updateFilterParams]);
 
   const searchProps = useCallback(() => {

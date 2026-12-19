@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router";
+import { clientUrl } from "lib/config";
 
 const ABSOLUTE_URL = /^[a-z][a-z\d+.-]*:/i;
 const BARE_HOST = /^[\w-]+(\.[\w-]+)+(?::\d+)?(\/|$|\?|#)/;
@@ -16,7 +17,7 @@ const BARE_HOST = /^[\w-]+(\.[\w-]+)+(?::\d+)?(\/|$|\?|#)/;
 function resolve(url) {
   if (ABSOLUTE_URL.test(url)) {
     const parsed = new URL(url);
-    const isLocal = parsed.host === import.meta.env.VITE_DOMAIN;
+    const isLocal = parsed.host === new URL(clientUrl).host;
     return isLocal
       ? {
           local: true,

@@ -16,6 +16,7 @@ export default function Text({ text, section, annotations }) {
 
   const { visibilityFilters, typography, colors } = useContext(ReaderContext);
 
+  const [bodyEl, setBodyEl] = useState(null);
   const [filteredAnnotations, setFilteredAnnotations] = useState(
     filterAnnotations(annotations, visibilityFilters)
   );
@@ -98,11 +99,13 @@ export default function Text({ text, section, annotations }) {
           ) => (
             <div className={containerClass}>
               <div
+                ref={setBodyEl}
                 data-id="body"
                 id="manifold-text-section"
                 className={textSectionClass}
               >
                 <Body
+                  bodyEl={bodyEl}
                   location={location}
                   pendingAnnotation={pendingAnnotation}
                   annotations={adjustedAnnotations}

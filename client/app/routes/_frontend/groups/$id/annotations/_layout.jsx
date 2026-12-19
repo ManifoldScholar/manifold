@@ -7,7 +7,10 @@ import { useListFilters, useListSearchParams } from "hooks";
 import OutletWithDrawers from "components/global/router/OutletWithDrawers";
 import * as Styled from "./styles";
 
-const DEFAULT_FILTERS = { formats: ["annotation"] };
+const DEFAULT_FILTERS = {
+  formats: ["annotation"],
+  order: "created_at DESC"
+};
 
 export const loader = async ({ params, context, url }) => {
   const fetchFn = (filters, pagination) =>

@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
-import HeadContent from "components/global/HeadContent";
 import { useLocation } from "react-router";
 import { useNotifications } from "hooks";
 import SignInUp from "components/global/sign-in-up";
@@ -34,18 +33,15 @@ export default function Login({ isSignUp = false }) {
   }, [location, addNotification, notifications, t]);
 
   return (
-    <>
-      <HeadContent title={t("titles.login")} appendDefaultTitle />
-      <Styled.Section className="bg-neutral05">
-        <h1 className="screen-reader-text">{t("titles.login")}</h1>
-        <Styled.FormContainer className="container">
-          <SignInUp.Interface
-            showLogout
-            defaultView={isSignUp ? "terms" : "login"}
-          />
-        </Styled.FormContainer>
-      </Styled.Section>
-    </>
+    <Styled.Section className="bg-neutral05">
+      <h1 className="screen-reader-text">{t("titles.login")}</h1>
+      <Styled.FormContainer className="container">
+        <SignInUp.Interface
+          showLogout
+          defaultView={isSignUp ? "terms" : "login"}
+        />
+      </Styled.FormContainer>
+    </Styled.Section>
   );
 }
 

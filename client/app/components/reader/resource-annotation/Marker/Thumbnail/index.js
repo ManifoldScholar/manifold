@@ -17,8 +17,6 @@ export default function Thumbnail({
   onMouseLeave,
   handleClick
 }) {
-  const { setResourceThumbs, thumbCount } = useContext(ResourceMarkerContext);
-
   const annotations = useLoaderCollection("annotations");
   const resources = useLoaderCollection("resources");
   const resourceCollections = useLoaderCollection("resource_collections");
@@ -33,6 +31,13 @@ export default function Thumbnail({
   );
 
   const entity = resource ?? collection;
+
+  const {
+    setResourceThumbs,
+    thumbCount,
+    layoutVersion,
+    fontsReady
+  } = useContext(ResourceMarkerContext);
 
   const [visible, setVisible] = useState(false);
   const [el, setEl] = useState(null);
@@ -100,7 +105,8 @@ export default function Thumbnail({
     fontSize.current,
     margins.current,
     width,
-    thumbCount
+    thumbCount,
+    layoutVersion
   ]);
   /* eslint-enable react-hooks/exhaustive-deps */
 
@@ -124,6 +130,7 @@ export default function Thumbnail({
 
   const {
     title,
+    titleFormatted,
     kind,
     variantThumbnailStyles,
     thumbnailStyles,
@@ -153,7 +160,8 @@ export default function Thumbnail({
   const wrapperProps = hidden
     ? { "aria-hidden": true }
     : {
-        $visible: visible,
+        // Only an explicit false hides; undefined without the provider.
+        $visible: visible && fontsReady !== false,
         $active: active,
         onMouseEnter,
         onMouseLeave,
@@ -175,7 +183,14 @@ export default function Thumbnail({
             <Styled.Image {...imgProps} />
           </Styled.ImageWrapper>
         )}
-        <Styled.Title>{title}</Styled.Title>
+        {/* Only resource titles support markdown formatting. */}
+        {resource ? (
+          <Styled.Title
+            dangerouslySetInnerHTML={{ __html: titleFormatted ?? title }}
+          />
+        ) : (
+          <Styled.Title>{title}</Styled.Title>
+        )}
       </Styled.Content>
     </WrapperComponent>
   );

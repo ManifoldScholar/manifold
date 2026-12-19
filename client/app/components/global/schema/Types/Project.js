@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import { renderOffer, renderSeries, renderNamesList } from "../helpers";
 import BaseSchema from "../BaseSchema";
 import { partition } from "lodash-es";
+import { clientUrl } from "lib/config";
 
 export default class Project extends PureComponent {
   static displayName = "Schema.Project";
@@ -72,7 +73,7 @@ export default class Project extends PureComponent {
       avatarStyles
     } = this.attributes;
     const { creators, flattenedCollaborators } = this.relationships;
-    const hostname = import.meta.env.VITE_CLIENT_URL;
+    const hostname = clientUrl;
 
     /* eslint-disable-next-line no-unused-vars */
     const [authors, others] = partition(flattenedCollaborators, fc =>

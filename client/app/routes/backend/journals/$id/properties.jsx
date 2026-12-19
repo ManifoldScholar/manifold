@@ -6,7 +6,7 @@ import Form from "components/global/form";
 import FormContainer from "components/global/form/Container";
 import { subjectsAPI, tagsAPI, journalsAPI } from "api";
 import formAction from "lib/react-router/helpers/formAction";
-import { useApiCallback } from "hooks";
+import { useApiCallback, useSettings } from "hooks";
 
 export const action = formAction({
   mutation: ({ data, params }) => journalsAPI.update(params.id, data)
@@ -17,6 +17,12 @@ export default function JournalProperties() {
   const { t } = useTranslation();
   const fetcher = useFetcher();
   const createSubject = useApiCallback(subjectsAPI.create);
+  const settings = useSettings();
+
+  // Maybe extract to a global setting in the future when set of features is enabled/disabled
+  // based on the instance's external IDP
+  const showExternalId = !!settings?.attributes?.authentication
+    ?.identityProviders?.length;
 
   const createSubjectFromValue = name => {
     return createSubject({ type: "subject", attributes: { name } });
@@ -65,17 +71,19 @@ export default function JournalProperties() {
                 name="attributes[pendingSlug]"
                 placeholder={t("journals.forms.properties.slug_placeholder")}
               />
-              <Form.TextInput
-                wide
-                label={t("journals.forms.properties.external_id_label")}
-                name="attributes[externalIdentifier]"
-                placeholder={t(
-                  "journals.forms.properties.external_id_placeholder"
-                )}
-                instructions={t(
-                  "journals.forms.properties.external_id_instructions"
-                )}
-              />
+              {showExternalId && (
+                <Form.TextInput
+                  wide
+                  label={t("journals.forms.properties.external_id_label")}
+                  name="attributes[externalIdentifier]"
+                  placeholder={t(
+                    "journals.forms.properties.external_id_placeholder"
+                  )}
+                  instructions={t(
+                    "journals.forms.properties.external_id_instructions"
+                  )}
+                />
+              )}
               <Project.Form.AvatarBuilder wide />
             </Form.FieldGroup>
             <Form.FieldGroup

@@ -1,23 +1,40 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useRef, useId } from "react";
 import PropTypes from "prop-types";
-import classNames from "classnames";
-import { useFetcher } from "react-router";
-import Dialog from "components/frontend/collecting/Dialog";
+import { useRevalidator } from "react-router";
+import { collectingAPI } from "api";
+import Popover from "components/frontend/collecting/Popover";
 import Text from "./Text";
 import Icons from "./Icons";
 import { inCollections } from "../helpers";
-import { useAuthentication, useReadingGroups } from "hooks";
+import { useApiCallback, useAuthentication, useReadingGroups } from "hooks";
+import * as Styled from "./styles";
 
 const COLLECTABLE_TYPE_RESTRICTED_LIST = ["journals"];
 
-function determineView(collected, hovered, isCollecting) {
+/**
+ * Returns the toggle view. The views are:
+ *
+ * - `add`: uncollected, resting.
+ * - `add-active`: uncollected, hovered or popover open.
+ * - `remove`: collected (or collecting), resting.
+ * - `remove-active`: collected, hovered; clicking removes directly.
+ * - `collected-active`: collected, hovered or popover open, when the toggle
+ *   opens the popover rather than removing directly.
+ *
+ * @param {boolean} collected
+ * @param {boolean} active
+ * @param {boolean} isCollecting
+ * @param {boolean} hasReadingGroups
+ * @returns {string}
+ */
+function determineView(collected, active, isCollecting, hasReadingGroups) {
   if (collected) {
-    if (hovered) return "remove-active";
+    if (active) return hasReadingGroups ? "collected-active" : "remove-active";
     return "remove";
   } else if (isCollecting) {
     return "remove";
   } else {
-    if (hovered) return "add-active";
+    if (active) return "add-active";
     return "add";
   }
 }
@@ -36,16 +53,6 @@ function normalizeTitle(collectable) {
   return "";
 }
 
-function buildCollection(collection) {
-  if (
-    collection?.type === "readingGroups" ||
-    collection?.type === "reading-groups"
-  ) {
-    return { type: collection.type, id: collection.id };
-  }
-  return { type: "users" };
-}
-
 function CollectingToggle({
   collectable,
   inline = true,
@@ -56,108 +63,105 @@ function CollectingToggle({
   hiddenIfUncollected
 }) {
   const [hovered, setHovered] = useState(false);
-  const [dialogVisible, setDialogVisible] = useState(false);
-  const [lastIntent, setLastIntent] = useState(null);
+  const [isCollecting, setIsCollecting] = useState(false);
+  const [popoverOpen, setPopoverOpen] = useState(false);
+  // Defaulting to `true` keeps the server and first client render identical.
+  const [popoverSupported, setPopoverSupported] = useState(true);
 
-  const { readingGroups } = useReadingGroups();
+  const popoverId = useId();
+  const [wrapperEl, setWrapperEl] = useState(null);
+  const [popoverEl, setPopoverEl] = useState(null);
 
-  const myCollectableReadingGroups = !Array.isArray(readingGroups)
+  const { readingGroups: myReadingGroups } = useReadingGroups();
+
+  const myCollectableReadingGroups = !Array.isArray(myReadingGroups)
     ? []
-    : readingGroups.filter(rg => rg?.attributes?.abilities?.update);
+    : myReadingGroups.filter(rg => rg?.attributes?.abilities?.update);
 
   useEffect(() => {
-    if (dialogVisible && onDialogOpen) onDialogOpen();
-  }, [dialogVisible, onDialogOpen]);
+    setPopoverSupported("popover" in HTMLElement.prototype);
+  }, []);
+
+  useEffect(() => {
+    if (!popoverOpen || !onDialogOpen) return;
+    onDialogOpen();
+  }, [popoverOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const { currentUser } = useAuthentication();
-  const fetcher = useFetcher();
-  const handledFetcherDataRef = useRef(null);
 
-  const collected = inCollections(collectable, currentUser, ...readingGroups);
-  const isCollecting = fetcher.state !== "idle" && lastIntent === "collect";
+  const { revalidate } = useRevalidator();
+  const collect = useApiCallback(collectingAPI.collect);
+  const remove = useApiCallback(collectingAPI.remove);
 
-  useEffect(() => {
-    if (fetcher.state !== "idle") return;
-    if (!fetcher.data || fetcher.data === handledFetcherDataRef.current) return;
-    handledFetcherDataRef.current = fetcher.data;
-    if (fetcher.data.success && lastIntent === "remove" && onUncollect) {
-      onUncollect();
-    }
-    if (fetcher.data.errors) {
-      console.error("Collection operation failed:", fetcher.data.errors);
-    }
-  }, [fetcher.state, fetcher.data, lastIntent, onUncollect]);
+  const collected = inCollections(collectable, currentUser, ...myReadingGroups);
 
-  const view = determineView(collected, hovered, isCollecting);
-  const hasReadingGroups = myCollectableReadingGroups?.length > 0;
+  // Without native popover support the toggle degrades to the
+  // no-reading-groups behavior (star/unstar "My Starred" directly), so core
+  // functionality survives and the popover markup is never rendered there.
+  const hasReadingGroups =
+    myCollectableReadingGroups?.length > 0 && popoverSupported;
+  // While the popover is open the toggle keeps its active presentation, and
+  // a collected toggle with reading groups uses `collected-active` so it
+  // reads as a picker rather than a remove action.
+  const view = determineView(
+    collected,
+    hovered || popoverOpen,
+    isCollecting,
+    hasReadingGroups
+  );
   const collectableTitle = normalizeTitle(collectable);
   const useOutlinedStarIcon = outlined && view === "add";
 
-  const screenReaderButtonProps = () => {
-    if (!hasReadingGroups) return {};
-    return {
-      "aria-haspopup": true,
-      "aria-expanded": dialogVisible
-    };
-  };
+  // These call the API directly rather than submitting a fetcher so that each
+  // popover row gets its own promise, and toggling several rows in quick
+  // succession doesn't cancel earlier requests.
+  async function doCollect(collection = currentUser) {
+    setHovered(false);
+    setIsCollecting(true);
+    try {
+      await collect([collectable], collection);
+      await revalidate();
+    } finally {
+      setIsCollecting(false);
+    }
+  }
 
-  const doCollect = useCallback(
-    (collection = currentUser) => {
-      setHovered(false);
-      setLastIntent("collect");
-      fetcher.submit(
-        JSON.stringify({
-          intent: "collect",
-          collectables: [collectable],
-          collection: buildCollection(collection)
-        }),
-        {
-          method: "post",
-          encType: "application/json",
-          action: "/actions/collect"
-        }
-      );
-    },
-    [collectable, currentUser, fetcher]
-  );
+  async function doRemove(collection = currentUser) {
+    setHovered(false);
+    await remove([collectable], collection);
+    await revalidate();
+    if (onUncollect) onUncollect(collection);
+  }
 
-  const doRemove = useCallback(
-    (collection = currentUser) => {
-      setHovered(false);
-      setLastIntent("remove");
-      fetcher.submit(
-        JSON.stringify({
-          intent: "remove",
-          collectables: [collectable],
-          collection: buildCollection(collection)
-        }),
-        {
-          method: "post",
-          encType: "application/json",
-          action: "/actions/collect"
-        }
-      );
-    },
-    [collectable, currentUser, fetcher]
-  );
+  /**
+   * Hides the popover. Native hide restores focus to the invoker whenever
+   * focus was inside the popover. `onDialogClose` fires from the `toggle`
+   * event, so every dismissal path (light dismiss, Escape, submit,
+   * focus-out) reports consistently.
+   */
+  function closePopover() {
+    if (popoverEl?.matches(":popover-open")) popoverEl.hidePopover();
+  }
 
-  const onClick = useCallback(
-    event => {
-      event.stopPropagation();
-      // show dialog if user belongs to any RGs
-      if (hasReadingGroups) return setDialogVisible(true);
+  function handlePopoverChange(collection, shouldCollect) {
+    return shouldCollect ? doCollect(collection) : doRemove(collection);
+  }
 
-      // user belongs to no RGs;
-      // if collected previously, remove;
-      // otherwise collect
-      collected ? doRemove() : doCollect();
-    },
-    [hasReadingGroups, collected, doRemove, doCollect]
-  );
+  function onClick() {
+    // if user belongs to any RGs, the browser toggles the popover via the
+    // button's `popovertarget`; nothing else to do here
+    if (hasReadingGroups) return;
+
+    // user belongs to no RGs;
+    // if collected previously, remove;
+    // otherwise collect
+    const request = collected ? doRemove() : doCollect();
+    request.catch(error => {
+      console.error("Collection operation failed:", error);
+    });
+  }
 
   function onEnter() {
-    // don't change toggle presentation if user needs to open dialog
-    if (collected && hasReadingGroups) return;
     setHovered(true);
   }
 
@@ -165,64 +169,92 @@ function CollectingToggle({
     setHovered(false);
   }
 
-  const handleDialogChange = useCallback(
-    (isCollected, collection) => {
-      if (isCollected) return doRemove(collection);
-      doCollect(collection);
-    },
-    [doRemove, doCollect]
-  );
+  // Holds the latest `onDialogClose` so the toggle listener below doesn't
+  // need to be re-attached when the prop changes identity.
+  const onDialogCloseRef = useRef(onDialogClose);
+  onDialogCloseRef.current = onDialogClose;
 
-  function handleDialogClose() {
-    setDialogVisible(false);
-    if (onDialogClose) onDialogClose();
-  }
+  // Keeps React state in sync with the native popover state. The listener is
+  // attached in an effect keyed on the element (from a callback ref)
+  // because the popover can mount after the toggle. The native `toggle`
+  // event does not bubble, so it must be bound to the popover element
+  // itself.
+  useEffect(() => {
+    if (!popoverEl) return;
+    const handleToggle = event => {
+      const isOpen = event.newState === "open";
+      setPopoverOpen(isOpen);
+      if (!isOpen && onDialogCloseRef.current) onDialogCloseRef.current();
+    };
+    popoverEl.addEventListener("toggle", handleToggle);
+    return () => popoverEl.removeEventListener("toggle", handleToggle);
+  }, [popoverEl]);
 
+  useEffect(() => {
+    if (!wrapperEl) return;
+    const handleFocusOut = event => {
+      if (!popoverOpen) return;
+      // Safari doesn't focus buttons on click, so a mousedown on
+      // a row in the popover blurs the active element with a null
+      // relatedTarget. Mouse dismissal is handled by native light dismiss, so
+      // it's safe to ignore a null relatedTarget here.
+      if (!event.relatedTarget) return;
+      // Do nothing if new focus is still inside the wrapper
+      if (wrapperEl.contains(event.relatedTarget)) return;
+      closePopover();
+    };
+    wrapperEl.addEventListener("focusout", handleFocusOut);
+    return () => wrapperEl.removeEventListener("focusout", handleFocusOut);
+  }, [wrapperEl, popoverOpen, popoverEl]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (popoverOpen && popoverEl) popoverEl.focus();
+  }, [popoverOpen, popoverEl]);
+
+  // The collectable can be missing while its owner is still loading (e.g. the
+  // reader header renders before the text has been fetched).
   if (
     !currentUser ||
-    COLLECTABLE_TYPE_RESTRICTED_LIST.includes(collectable?.type)
+    !collectable ||
+    COLLECTABLE_TYPE_RESTRICTED_LIST.includes(collectable.type)
   )
     return null;
 
+  // Ancestors (e.g. the reader header) have click handlers; clicks in the
+  // popover, a React descendant of this wrapper, must not trigger them.
   return (
-    <>
-      <button
+    <Styled.Wrapper
+      ref={setWrapperEl}
+      onClick={event => event.stopPropagation()}
+    >
+      <Styled.Toggle
         onClick={onClick}
+        popovertarget={hasReadingGroups ? popoverId : undefined}
+        aria-haspopup={hasReadingGroups ? "dialog" : undefined}
         onMouseEnter={onEnter}
         onMouseLeave={onLeave}
         onFocus={onEnter}
         onBlur={onLeave}
-        className={classNames({
-          "collecting-toggle": true,
-          "collecting-toggle--inline": inline,
-          "collecting-toggle--project-cover": !inline,
-          "collecting-toggle--outlined": outlined,
-          "collecting-toggle--filled-always": !outlined,
-          "collecting-toggle--toc-hidden": hiddenIfUncollected && !collected
-        })}
-        {...screenReaderButtonProps()}
+        $variant={inline ? "inline" : "project-cover"}
+        $hidden={hiddenIfUncollected && !collected}
       >
-        <div
-          className={classNames({
-            "collecting-toggle__inner": true,
-            [`collecting-toggle__inner--${view}`]: true
-          })}
-        >
+        <Styled.Inner $view={view} $outlined={outlined}>
           <Icons useOutline={useOutlinedStarIcon} />
-          <Text view={view} />
-        </div>
-      </button>
-      {dialogVisible && (
-        <Dialog
+          <Text view={view} disclosure={hasReadingGroups} />
+        </Styled.Inner>
+      </Styled.Toggle>
+      {hasReadingGroups && (
+        <Popover
+          id={popoverId}
           collectable={collectable}
           title={collectableTitle}
           readingGroups={myCollectableReadingGroups}
           currentUser={currentUser}
-          onChange={handleDialogChange}
-          onClose={handleDialogClose}
+          onChange={handlePopoverChange}
+          popoverRef={setPopoverEl}
         />
       )}
-    </>
+    </Styled.Wrapper>
   );
 }
 

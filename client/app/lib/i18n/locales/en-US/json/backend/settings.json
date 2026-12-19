@@ -101,8 +101,7 @@
       "text_label": "Text",
       "text_placeholder": "Enter Top Bar Text",
       "color_label": "Color",
-      "color_placeholder": "Enter Top Bar Color",
-      "color_instructions": "Enter a color in one of the following formats: CSS color keyword, hexadecimal, rgb, rgba, hsl, hsla, or hwb. Leave blank to restore default accent color.",
+      "color_instructions": "Enter a color in an accepted CSS color format. Leave blank to restore default accent color.",
       "top_bar_url_label": "URL",
       "top_bar_url_placeholder": "Enter Top Bar Link URL",
       "mode_label": "Top Bar Display Mode",
@@ -158,7 +157,6 @@
       "closing_label": "Email closing",
       "closing_placeholder": "Sincerely,<br/>The Manifold Team",
       "closing_instructions": "How do you want to close emails sent by Manifold?",
-      "delivery_header": "Email Delivery Method",
       "config_header": "{{method}} Configuration",
       "smtp_address_label": "SMTP Address",
       "smtp_address_instructions": "Allows you to use a remote mail server.",
@@ -168,10 +166,6 @@
       "smtp_user_instructions": "If your mail server requires authentication, set the username in this setting.",
       "smtp_password_label": "SMTP Password",
       "smtp_password_instructions": "If your mail server requires authentication, set the password in this setting.",
-      "sendmail_loc_label": "Sendmail Location",
-      "sendmail_loc_instructions": "The location of the sendmail executable. Defaults to /usr/sbin/sendmail.",
-      "sendmail_args_label": "Sendmail Arguments",
-      "sendmail_args_instructions": "The command line arguments. Defaults to -i with -f sender@address added automatically before the message is sent.",
       "send_test": "Send test email"
     },
     "export_targets": {
@@ -203,6 +197,34 @@
       "admin_email_label": "Admin Email",
       "directory_enabled_label": "Enable Directory Feed",
       "directory_enabled_instructions": "Expose content from this instance for publication in the Manifold Directory on manifoldapp.org"
+    },
+    "lti": {
+      "header": "Learning Tools Interoperability (LTI v1.3) (Experimental)",
+      "instructions": "LTI support is an experimental feature. You may encounter issues when using Manifold with your Learning Management System (LMS).",
+      "enabled": "Enabled",
+      "enabled_instructions": "Allow Learning Management Systems (LMSes) to connect to this instance via LTI tools",
+      "autoregistration": "Allow Autoregistration",
+      "autoregistration_instructions": "LMSes register Manifold as an LTI tool dynamically using a registration URL",
+      "registrations": {
+        "header": "Current LMS Registrations",
+        "instructions": "Learning Management Systems that have registered with this instance. New registrations are pending until approved, and only approved registrations can be used. Denied registrations stay inactive. Blocked registrations are inactive and prevent the LMS from registering again from the same domain. Deleting a blocked registration lifts the block.",
+        "empty": "No Learning Management Systems have registered with this instance.",
+        "client_id": "Client ID: {{ clientId }}",
+        "states": {
+          "pending": "Pending",
+          "denied": "Denied",
+          "blocked": "Blocked"
+        },
+        "actions": {
+          "approve": "Approve registration",
+          "deny": "Deny registration",
+          "block": "Block registration"
+        },
+        "transition_error_heading": "Unable to update registration",
+        "transition_error": "The registration could not be updated. Please try again.",
+        "deployment_count_one": "{{ count }} deployment",
+        "deployment_count_other": "{{ count }} deployments"
+      }
     }
   }
 }

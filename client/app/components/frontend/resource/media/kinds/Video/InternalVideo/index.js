@@ -9,6 +9,7 @@ function ResourceMediaVideoInternal({ resource, active = true }) {
     variantThumbnailStyles,
     attachmentStyles,
     title,
+    titlePlaintext,
     allowDownload
   } = resource.attributes;
 
@@ -46,7 +47,7 @@ function ResourceMediaVideoInternal({ resource, active = true }) {
   return (
     <Suspense fallback={null}>
       <LoadablePlayer
-        title={title}
+        title={titlePlaintext ?? title}
         src={src}
         poster={poster}
         tracks={tracks}

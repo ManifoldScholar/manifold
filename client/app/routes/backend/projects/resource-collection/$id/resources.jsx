@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOutletContext, useRevalidator } from "react-router";
 import { resourceCollectionsAPI, projectsAPI } from "api";
-import { useListQueryParams, useApiCallback } from "hooks";
+import { useListQueryParams, useApiCallback, useNotifications } from "hooks";
 import EntitiesList, {
   Search,
   ResourceRow
@@ -49,6 +50,7 @@ export default function ResourceCollectionResources({ loaderData }) {
   const { t } = useTranslation();
   const resourceCollection = useOutletContext();
   const { revalidate } = useRevalidator();
+  const { addNotification } = useNotifications();
 
   const { data: resources, meta, project } = loaderData;
 
@@ -61,39 +63,54 @@ export default function ResourceCollectionResources({ loaderData }) {
     initSearchProps: dynamicSearchProps(project)
   });
 
-  const updateCollection = useApiCallback(resourceCollectionsAPI.update);
+  const addResource = useApiCallback(resourceCollectionsAPI.addResource);
+  const removeResource = useApiCallback(resourceCollectionsAPI.removeResource);
 
-  const updateResources = async data => {
-    const adjustedResources = data.map(r => ({
-      id: r.id,
-      type: r.type
-    }));
+  // Track membership locally so each switch reflects its own request, however
+  // quickly several are toggled.
+  const [memberIds, setMemberIds] = useState(
+    () => new Set((collectionResources ?? []).map(r => r.id))
+  );
 
-    const update = {
-      type: "resourceCollections",
-      id: resourceCollection.id,
-      relationships: { resources: { data: adjustedResources } }
-    };
+  const setMembership = (id, isMember) =>
+    setMemberIds(prev => {
+      const next = new Set(prev);
+      if (isMember) next.add(id);
+      else next.delete(id);
+      return next;
+    });
 
-    await updateCollection(resourceCollection.id, update);
-
-    revalidate();
-  };
-
-  const addRemoveResource = (event, resource) => {
+  const addRemoveResource = async (event, resource) => {
     event.preventDefault();
 
-    const isInCollection = !!collectionResources.find(
-      r => r.id === resource.id
-    );
+    const isInCollection = memberIds.has(resource.id);
+    setMembership(resource.id, !isInCollection);
 
-    if (isInCollection) {
-      const update = collectionResources.filter(r => r.id !== resource.id);
-      return updateResources(update);
+    try {
+      if (isInCollection) {
+        await removeResource(resourceCollection.id, resource.id);
+      } else {
+        await addResource(resourceCollection.id, resource.id);
+      }
+    } catch (error) {
+      // keep the optimistic update if desired state is already applied
+      const alreadyApplied = error?.status === (isInCollection ? 404 : 409);
+
+      if (!alreadyApplied) {
+        setMembership(resource.id, isInCollection);
+        addNotification({
+          id: "RESOURCE_COLLECTION_UPDATE_ERROR",
+          level: 2,
+          heading: isInCollection
+            ? t("resource_collections.remove_resource_error")
+            : t("resource_collections.add_resource_error"),
+          expiration: 5000
+        });
+        return;
+      }
     }
 
-    const update = [...collectionResources, resource];
-    return updateResources(update);
+    revalidate();
   };
 
   const toggleCollectionOnly = event => {
@@ -119,7 +136,7 @@ export default function ResourceCollectionResources({ loaderData }) {
       entityComponentProps={{
         showSwitch: true,
         onSwitchChange: addRemoveResource,
-        switchValue: id => !!collectionResources.find(r => r.id === id)
+        switchValue: id => memberIds.has(id)
       }}
       title={t("glossary.resource_title_case_other")}
       titleStyle="bar"

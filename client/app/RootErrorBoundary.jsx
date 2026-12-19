@@ -7,6 +7,7 @@ import {
 } from "react-router";
 import { rawCss as globalRawCss } from "theme/styles/globalStyles";
 import { get } from "lodash-es";
+import { browserConfigScript } from "lib/config";
 import formatError from "lib/react-router/helpers/formatError";
 import useReattachStyleTag from "lib/styled-components/useReattachStyleTag";
 import FatalError from "components/global/FatalError";
@@ -31,6 +32,7 @@ export function ErrorBoundary() {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script dangerouslySetInnerHTML={{ __html: browserConfigScript }} />
         {typekitId && (
           <>
             <link

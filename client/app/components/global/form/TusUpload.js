@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useFormField } from "hooks";
 import Base from "./Upload/Base";
 import { Upload } from "tus-js-client";
+import { apiUrl } from "lib/config";
 
 export function FormTusUpload({
   name,
@@ -63,7 +64,7 @@ export function FormTusUpload({
         const { type: mimeType, name: filename } = attachment;
         const upload = new Upload(attachment, {
           chunkSize: 5 * 1024 * 1024,
-          endpoint: import.meta.env.VITE_API_URL + "/api/files",
+          endpoint: apiUrl + "/api/files",
           retryDelays: [0, 1000, 3000, 5000],
           metadata: {
             filename,

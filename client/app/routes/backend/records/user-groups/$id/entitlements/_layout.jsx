@@ -53,7 +53,10 @@ export default function UserGroupEntitlementsLayout({ loaderData }) {
   return (
     <>
       {confirmation && <Dialog.Confirm {...confirmation} />}
-      <OutletWithDrawers drawerProps={drawerProps} context={{ userGroup }} />
+      <OutletWithDrawers
+        drawerProps={drawerProps}
+        context={{ userGroup, entitlements }}
+      />
       {entitlements && (
         <EntitiesList
           wrapperRef={listRef}
@@ -61,7 +64,7 @@ export default function UserGroupEntitlementsLayout({ loaderData }) {
           titleStyle="bar"
           entities={entitlements}
           entityComponent={UserGroupEntitlementRow}
-          entityComponentProps={{ onDelete }}
+          entityComponentProps={{ onDelete, userGroupId: userGroup.id }}
           buttons={[
             <Button
               key="add"

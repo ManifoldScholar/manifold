@@ -1,22 +1,35 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import Form from "components/global/form";
-import { useNotifications } from "hooks";
+import { useNotifications, useAccountLink } from "hooks";
 import * as SharedStyles from "../styles";
 
 export default function ForgotPasswordForm({ handleViewChange, hideOverlay }) {
   const { t } = useTranslation();
   const fetcher = useFetcher();
 
+  const { email: linkEmail, token: linkToken, isLinking } = useAccountLink();
+
   const { addNotification } = useNotifications();
   const submittedEmailRef = useRef("");
+  // The form session reopens when the model identity changes, so memoize it.
+  const model = useMemo(() => (isLinking ? { email: linkEmail } : undefined), [
+    isLinking,
+    linkEmail
+  ]);
 
-  const formatData = useCallback(data => {
-    submittedEmailRef.current = data.email ?? "";
-    return data.email;
-  }, []);
+  const formatData = useCallback(
+    data => {
+      // In link mode the API sources the email from the pending link, and the
+      // email is fixed rather than user-supplied.
+      const email = isLinking ? linkEmail : data.email;
+      submittedEmailRef.current = email ?? "";
+      return isLinking ? { email, accountLinkToken: linkToken } : { email };
+    },
+    [isLinking, linkEmail, linkToken]
+  );
 
   useEffect(() => {
     if (fetcher.data?.success) {
@@ -38,6 +51,7 @@ export default function ForgotPasswordForm({ handleViewChange, hideOverlay }) {
         fetcher={fetcher}
         action="/actions/forgot-password"
         formatData={formatData}
+        model={model}
       >
         <Form.Header
           styleType="primary"
@@ -45,6 +59,7 @@ export default function ForgotPasswordForm({ handleViewChange, hideOverlay }) {
         />
         <Form.TextInput
           focusOnMount
+          isDisabled={isLinking}
           name="email"
           inputType="email"
           id="password-forgot-email"
@@ -70,9 +85,11 @@ export default function ForgotPasswordForm({ handleViewChange, hideOverlay }) {
         <SharedStyles.ViewLink onClick={e => handleViewChange("login", e)}>
           {t("forms.signin_overlay.remember_password")}
         </SharedStyles.ViewLink>
-        <SharedStyles.ViewLink onClick={e => handleViewChange("terms", e)}>
-          {t("forms.signin_overlay.need_account")}
-        </SharedStyles.ViewLink>
+        {!isLinking && (
+          <SharedStyles.ViewLink onClick={e => handleViewChange("terms", e)}>
+            {t("forms.signin_overlay.need_account")}
+          </SharedStyles.ViewLink>
+        )}
       </SharedStyles.LinksWrapper>
     </div>
   );

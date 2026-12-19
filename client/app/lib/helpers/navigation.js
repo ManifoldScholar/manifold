@@ -415,7 +415,7 @@ class Navigation {
         ability: "update"
       },
       {
-        label: "Entitlements",
+        label: "titles.entitlements",
         path: "/backend/records/entitlements",
         entity: "entitlementImport",
         ability: "update"

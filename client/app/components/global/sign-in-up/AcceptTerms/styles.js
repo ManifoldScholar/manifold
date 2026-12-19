@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import AtomicButton from "components/global/atomic/Button";
 import { headingPrimary } from "theme/styles/mixins";
 
 export const Header = styled.h2`
@@ -8,17 +9,25 @@ export const Header = styled.h2`
 
 export const TextBlock = styled.p`
   margin-block-end: 20px;
+  font-family: var(--font-family-copy);
 `;
 
-export const Button = styled.button`
-  width: 100%;
-  color: var(--color-neutral-text-extra-dark);
+export const Button = styled(AtomicButton)`
+  inline-size: 100%;
+  margin-block-start: 40px;
 
   &:disabled {
-    color: var(--color-neutral-ui-dull-light);
-    background: none;
+    --_color: var(--strong-color);
+    --_background-color: transparent;
+    --_border-color: currentColor;
+
     cursor: not-allowed;
-    border: 1px solid;
+
+    &:hover {
+      color: var(--_color);
+      background-color: var(--_background-color);
+      border-color: var(--_border-color);
+    }
   }
 `;
 

@@ -9,6 +9,7 @@ import HeadContent from "components/global/HeadContent";
 import useEntityHeadContent from "components/frontend/entity/useEntityHeadContent";
 import { RegisterBreadcrumbs } from "components/global/atomic/Breadcrumbs";
 import EntityCollection from "components/frontend/entity/Collection";
+import { RESOURCE_DEFAULT_ORDER } from "components/frontend/resource/constants";
 import { getJournalBreadcrumbs } from "helpers/breadcrumbs";
 
 export const handle = { frontendMode: { isProjectSubpage: true } };
@@ -56,6 +57,7 @@ export default function ProjectResourcesRoute({ loaderData }) {
     resetState: null,
     options: {
       sort: true,
+      defaultOrder: RESOURCE_DEFAULT_ORDER,
       kinds: resourceKinds,
       tags: resourceTags
     }

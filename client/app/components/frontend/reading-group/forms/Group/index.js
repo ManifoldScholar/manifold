@@ -6,6 +6,7 @@ import Form from "components/global/form";
 import withConfirmation from "components/hoc/withConfirmation";
 import { useSettings, useAuthentication } from "hooks";
 import * as Styled from "./styles";
+import { clientUrl } from "lib/config";
 
 const generateToken = (length = 8) => {
   const rand = () =>
@@ -17,8 +18,7 @@ const generateToken = (length = 8) => {
   return token(length).toUpperCase();
 };
 
-const urlForToken = token =>
-  `${import.meta.env.VITE_CLIENT_URL}/my/groups?join=${token}`;
+const urlForToken = token => `${clientUrl}/my/groups?join=${token}`;
 
 function ReadingGroupForm({
   mode = "new",

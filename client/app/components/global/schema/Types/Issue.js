@@ -8,12 +8,13 @@ import {
 } from "../helpers";
 import BaseSchema from "../BaseSchema";
 import { partition } from "lodash-es";
+import { clientUrl } from "lib/config";
 
 export default function Issue({ issue }) {
   const { attributes, relationships } = issue;
   const { journalVolume, journal } = relationships ?? {};
 
-  const hostname = import.meta.env.VITE_CLIENT_URL;
+  const hostname = clientUrl;
 
   const {
     slug,

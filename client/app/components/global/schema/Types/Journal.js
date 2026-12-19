@@ -7,6 +7,7 @@ import {
   renderIssues
 } from "../helpers";
 import BaseSchema from "../BaseSchema";
+import { clientUrl } from "lib/config";
 
 export default function Journal({ journal }) {
   const { attributes, relationships } = journal;
@@ -14,7 +15,7 @@ export default function Journal({ journal }) {
   const { journalIssuesWithoutVolumeCount: uncategorizedCount } =
     attributes ?? {};
 
-  const hostname = import.meta.env.VITE_CLIENT_URL;
+  const hostname = clientUrl;
 
   const renderVolumesAndIssues = () => {
     if (!journalVolumes.length && !uncategorizedCount) return null;

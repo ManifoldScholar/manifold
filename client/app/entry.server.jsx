@@ -1,6 +1,6 @@
 import { PassThrough, Transform } from "node:stream";
 import { createReadableStreamFromReadable } from "@react-router/node";
-import { ServerRouter } from "react-router";
+import { ServerRouter, isRouteErrorResponse } from "react-router";
 import { renderToPipeableStream, renderToString } from "react-dom/server";
 import { ServerStyleSheet, StyleSheetManager } from "styled-components";
 import { HelmetProvider } from "react-helmet-async";
@@ -14,6 +14,24 @@ import { shouldForwardProp } from "lib/styled-components/shouldForwardProp";
 import "utils/i18n";
 
 const ABORT_DELAY = 5_000;
+
+function logRequestError(stage, error, request) {
+  const { pathname, search } = new URL(request.url);
+  console.error(`SSR ${stage} failed: ${request.method} ${pathname}${search}`);
+  console.error(error);
+}
+
+// React Router captures loader and action errors instead of throwing them, so
+// log them here.
+export function handleError(error, { request }) {
+  if (request.signal.aborted) return;
+  if (isRouteErrorResponse(error)) {
+    if (error.status === 404) return;
+    logRequestError("route", `${error.status} ${error.statusText}`, request);
+    return;
+  }
+  logRequestError("request", error, request);
+}
 
 export default async function handleRequest(
   request,
@@ -107,6 +125,7 @@ export default async function handleRequest(
         pipe(body);
       },
       onShellError(error) {
+        logRequestError("render", error, request);
         // Render a styled error page when the shell fails to render,
         // before React Router's error boundary can catch it.
         try {
@@ -169,7 +188,7 @@ export default async function handleRequest(
       onError(error) {
         currentStatusCode = 500;
         if (shellRendered) {
-          console.error(error);
+          logRequestError("render", error, request);
         }
       }
     });

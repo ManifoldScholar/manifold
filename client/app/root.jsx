@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import GlobalStyles from "theme/styles/globalStyles";
 import { get } from "lodash-es";
+import { browserConfigScript } from "lib/config";
 import Analytics from "contexts/Analytics";
 import Utility from "components/global/utility";
 import LoadingBar from "components/global/LoadingBar";
@@ -14,12 +15,14 @@ import { ErrorBoundary } from "./RootErrorBoundary";
 
 // Middleware and contexts
 // eslint-disable-next-line import/extensions
+import { clientIpMiddleware } from "lib/middleware/clientIp.server";
+// eslint-disable-next-line import/extensions
 import { bootstrapMiddleware } from "lib/middleware/bootstrap.server";
 import { routerContext, AppContext } from "contexts";
 import NotificationProvider from "contexts/NotificationProvider";
 
 // Export middleware
-export const middleware = [bootstrapMiddleware];
+export const middleware = [clientIpMiddleware, bootstrapMiddleware];
 
 // Loader reads from middleware context and returns data for component
 export const loader = ({ context }) => {
@@ -50,6 +53,7 @@ export default function Root({ loaderData }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script dangerouslySetInnerHTML={{ __html: browserConfigScript }} />
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link
           rel="icon"

@@ -5,6 +5,7 @@ import { RegisterBreadcrumbs } from "components/global/atomic/Breadcrumbs";
 import useEntityHeadContent from "components/frontend/entity/useEntityHeadContent";
 import HeadContent from "components/global/HeadContent";
 import EntityCollection from "components/frontend/entity/Collection";
+import { RESOURCE_DEFAULT_ORDER } from "components/frontend/resource/constants";
 import ResourceCollectionAnnotations from "components/frontend/resource-collection/Annotations";
 import { useListSearchParams, useListFilters } from "hooks";
 import checkLibraryMode from "lib/react-router/loaders/checkLibraryMode";
@@ -118,6 +119,7 @@ export default function ResourceCollectionDetailRoute({ loaderData }) {
     resetState: DEFAULT_FILTERS,
     options: {
       sort: true,
+      defaultOrder: RESOURCE_DEFAULT_ORDER,
       kinds: collection?.attributes.resourceKinds,
       tags: collection?.attributes.resourceTags
     }

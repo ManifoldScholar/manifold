@@ -74,7 +74,7 @@ export default function PagesNewRoute() {
                     <Form.TextInput
                       validation={["required"]}
                       label={t("records.pages.slug_label")}
-                      name="attributes[slug]"
+                      name="attributes[pendingSlug]"
                       placeholder={t("records.pages.slug_placeholder")}
                       instructions={t("records.pages.slug_instructions")}
                     />

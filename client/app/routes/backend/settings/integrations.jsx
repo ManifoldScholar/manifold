@@ -5,6 +5,7 @@ import formAction from "lib/react-router/helpers/formAction";
 import Layout from "components/backend/layout";
 import Form from "components/global/form";
 import FormContainer from "components/global/form/Container";
+import LtiRegistrations from "components/backend/settings/lti/Registrations";
 import PageHeader from "components/backend/layout/PageHeader";
 
 export const action = formAction({
@@ -86,6 +87,22 @@ export default function SettingsIntegrationsRoute() {
               instructions={t("settings.oai.directory_enabled_instructions")}
             />
           </Form.FieldGroup>
+          <Form.FieldGroup
+            label={t("settings.lti.header")}
+            instructions={t("settings.lti.instructions")}
+          >
+            <Form.Switch
+              label={t("settings.lti.enabled")}
+              name="attributes[lti][enabled]"
+              instructions={t("settings.lti.enabled_instructions")}
+            />
+            <Form.Switch
+              label={t("settings.lti.autoregistration")}
+              name="attributes[lti][autoregistration]"
+              instructions={t("settings.lti.autoregistration_instructions")}
+            />
+          </Form.FieldGroup>
+          <LtiRegistrations />
           <Form.Save text={t("settings.save")} />
         </FormContainer.Form>
       </Layout.BackendPanel>

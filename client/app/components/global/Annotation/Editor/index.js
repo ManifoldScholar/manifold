@@ -5,8 +5,6 @@ import GlobalForm from "components/global/form";
 import ReadingGroupPicker from "./ReadingGroupPicker";
 import useSubmitAnnotation from "./hooks/useSubmitAnnotation";
 import useReadingGroups from "./hooks/useReadingGroups";
-import useUnverifiedMessage from "./hooks/useUnverifiedMessage";
-import * as Styled from "./styles";
 
 export default function AnnotationEditor({
   annotation = { attributes: {} },
@@ -31,12 +29,7 @@ export default function AnnotationEditor({
     annotation
   });
 
-  const showUnverifiedMessage = useUnverifiedMessage(
-    currentGroupId,
-    currentGroupData
-  );
-
-  const disableSubmit = /^\s*$/.test(body) || showUnverifiedMessage;
+  const disableSubmit = /^\s*$/.test(body);
 
   useEffect(() => {
     if (textareaRef.current) textareaRef.current.focus();
@@ -119,11 +112,6 @@ export default function AnnotationEditor({
           </div>
         </div>
       </form>
-      {showUnverifiedMessage && (
-        <Styled.UnverifiedMessage>
-          {t("reader.menus.notes.unverified_message")}
-        </Styled.UnverifiedMessage>
-      )}
     </div>
   );
 }

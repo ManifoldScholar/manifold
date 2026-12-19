@@ -1,21 +1,74 @@
 import { useTranslation } from "react-i18next";
-import { useSubmit } from "react-router";
-import { passwordsAPI } from "api";
-import formAction from "lib/react-router/helpers/formAction";
+import { redirect, useSubmit } from "react-router";
+import i18n from "i18next";
+import { passwordsAPI, tokensAPI, queryApi } from "api";
+import handleActionError from "lib/react-router/helpers/handleActionError";
+import getApiErrorMessage from "lib/react-router/helpers/getApiErrorMessage";
+import { resolveAuthRedirect } from "helpers/authRedirect";
+import { authTokenHeaders } from "helpers/cookie/authToken";
 import GlobalForm from "components/global/form/Container";
 import Form from "components/global/form";
 import HeadContent from "components/global/HeadContent";
 
-export const action = formAction({
-  mutation: ({ data, params }) =>
-    passwordsAPI.update(
-      data.attributes?.password,
-      data.attributes?.passwordConfirmation,
-      params.resetToken
-    ),
-  redirectTo: () => "/",
-  errorMessage: "Failed to reset password"
-});
+const ACCOUNT_LINK_ERROR = "forms.signin_overlay.account_link_error";
+
+export const action = async ({ request, params, context, url }) => {
+  const data = await request.json();
+  const { password, passwordConfirmation } = data.attributes ?? {};
+  const accountLinkToken =
+    url.searchParams.get("account_link_token") ?? undefined;
+
+  let email;
+  try {
+    const result = await queryApi(
+      passwordsAPI.update(
+        password,
+        passwordConfirmation,
+        params.resetToken,
+        accountLinkToken
+      ),
+      context
+    );
+    if (result?.errors) return { errors: result.errors };
+    email = result?.data?.attributes?.email;
+  } catch (error) {
+    return handleActionError(error, "Failed to reset password");
+  }
+
+  // The reset token is spent by now. Log the user in with the new password.
+  let meta;
+  let loginError;
+  try {
+    const result = await queryApi(
+      tokensAPI.loginForm({ email, password, accountLinkToken }),
+      context
+    );
+    meta = result?.meta;
+  } catch (error) {
+    loginError = error;
+  }
+
+  if (meta?.authToken) {
+    throw redirect(
+      accountLinkToken ? resolveAuthRedirect(meta.redirect) : "/",
+      {
+        headers: authTokenHeaders(meta.authToken)
+      }
+    );
+  }
+
+  if (!accountLinkToken) throw redirect("/login");
+
+  // A failed link can't be retried here. Send the user to the login view with
+  // their new password to try again.
+  const query = new URLSearchParams({
+    account_link: email,
+    account_link_token: accountLinkToken,
+    account_link_error:
+      getApiErrorMessage(loginError) ?? i18n.t(ACCOUNT_LINK_ERROR)
+  });
+  throw redirect(`/login?${query}`);
+};
 
 export default function PasswordResetRoute({ actionData }) {
   const { t } = useTranslation();

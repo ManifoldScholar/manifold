@@ -1,6 +1,7 @@
 /* eslint-disable no-console */
 import { get } from "lodash-es";
 import { camelize } from "utils/humps";
+import { apiUrl, clientUrl } from "lib/config";
 
 export { default as openPopup } from "./popup";
 
@@ -28,7 +29,7 @@ export function providerSetting(provider) {
  * @return {String}
  */
 export function getUrl(provider) {
-  return `${import.meta.env.VITE_API_URL}/auth/${providerSlug(provider)}`;
+  return `${apiUrl}/auth/${providerSlug(provider)}`;
 }
 
 /**
@@ -37,10 +38,7 @@ export function getUrl(provider) {
  */
 export function isOauthEvent(event) {
   if (get(event, "data.type") === "oauth") {
-    const allowed = [
-      import.meta.env.VITE_API_URL,
-      import.meta.env.VITE_CLIENT_URL
-    ];
+    const allowed = [apiUrl, clientUrl];
     if (!allowed.includes(get(event, "origin"))) {
       console.error("Origin mismatch, %s is not API", event.origin);
       return false;

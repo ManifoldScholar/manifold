@@ -1,7 +1,10 @@
+import { useEffect, useState } from "react";
 import Dialog from "components/global/NativeDialog";
 import ResourcePreview from "components/frontend/resource/Preview";
 import ResourceCollectionSlideshow from "components/frontend/resource-list/SlideShow/Fetcher";
 import useLoaderCollection from "hooks/useLoaderCollection";
+
+const EXIT_TRANSITION_MS = 200;
 
 export default function ResourceAnnotationDialog({
   resource,
@@ -18,6 +21,18 @@ export default function ResourceAnnotationDialog({
       ? resourceCollections.find(c => c.id === resource.id)
       : resources.find(r => r.id === resource.id);
 
+  const [renderContent, setRenderContent] = useState(open);
+
+  useEffect(() => {
+    if (open) {
+      setRenderContent(true);
+      return undefined;
+    }
+
+    const timer = setTimeout(() => setRenderContent(false), EXIT_TRANSITION_MS);
+    return () => clearTimeout(timer);
+  }, [open]);
+
   if (!resourceEntity) return null;
 
   const renderPreview =
@@ -32,8 +47,15 @@ export default function ResourceAnnotationDialog({
     );
 
   return (
-    <Dialog title={resourceEntity?.attributes.title} open={open} {...dialog}>
-      {open && renderPreview}
+    <Dialog
+      title={
+        resourceEntity?.attributes.titlePlaintext ??
+        resourceEntity?.attributes.title
+      }
+      open={open}
+      {...dialog}
+    >
+      {(open || renderContent) && renderPreview}
     </Dialog>
   );
 }

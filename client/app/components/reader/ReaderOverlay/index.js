@@ -25,6 +25,7 @@ export default function ReaderOverlay() {
             title={text.attributes.titlePlaintext}
             subtitle={text.attributes.subtitle}
             meta={text.attributes.metadataFormatted}
+            license={text.attributes.effectiveLicenseLabel}
           />
         </Overlay>
       );

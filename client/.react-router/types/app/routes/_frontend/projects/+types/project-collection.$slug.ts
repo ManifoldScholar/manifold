@@ -2,28 +2,22 @@
 
 import type { GetInfo, GetAnnotations } from "react-router/internal";
 
-type Module = typeof import("../edit.$id.js")
+type Module = typeof import("../project-collection.$slug.js")
 
 type Info = GetInfo<{
-  file: "routes/backend/records/entitlements/edit.$id.jsx",
+  file: "routes/_frontend/projects/project-collection.$slug.jsx",
   module: Module
 }>
 
 type Matches = [{
   id: "root";
-  module: typeof import("../../../../../root.js");
+  module: typeof import("../../../../root.js");
 }, {
-  id: "routes/backend";
-  module: typeof import("../../../_layout.js");
-}, {
-  id: "routes/backend/records";
+  id: "routes/_frontend";
   module: typeof import("../../_layout.js");
 }, {
-  id: "routes/backend/records/entitlements";
-  module: typeof import("../_layout.js");
-}, {
-  id: "routes/backend/records/entitlements/edit.$id";
-  module: typeof import("../edit.$id.js");
+  id: "routes/_frontend/projects/project-collection.$slug";
+  module: typeof import("../project-collection.$slug.js");
 }];
 
 type Annotations = GetAnnotations<Info & { module: Module, matches: Matches }>;

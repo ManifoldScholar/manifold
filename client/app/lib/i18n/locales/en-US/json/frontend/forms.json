@@ -1,6 +1,6 @@
 {
   "forms": {
-    "add_to": "Add this to",
+    "add_to": "Add this to:",
     "my_starred_label": "My Starred",
     "category": {
       "create": "New category",
@@ -89,6 +89,9 @@
       "view_homepage": "View group homepage",
       "edit_settings": "Edit settings"
     },
+    "manage_membership": {
+      "title": "Manage membership:"
+    },
     "join_group": {
       "title": "Join a group:",
       "instructions": "To join a group, enter the code and select Join.",
@@ -105,7 +108,7 @@
         "instructions": "This will create a copy of your reading group. Once copied, you will need to add users to the group.",
         "group_name": "Reading Group Name",
         "copy_annotations": "Copy my annotations",
-        "archive": "Archive copied group",
+        "archive": "Archive membership in copied group",
         "open_after": "Open new group after duplication"
       }
     },
@@ -177,6 +180,8 @@
       "oauth_instructions": "You can also create a {{appName}} account using your {{providers, list(style: long; type: conjunction;)}} credentials.",
       "have_account": "Already have an account?",
       "need_account": "Need to sign up?",
+      "account_link_instructions": "An account with the email address {{email}} already exists. Log in to confirm that this account is yours and link it to your learning management system.",
+      "account_link_error": "We could not verify that this account is yours.",
       "log_in": "Log In",
       "log_in_with_provider": "Log in with {{provider}}",
       "log_out": "Log Out",

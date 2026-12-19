@@ -1,5 +1,6 @@
-import { tokensAPI } from "api";
-import { queryApi } from "api";
+import i18n from "i18next";
+import { tokensAPI, queryApi } from "api";
+import getApiErrorMessage from "lib/react-router/helpers/getApiErrorMessage";
 
 const getErrorMessage = status => {
   if (status >= 500) {
@@ -23,13 +24,22 @@ export async function action({ request }) {
       return { errors: [{ detail: getErrorMessage(500) }] };
     }
 
-    return { authToken };
+    return { authToken, redirect: result.meta.redirect };
   } catch (error) {
     const status =
       error?.body?.errors?.[0]?.status ||
       error?.status ||
       error?.body?.status ||
       500;
+
+    // The API explains why an account can't be linked, e.g. an expired token.
+    if (data.accountLinkToken && status === 422) {
+      const detail =
+        getApiErrorMessage(error) ??
+        i18n.t("forms.signin_overlay.account_link_error");
+      return { errors: [{ detail }] };
+    }
+
     return { errors: [{ detail: getErrorMessage(status) }] };
   }
 }

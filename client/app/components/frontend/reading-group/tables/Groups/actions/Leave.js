@@ -3,8 +3,9 @@ import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { useFetcher } from "react-router";
 import Action from "components/global/table/Action";
+import withConfirmation from "components/hoc/withConfirmation";
 
-function LeaveGroup({ membership, readingGroup }) {
+function LeaveGroup({ membership, readingGroup, confirm }) {
   const { t } = useTranslation();
   const fetcher = useFetcher();
 
@@ -35,7 +36,15 @@ function LeaveGroup({ membership, readingGroup }) {
     membership.relationships.user.id === readingGroup.attributes.creatorId;
 
   return !isCreator ? (
-    <Action onClick={() => destroyMembership(membership)}>
+    <Action
+      onClick={() =>
+        confirm(
+          t("messages.membership.leave_heading"),
+          t("messages.membership.leave_message"),
+          () => destroyMembership(membership)
+        )
+      }
+    >
       {t("actions.leave")}
     </Action>
   ) : null;
@@ -45,7 +54,8 @@ LeaveGroup.displayName = "GroupsTable.Group.Edit";
 
 LeaveGroup.propTypes = {
   membership: PropTypes.object.isRequired,
-  readingGroup: PropTypes.object.isRequired
+  readingGroup: PropTypes.object.isRequired,
+  confirm: PropTypes.func.isRequired
 };
 
-export default LeaveGroup;
+export default withConfirmation(LeaveGroup);

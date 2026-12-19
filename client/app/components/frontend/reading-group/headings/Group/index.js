@@ -6,6 +6,7 @@ import { Title } from "../parts";
 import ChildNav from "./ChildNav";
 import ManageGroup from "./ManageGroup";
 import GroupSummaryBox from "./GroupSummaryBox";
+import MembershipActions from "./MembershipActions";
 import * as Styled from "./styles";
 
 function GroupHeading({ readingGroup, location }) {
@@ -23,7 +24,7 @@ function GroupHeading({ readingGroup, location }) {
     const membership =
       readingGroup.relationships.currentUserReadingGroupMembership;
 
-    if (!membership || membership.attributes.state !== "archived") return null;
+    if (membership?.attributes?.state !== "archived") return null;
     return t("common.archived");
   }
 
@@ -44,6 +45,7 @@ function GroupHeading({ readingGroup, location }) {
               {t("navigation.reading_group.details")}
             </Collapse.Toggle>
           </Styled.Flex>
+          <MembershipActions readingGroup={readingGroup} />
         </Styled.Container>
         <Styled.NavContainer>
           <ChildNav readingGroup={readingGroup} />

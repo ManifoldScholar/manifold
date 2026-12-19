@@ -7,6 +7,9 @@
     "category_moved": "Category moved {{direction}} one position",
     "collected": "You collected {{title}}",
     "uncollected": "You uncollected {{title}}",
+    "collection_added": "{{title}} added to {{added}}.",
+    "collection_removed": "{{title}} removed from {{removed}}.",
+    "collection_update_error": "Your collections could not be updated. Please try again.",
     "confirm": "Are you sure?",
     "content_block_warning_heading": "This content block needs your attention before it can be displayed.",
     "content_block_warning_note": "Note: This message is only visible to project editors.",
@@ -14,7 +17,7 @@
     "unsaved_changes": "You may have unsaved changes. Do you want to leave without saving your changes?",
     "no_results": "Sorry, no results were found.",
     "no_sections": "This text doesn’t contain any sections.",
-    "unverified_to_comment": "It looks like your account is unverified. You won't be able to comment on annotations until you've verified your email. You can resend the verification instructions from your <0>profile page</0>.",
+    "unverified_to_comment": "It looks like your account is unverified. You won’t be able to comment on annotations or make public annotations, including in public reading groups, until you verify your email. You can resend the verification instructions from your <0>profile page</0>.",
     "annotation_summary": {
       "highlight": "{{creator}} highlighted \"{{section}}\" in <text></text> on <date></date>.",
       "annotation": "{{creator}} annotated \"{{section}}\" in <text></text> on <date></date>.",
@@ -37,15 +40,15 @@
       },
       "destroy_heading": "Are you sure you want to delete this reading group?",
       "destroy_message": "If the reading group is anonymous or private, all annotations within the group will be made private and only visible to the annotation creator. If the group is public, annotations will be public. This action can not be undone.",
-      "archive_heading": "Are you sure you want to archive this group?",
-      "archive_message": "This group’s annotations will be hidden for you in the reader. Groups can be reactivated at any time.",
+      "archive_heading": "Archive your membership in this group?",
+      "archive_message": "The group will move to your archived groups and its annotations will be hidden for you in the reader. Annotations you made in this group will be hidden from other members. You can reactivate your membership at any time.",
       "admin_warning": "Your admin privileges allow you to edit this group, but you are not a member."
     },
     "membership": {
       "destroy_heading": "Are you sure you want to remove this user from the group?",
-      "destroy_message": "Pressing yes will remove the user from this group. The user's annotations will remain in the group.",
+      "destroy_message": "The user’s annotations will remain in the group.",
       "leave_heading": "Are you sure you want to leave this reading group?",
-      "leave_message": "Pressing yes will remove you from this group. Your annotations will remain in the group until you edit and save them.",
+      "leave_message": "Annotations you made in the group will stay visible to its members, but if you later edit one, it will be removed from the group and become private.",
       "role_change": {
         "heading": "Confirm Role Change",
         "member_to_moderator": "Moderators can manage members and change group settings. Are you sure you want to do this?",

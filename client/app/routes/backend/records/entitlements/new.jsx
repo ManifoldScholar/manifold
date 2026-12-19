@@ -3,7 +3,7 @@ import { useFetcher } from "react-router";
 import { pendingEntitlementsAPI } from "api";
 import formAction from "lib/react-router/helpers/formAction";
 import Layout from "components/backend/layout";
-import { AddEditForm } from "components/backend/pending-entitlements";
+import { AddForm } from "components/backend/pending-entitlements";
 
 export const handle = { drawer: true };
 
@@ -22,7 +22,7 @@ export default function PendingEntitlementsNew() {
         title={t("entitlements.pending.add_header")}
         instructions={t("entitlements.pending.add_instructions")}
       />
-      <AddEditForm fetcher={fetcher} />
+      <AddForm fetcher={fetcher} />
     </section>
   );
 }

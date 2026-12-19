@@ -71,9 +71,7 @@ services:
         root: .
       target: development
     ports:
-      - "13100:13100" # Rescue
-      - "13101:13101" # SSR
-      - "13102:13102" # Webpack dev server
+      - "13100:13100"
     env_file:
       - ./docker/client/client.env
     restart: unless-stopped

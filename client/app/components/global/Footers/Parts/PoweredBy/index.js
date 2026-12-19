@@ -4,6 +4,12 @@ import Utility from "components/global/utility";
 import { useSettings } from "hooks";
 import * as Styled from "./styles";
 
+/**
+ * Temporarily hides links to the Manifold Directory in all footer variants.
+ * Set to `true` to restore them once the directory is ready to be promoted.
+ */
+const SHOW_DIRECTORY_LINK = false;
+
 const MANIFOLD_LINK_PROPS = {
   href: "https://manifoldapp.org",
   target: "_blank",
@@ -41,7 +47,11 @@ function PoweredBy({ type = "library", dull = false, withVersion, children }) {
         {children}
         <Styled.LogoText as="div" $tiny>
           <Trans
-            i18nKey="powered_by.reader_text"
+            i18nKey={
+              SHOW_DIRECTORY_LINK
+                ? "powered_by.reader_text"
+                : "powered_by.reader_text_without_directory"
+            }
             components={{
               mlink: <a {...MANIFOLD_LINK_PROPS}>#</a>,
               docslink: <a {...DOCS_LINK_PROPS}>#</a>,
@@ -82,12 +92,19 @@ function PoweredBy({ type = "library", dull = false, withVersion, children }) {
                   />
                 </span>
                 <Styled.AddtlLinks>
-                  <Styled.LogoText $dull $tiny as="a" {...DIRECTORY_LINK_PROPS}>
-                    <span className="screen-reader-text">
-                      {t("external_links.opens_in_new")}
-                    </span>
-                    {t("app.manifold_directory")}
-                  </Styled.LogoText>
+                  {SHOW_DIRECTORY_LINK && (
+                    <Styled.LogoText
+                      $dull
+                      $tiny
+                      as="a"
+                      {...DIRECTORY_LINK_PROPS}
+                    >
+                      <span className="screen-reader-text">
+                        {t("external_links.opens_in_new")}
+                      </span>
+                      {t("app.manifold_directory")}
+                    </Styled.LogoText>
+                  )}
                   <Styled.LogoText $dull $tiny as="a" {...DOCS_LINK_PROPS}>
                     <span className="screen-reader-text">
                       {t("external_links.opens_in_new")}

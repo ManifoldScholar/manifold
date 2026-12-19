@@ -26,12 +26,9 @@ The rest of `router-migration-guides/` is kept for reference but describes work 
 |---|---|
 | [`to_v7_framework-mode.md`](./router-migration-guides/to_v7_framework-mode.md) | POC results and the v7 framework-mode migration log. |
 | [`router-loaders-migration.plan.md`](./router-migration-guides/router-loaders-migration.plan.md) | The plan for replacing `useFetch` callsites with loaders. |
-| [`admin_routes_migration_plan.md`](./router-migration-guides/admin_routes_migration_plan.md) | The per-route conversion playbook used for the admin section. |
 | [`reader_migration.md`](./router-migration-guides/reader_migration.md), [`reader.md`](./router-migration-guides/reader.md) | Reader-section migration plan and component assessment. |
 | [`frontend_cleanup.md`](./router-migration-guides/frontend_cleanup.md) | Post-migration cleanup checklist for the public frontend. |
-| [`to_v6.md`](./router-migration-guides/to_v6.md), [`to_v5_compat_and_functional_components.md`](./router-migration-guides/to_v5_compat_and_functional_components.md), [`initial_v6_plan.md`](./router-migration-guides/initial_v6_plan.md) | Earlier migration phases (v5→v6 compat, original v6 plan). |
 | [`post-rebase-integration-plan.md`](./router-migration-guides/post-rebase-integration-plan.md) | Reconciling the migration branch with upstream after the rebase: search on loaders, user groups, OAuth, LTI. |
-| [`deep-linking-port-plan.md`](./router-migration-guides/deep-linking-port-plan.md) | The reverse port of LTI + search work onto the old data-mode client. Describes the pre-rebase direction only. |
 
 ---
 
@@ -142,6 +139,16 @@ Every route renders on the server first. Opt-out is **per-component**, not per-r
 
 `v8_viteEnvironmentApi: true` opts into Vite's Environment API, under which Vite no longer supplies `isSsrBuild`. [`vite.config.js`](./vite.config.js) therefore sets `noExternal` under `environments.ssr.resolve`, keyed on `command` instead. Keep the server build bundling its dependencies: several (`reakit/Menu` among them) use directory imports that Node's ESM resolver rejects when left external, which fails at request time while still building cleanly.
 
+### The server and runtime configuration
+
+[`server.js`](./server.js) is the production server: an Express app that serves the built assets and hands everything else to React Router. It also provides the `/up` health check, the canonical-domain redirect, the optional `/api` and `/system` proxies (`CLIENT_SERVER_PROXIES`), and a clean shutdown. In development, Vite's dev server takes its place.
+
+Values that vary by deployment (the client's URL and the API's) come from the server's environment when it starts, not from `import.meta.env`, which Vite would fix at build time. [`app/lib/config.js`](./app/lib/config.js) reads them, and `root.jsx` passes the public ones to the browser in an inline script, so one build or Docker image works for every deployment. Import `clientUrl`, `apiUrl`, or `apiRequestUrl` from `lib/config`; use `apiRequestUrl` for requests and `apiUrl` for links, since the server may reach the API at an internal address.
+
+### `clientIpMiddleware`
+
+[`app/lib/middleware/clientIp.server.js`](./app/lib/middleware/clientIp.server.js) makes the visitor's IP address available to the API client, which forwards it. Without it, the API would attribute every server-rendered request to the client server.
+
 ### `bootstrapMiddleware`
 
 [`app/lib/middleware/bootstrap.server.js`](./app/lib/middleware/bootstrap.server.js) runs on every server request, before any loader. It:
@@ -155,7 +162,7 @@ Every route renders on the server first. Opt-out is **per-component**, not per-r
 The middleware is exported from [`app/root.jsx`](./app/root.jsx):
 
 ```js
-export const middleware = [bootstrapMiddleware];
+export const middleware = [clientIpMiddleware, bootstrapMiddleware];
 
 export const loader = ({ context }) => context.get(routerContext);
 ```
@@ -345,11 +352,11 @@ Every redirect in this codebase uses `throw redirect(...)`. This is consistent w
 
 ### CSRF: actions require a matching `Origin`
 
-Since React Router 7.12, every action request is origin-checked on the server. The check compares the `Origin` header's host against `new URL(request.url).host` — **including the port** — and returns a bare `400 Bad Request` on mismatch. A missing or `null` `Origin` skips the check entirely, so server-to-server and `curl` calls are unaffected.
+Since React Router 7.12, every action request is origin-checked on the server. The check compares the `Origin` header against `new URL(request.url).origin` — **including the scheme and port** — and returns a bare `400 Bad Request` on mismatch. A missing or `null` `Origin` skips the check entirely, so server-to-server and `curl` calls are unaffected.
 
-It applies to both document submissions and `.data` requests, which means it covers every route action in the app: `FormContainer.Form`, `useFetcher`, and `useSubmit` alike. Loaders are never checked. This is invisible in local development because the client is served directly by the React Router server with nothing in front of it, but if triggered in a deploy utilizing a proxy, the symptom presents as "login is broken," not as a proxy misconfiguration.
+It applies to document submissions to routes with a component and to all `.data` requests, so it covers `FormContainer.Form`, `useFetcher`, and `useSubmit`. It does **not** cover a direct `POST` to a resource route, such as `/actions/login` without the `.data` suffix. The `authToken` cookie is set with `SameSite=Lax` so that browsers don't send it with those requests from other sites. Loaders are never checked. This is invisible in local development because the client is served directly by the React Router server with nothing in front of it, but if triggered in a deploy utilizing a proxy, the symptom presents as "login is broken," not as a proxy misconfiguration.
 
-Preferred fix is to have the proxy preserve the client's `Host` end-to-end (`proxy_set_header Host $host`, standard ports); failing that, add the internal origin to `allowedActionOrigins` in [`react-router.config.js`](./react-router.config.js), which accepts exact hosts and `*`/`**` wildcards.
+Preferred fix is to have the proxy preserve the client's `Host` end-to-end (`proxy_set_header Host $http_host`, which keeps the port) or send `X-Forwarded-Host`, and to send `X-Forwarded-Proto`. `server.js` trusts both, and assumes the scheme of `CLIENT_URL` for requests to that host when the proxy doesn't report one. Failing that, add the internal origin to `allowedActionOrigins` in [`react-router.config.js`](./react-router.config.js), which accepts exact hosts and `*`/`**` wildcards.
 
 See [`backend_data_patterns.md` §5](./router-migration-guides/backend_data_patterns.md) for the full mutation matrix including `useSubmit` and direct `queryApi` patterns.
 
@@ -503,7 +510,7 @@ const Editor = lazy(() => import("./components/Wrapper"));
 Why both `lazy` and `<ClientOnly>`:
 
 - **`lazy` + `<Suspense>`** splits the component into its own bundle. The chunk only ships when a route renders the component, so users browsing the public site never download the admin editors.
-- **`<ClientOnly>`** ([`app/components/global/utility/ClientOnly.js`](./app/components/global/utility/ClientOnly.js)) returns `null` on the server and only renders children after `useHasMounted()` flips post-hydration. Necessary because Slate, Ace, and Swagger UI all touch browser APIs during render and would crash or mismatch under SSR.
+- **`<ClientOnly>`** ([`app/components/global/utility/ClientOnly.js`](./app/components/global/utility/ClientOnly.js)) returns `null` on the server and only renders children after `useHasMounted()` flips post-hydration. Necessary because Slate, Ace, Coloris (the color picker), and Swagger UI all touch browser APIs during render and would crash or mismatch under SSR.
 
 These three chunks are the reason `vite.config.js` raises `chunkSizeWarningLimit` to 1500 KB — they're working as intended, not regressions. Other components use `<ClientOnly>` *without* `lazy` (date pickers, drag-drop builders) when SSR mismatch is the only concern and the bundle weight is already acceptable.
 

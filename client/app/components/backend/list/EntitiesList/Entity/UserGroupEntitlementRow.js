@@ -4,10 +4,12 @@ import Utility from "components/global/utility";
 import EntityRow from "./Row";
 import FormattedDate from "components/global/FormattedDate";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 
 export default function PendingEntitlementRow({
   entity: entitlement,
   onDelete,
+  userGroupId,
   ...rest
 }) {
   const { t } = useTranslation();
@@ -25,15 +27,37 @@ export default function PendingEntitlementRow({
     undefined
   );
 
-  const meta = attributes?.createdAt && (
-    <FormattedDate
-      prefix={t("dates.added_title_case")}
-      date={new Date(attributes.createdAt)}
-    />
+  const meta = (attributes?.createdAt || attributes?.expiration) && (
+    <>
+      {attributes.createdAt && (
+        <div>
+          <FormattedDate
+            prefix={t("dates.added_title_case")}
+            date={new Date(attributes.createdAt)}
+          />
+        </div>
+      )}
+      {attributes.expiration && (
+        <div>
+          <FormattedDate
+            prefix={t("dates.expires_title_case")}
+            date={attributes.expiration}
+          />
+        </div>
+      )}
+    </>
   );
 
   const utility = (
-    <div>
+    <>
+      <Link
+        className="entity-row__utility-button"
+        to={`/backend/records/user-groups/${userGroupId}/entitlements/${entitlement.id}`}
+        title={t("actions.edit")}
+        aria-label={t("actions.edit")}
+      >
+        <Utility.IconComposer icon="annotate32" size={26} />
+      </Link>
       <button
         data-id="destroy"
         className="entity-row__utility-button"
@@ -42,7 +66,7 @@ export default function PendingEntitlementRow({
       >
         <Utility.IconComposer icon="delete32" size={26} />
       </button>
-    </div>
+    </>
   );
 
   const onRowClick =
@@ -74,5 +98,5 @@ PendingEntitlementRow.displayName = "EntitiesList.Entity.PendingEntitlementRow";
 PendingEntitlementRow.propTypes = {
   entity: PropTypes.object,
   onDelete: PropTypes.func,
-  onEdit: PropTypes.func
+  userGroupId: PropTypes.string
 };

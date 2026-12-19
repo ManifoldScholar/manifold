@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import Utility from "../utility";
 import { get, unescape } from "lodash-es";
 import { useSettings } from "hooks";
+import { clientUrl } from "lib/config";
 
 const addMeta = (meta, key, value, overrideKey = null) => {
   if (!value) return;
@@ -37,7 +38,7 @@ export function HeadContentComponent({
   const image =
     imageProp ||
     get(settings, "attributes.pressLogoStyles.medium") ||
-    `${import.meta.env.VITE_CLIENT_URL}/logo.jpg`;
+    `${clientUrl}/logo.jpg`;
 
   const meta = [];
   meta.push({ charset });

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useLocation, useNavigate, useRevalidator } from "react-router";
+import { useLocation, useRevalidator } from "react-router";
 import { pendingEntitlementsAPI } from "api";
 import authorize from "lib/react-router/loaders/authorize";
 import loadList from "lib/react-router/loaders/loadList";
@@ -51,14 +51,9 @@ export default function PendingEntitlementsLayout({ loaderData }) {
 
   const { data: entitlements, meta } = loaderData;
 
-  const navigate = useNavigate();
   const deleteEntitlement = useApiCallback(pendingEntitlementsAPI.destroy);
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(entitlements);
-
-  const onEdit = id => {
-    navigate(`/backend/records/entitlements/edit/${id}`);
-  };
 
   const onDelete = id => {
     confirm({
@@ -103,7 +98,7 @@ export default function PendingEntitlementsLayout({ loaderData }) {
             wrapperRef={listRef}
             aria-label={t("entitlements.pending.header")}
             entityComponent={PendingEntitlementRow}
-            entityComponentProps={{ onEdit, onDelete }}
+            entityComponentProps={{ onDelete }}
             entities={entitlements}
             buttons={[
               <Button

@@ -33,10 +33,12 @@ export default function LibraryHeader() {
     id: !page.attributes.isExternalLink ? page.attributes.slug : null,
     matchType: "link"
   });
-  const links = () => {
+  const libraryLinks = () => {
     const routes = navigation.frontend(authentication, settings);
 
     const projectsLink = routes.find(l => l.path === "/projects");
+
+    if (!projectsLink) return routes;
 
     if (settings.attributes.calculated?.hasProjectCollections) {
       projectsLink.dropdownContent = (
@@ -50,14 +52,20 @@ export default function LibraryHeader() {
     const routesWithDropdown = routes.filter(l => l.path !== "/projects");
     routesWithDropdown.splice(1, 0, projectsLink);
 
+    return routesWithDropdown;
+  };
+
+  const links = () => {
+    const routes = libraryLinks();
+
     if (!pages) {
-      return routesWithDropdown;
+      return routes;
     }
 
     const pageLinks = pages
       .filter(page => page.attributes.showInHeader && !page.attributes.hidden)
       .map(pageToLinkAttrs);
-    return [...routesWithDropdown, ...pageLinks];
+    return [...routes, ...pageLinks];
   };
 
   const { libraryDisabled, homeRedirectUrl } = settings.attributes.general;
@@ -75,7 +83,7 @@ export default function LibraryHeader() {
     : {};
 
   return (
-    <header>
+    <>
       <div className="library-header library-header--light">
         <SetCSSProperty
           measurement="height"
@@ -105,7 +113,7 @@ export default function LibraryHeader() {
       </div>
       <div className="header-border" />
       {breadcrumbs && <Breadcrumbs breadcrumbs={breadcrumbs} />}
-    </header>
+    </>
   );
 }
 

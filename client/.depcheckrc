@@ -1,6 +1,6 @@
 ignores: [
-  # loaded by babel plugin name "@emotion" in vite.config.js
-  "@emotion/babel-plugin",
+  # loaded by babel plugin name in vite.config.js
+  "babel-plugin-styled-components",
 
   # browser polyfills of node packages
   # required to run Swagger UI

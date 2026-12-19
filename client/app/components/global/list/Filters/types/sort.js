@@ -1,5 +1,6 @@
 export const sortFilter = (filters, updateFilters, params, t) => {
   const includePublished = params?.entityType === "project";
+  const { defaultOrder } = params ?? {};
   const includeModified =
     params?.entityType === "journal" ||
     params?.entityType === "projectCollection" ||
@@ -12,7 +13,7 @@ export const sortFilter = (filters, updateFilters, params, t) => {
 
   return {
     label: t("filters.labels.sort_results"),
-    value: filters.order || "",
+    value: filters.order || defaultOrder || "",
     onChange: e => updateFilters(e, "order"),
     options: [
       {

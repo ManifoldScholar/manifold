@@ -3,7 +3,6 @@ import PropTypes from "prop-types";
 import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import Layout from "components/backend/layout";
-import { useArchiveOrActivateGroup } from "components/frontend/reading-group/hooks";
 import useCollapseContext from "components/global/Collapse/useCollapseContext";
 import { readingGroupsAPI } from "api";
 import { useApiCallback, useConfirmation } from "hooks";
@@ -16,16 +15,6 @@ export default function DrawerHeader({ readingGroup }) {
     confirm: confirmDelete,
     confirmation: deleteConfirmation
   } = useConfirmation();
-
-  const membership =
-    readingGroup.relationships.currentUserReadingGroupMembership;
-  const {
-    onClick: onArchiveClick,
-    label: archiveLabel,
-    confirmation: archiveConfirmation
-  } = useArchiveOrActivateGroup({
-    membership
-  });
 
   const destroyGroup = useApiCallback(readingGroupsAPI.destroy);
 
@@ -60,16 +49,6 @@ export default function DrawerHeader({ readingGroup }) {
           }
         ]
       : []),
-    ...(membership
-      ? [
-          {
-            onClick: onArchiveClick,
-            icon: "archive24",
-            label: archiveLabel,
-            className: "utility-button__icon"
-          }
-        ]
-      : []),
     {
       onClick: handleDelete,
       icon: "delete24",
@@ -80,7 +59,6 @@ export default function DrawerHeader({ readingGroup }) {
 
   return (
     <>
-      {archiveConfirmation}
       {deleteConfirmation && <Dialog.Confirm {...deleteConfirmation} />}
       <Layout.DrawerHeader
         title={t("forms.edit_group.title")}

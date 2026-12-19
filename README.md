@@ -113,13 +113,15 @@ docker compose up -d
 With the backend running, install dependencies and start the client:
 
 ```sh
-cp docker/client/client.env .env
 mise trust
 mise install
 cd client
 pnpm install
-pnpm watch
+pnpm dev
 ```
+
+The defaults are in `client/.env.development`. To change them, create a `client/.env.development.local`
+file.
 
 The client will be available at http://localhost:13100.
 
@@ -144,7 +146,7 @@ Run a one-off command:
 
 ```sh
 ./api/bin/run bundle exec rails c
-./client/bin/run pnpm test
+./client/bin/run pnpm lint
 ```
 
 Open an interactive shell:
