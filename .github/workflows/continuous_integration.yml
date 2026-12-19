@@ -33,9 +33,9 @@ jobs:
         working-directory: "./client"
         run: pnpm lint
 
-      - name: "Check for unused dependencies"
+      - name: "Check for unused files and unused or missing dependencies"
         working-directory: "./client"
-        run: pnpm depcheck
+        run: pnpm knip
 
   client-build:
     if: github.event.pull_request.draft == false
