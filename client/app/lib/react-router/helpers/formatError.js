@@ -84,7 +84,7 @@ function formatHttpError(error, pathname) {
  * @returns {{ fatalError, hideStatus, userMessage, headerLineOne, headerLineTwo }}
  */
 export default function formatError(error, pathname = "") {
-  if (isRouteErrorResponse(error) || !!error.status) {
+  if (isRouteErrorResponse(error) || !!error?.status) {
     return formatHttpError(error, pathname);
   }
 

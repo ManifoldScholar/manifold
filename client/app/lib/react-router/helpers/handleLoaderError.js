@@ -16,6 +16,8 @@ import { data } from "react-router";
  */
 export default function handleLoaderError(error) {
   if (error instanceof Response) throw error;
+  // What `data()` returns isn't a Response
+  if (error?.type === "DataWithResponseInit") throw error;
   if (error?.status) {
     throw data(error.body ?? null, {
       status: error.status,
