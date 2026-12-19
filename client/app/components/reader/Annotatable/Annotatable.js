@@ -129,12 +129,10 @@ export class Annotatable extends Component {
       "focusHandler",
       "openResourceAnnotationFormatModal"
     ];
-    /* eslint-disable no-param-reassign */
     this.cachedActions = actions.reduce((map, action) => {
       map[action] = this[action];
       return map;
     }, {});
-    /* eslint-enable no-param-reassign */
     return this.cachedActions;
   }
 
@@ -495,7 +493,7 @@ export class Annotatable extends Component {
         selection.setPosition(selectionNode, 1);
       }
     } catch (error) {
-      console.warn(error); // eslint-disable-line no-console
+      console.warn(error);  
     }
   };
 

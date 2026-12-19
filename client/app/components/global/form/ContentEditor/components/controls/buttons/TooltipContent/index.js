@@ -13,7 +13,7 @@ export default function TooltipContent({ label, description, hotkeys = [] }) {
           <Styled.HotKeyLabel>{hk.label}</Styled.HotKeyLabel>
           <Styled.Keys>
             {hk.keys.map((k, i) => (
-              /* eslint-disable react/no-array-index-key */
+              /* eslint-disable react/no-array-index-key -- a shortcut can repeat a key */
               <Fragment key={`${k}_${i}`}>
                 <Styled.Key>{k}</Styled.Key>
                 {hk.inline && i === 0 && (

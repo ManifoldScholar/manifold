@@ -152,14 +152,12 @@ export default function TOCList({ tree, setTree, textId, error, setError }) {
     );
   }, [commit, t]);
 
-  /* eslint-disable no-nested-ternary */
   const errorMessage =
     error === "reorder"
       ? t("errors.toc_reorder")
       : Array.isArray(error)
       ? error.map(e => e.detail).join(". ")
       : error;
-  /* eslint-enable no-nested-ternary */
 
   if (!tree) return null;
 

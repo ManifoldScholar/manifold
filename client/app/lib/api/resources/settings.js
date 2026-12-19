@@ -1,6 +1,5 @@
 export default {
-  /* eslint-disable no-unused-vars */
-  update(id = null, settings) {
+  update(_id, settings) {
     return {
       endpoint: `/api/v1/settings`,
       method: "PUT",
@@ -9,7 +8,6 @@ export default {
       }
     };
   },
-  /* eslint-enable no-unused-vars */
 
   show(options = {}) {
     return {

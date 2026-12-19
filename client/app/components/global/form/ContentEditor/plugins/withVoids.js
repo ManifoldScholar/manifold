@@ -29,7 +29,6 @@ export const isSlateVoid = (type, element) => {
   return !(isRteEl || isRendered || isMark || isAssetVideo);
 };
 
-/* eslint-disable no-param-reassign */
 const withVoids = editor => {
   const { isVoid } = editor;
 

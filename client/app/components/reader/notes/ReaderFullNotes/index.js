@@ -96,7 +96,6 @@ function ReaderFullNotesContainer({ closeCallback }) {
 
   const sections = text.attributes.sectionsMap || [];
 
-  /* eslint-disable no-nested-ternary */
   const overlayProps = {
     title: isMe
       ? currentGroupId === "orphaned"
@@ -106,7 +105,6 @@ function ReaderFullNotesContainer({ closeCallback }) {
     subtitle: isMe ? null : t("reader.menus.notes.all_notes"),
     icon: isMe ? "notes24" : "readingGroup24"
   };
-  /* eslint-enable no-nested-ternary */
 
   const filterProps = useListFilters({
     onFilterChange: param => setFilters({ newState: param }),

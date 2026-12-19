@@ -12,7 +12,7 @@ export default class ListEntitiesListButtonSet extends PureComponent {
     return this.props.buttons;
   }
 
-  /* eslint-disable react/no-array-index-key */
+  /* eslint-disable react/no-array-index-key -- buttons never change after render */
   /* these buttons never change after render */
   render() {
     return (

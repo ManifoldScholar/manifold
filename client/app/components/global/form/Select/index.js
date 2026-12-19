@@ -70,7 +70,6 @@ export default function FormSelect({
   const idForError = `select-error-${id}`;
   const idForInstructions = `select-instructions-${id}`;
 
-  /* eslint-disable no-nested-ternary */
   const WrapperTag = rounded
     ? Styled.TertiarySelectWrapper
     : styleType === "primary"

@@ -46,7 +46,7 @@ function Pagination({
         <Styled.Column>
           <Styled.Pages>
             {pages.map((page, index) => (
-              // eslint-disable-next-line react/no-array-index-key
+              // eslint-disable-next-line react/no-array-index-key -- the ellipsis can appear twice
               <React.Fragment key={index}>
                 {page === ELLIPSIS_CHAR && (
                   <Styled.Ellipsis>{ELLIPSIS_CHAR}</Styled.Ellipsis>

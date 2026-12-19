@@ -11,7 +11,6 @@ export default function CountHeader({
   actions,
   type
 }) {
-  /* eslint-disable no-nested-ternary */
   return (
     <>
       <Styled.Row $compact>

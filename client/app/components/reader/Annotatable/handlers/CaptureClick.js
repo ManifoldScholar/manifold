@@ -127,7 +127,7 @@ export default class AnnotatableCaptureClick extends Component {
 
   render() {
     /* Element captures events that bubble from nested interactive elements */
-    /* eslint-disable jsx-a11y/no-static-element-interactions */
+    /* eslint-disable jsx-a11y/no-static-element-interactions -- captures events from interactive elements inside it */
     return (
       <div
         className="no-focus-outline"

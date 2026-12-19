@@ -26,7 +26,7 @@ export default function handleLoaderError(error) {
     throw data(error.body, { status: error.body.status });
   }
 
-  // eslint-disable-next-line no-console
+   
   console.error("[handleLoaderError] non-Response error:", error);
   throw data(
     { message: error?.message ?? "Unexpected loader error" },

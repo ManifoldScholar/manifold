@@ -19,7 +19,6 @@ export default class AnnotatableDebug extends PureComponent {
       selectionState: { selection }
     } = this.props.annotatableState;
     if (selection !== null) {
-      /* eslint-disable no-param-reassign */
       Object.keys(selection).reduce((map, key) => {
         const value = selection[key];
         if (key === "range") {
@@ -31,7 +30,6 @@ export default class AnnotatableDebug extends PureComponent {
         }
         return map;
       }, newSelection);
-      /* eslint-enable no-param-reassign */
     }
 
     const out = { ...this.props.annotatableState };

@@ -1,6 +1,5 @@
 import styled from "styled-components";
-import { utilityPrimary } from "theme/styles/mixins";
-import { defaultTransitionProps } from "theme/styles/mixins";
+import { utilityPrimary, defaultTransitionProps } from "theme/styles/mixins";
 
 export const Label = styled.span`
   background-color: var(--button-bg-color);

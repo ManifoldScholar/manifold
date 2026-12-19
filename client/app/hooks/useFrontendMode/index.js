@@ -36,7 +36,7 @@ export default function useFrontendMode() {
         prevStandalone,
         isProjectHomepage
       }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- recompute only when these values change
     [project, settings, location.search, prevStandalone, isProjectHomepage]
   );
 

@@ -3,7 +3,6 @@ import { wrapLink, insertImage, insertIframe } from "../utils/slate/transforms";
 import { isValidUrl, isImageUrl, isVideoUrl } from "../utils/helpers";
 import { mathMLElements } from "components/reader/Annotatable/helpers/mathHelpers";
 
-/* eslint-disable no-param-reassign */
 const withInlines = editor => {
   const { insertText, isInline } = editor;
 

@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from "react";
-import PropTypes from "prop-types";
 import invariant from "tiny-invariant";
 import {
   draggable,

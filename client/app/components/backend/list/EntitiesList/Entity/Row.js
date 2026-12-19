@@ -40,7 +40,6 @@ function EntitiesListRow({
   const { t } = useTranslation();
   const popoverDisclosureRef = useRef(null);
 
-  // eslint-disable-next-line no-nested-ternary
   const labels = isArray(label) ? label : label ? [label] : [];
   const verticalAlignment =
     figureAlign || (subtitle || meta ? "top" : "center");

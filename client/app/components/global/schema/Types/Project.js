@@ -75,8 +75,7 @@ export default class Project extends PureComponent {
     const { creators, flattenedCollaborators } = this.relationships;
     const hostname = clientUrl;
 
-    /* eslint-disable-next-line no-unused-vars */
-    const [authors, others] = partition(flattenedCollaborators, fc =>
+    const [, others] = partition(flattenedCollaborators, fc =>
       creators.find(c => c.id === fc.relationships.maker.id)
     );
 

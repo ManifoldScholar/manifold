@@ -60,7 +60,7 @@ export default class TextTitles extends Component {
     });
 
     return (
-      /* eslint-disable jsx-a11y/no-static-element-interactions */
+      /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- a shortcut for pointer users */
       <div className={titleClass} onClick={this.handleTitleClick}>
         <h1 className="screen-reader-text">
           {`${this.textTitle}: ${this.sectionTitle}`}

@@ -9,7 +9,7 @@
 //
 // https://github.com/domchristie/humps/blob/master/humps.js
 
-/* eslint-disable */
+/* eslint-disable -- adapted from a third-party library */
 
 const _processKeys = function (convert, obj, options) {
   if (

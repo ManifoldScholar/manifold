@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+ 
 import { queryApi } from "api";
 
 const CONCURRENCY = 4;
@@ -11,7 +11,7 @@ async function promiseMap(items, fn, concurrency) {
     async () => {
       while (cursor < items.length) {
         const i = cursor++;
-        // eslint-disable-next-line no-await-in-loop
+        // eslint-disable-next-line no-await-in-loop -- each worker runs its requests in turn
         results[i] = await fn(items[i], i);
       }
     }

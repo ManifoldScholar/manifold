@@ -1,5 +1,4 @@
-import styled from "styled-components";
-import { css } from "styled-components";
+import styled, { css } from "styled-components";
 import { utilityPrimary, defaultTransitionProps } from "theme/styles/mixins";
 
 export const Circle = styled.div`

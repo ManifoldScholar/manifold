@@ -35,7 +35,6 @@ export default function ThumbnailMobile({
     variantThumbnailAltText
   } = entity.attributes;
 
-  /* eslint-disable no-nested-ternary */
   const imgProps =
     kind === "image"
       ? { src: attachmentStyles?.smallLandscape, alt: attachmentAltText || "" }

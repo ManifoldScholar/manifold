@@ -1,10 +1,9 @@
 import PropTypes from "prop-types";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import ActionBox from "components/frontend/reading-group/ActionBox";
 import Switch from "components/global/form/Switch";
 import * as Styled from "./styles";
-import { useNavigate } from "react-router";
 
 function HeadingManageGroup({ readingGroup, location }) {
   const { t } = useTranslation();

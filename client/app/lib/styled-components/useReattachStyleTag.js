@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect } from "react";
-// eslint-disable-next-line camelcase
+ 
 import { __PRIVATE__ as scPrivate } from "styled-components";
 
 // useLayoutEffect warns during SSR; fall back to useEffect on the server.

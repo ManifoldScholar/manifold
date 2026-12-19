@@ -63,7 +63,7 @@ function ReadingGroupForm({
       const text = input.value;
       await navigator.clipboard.writeText(text);
       notify("copied!");
-    } catch (err) {
+    } catch {
       notify("failed to copy");
     }
   };

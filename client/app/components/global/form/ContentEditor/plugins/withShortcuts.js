@@ -23,7 +23,6 @@ const INLINE_SHORTCUTS = {
   "~": "strikethrough"
 };
 
-/* eslint-disable no-param-reassign */
 const withShortcuts = editor => {
   const { insertText } = editor;
 
@@ -33,8 +32,7 @@ const withShortcuts = editor => {
     const { anchor } = selection;
 
     if (text.endsWith(" ") && selection && Range.isCollapsed(selection)) {
-      /* eslint-disable no-unused-vars */
-      const [block, path] =
+      const [, path] =
         Editor.above(editor, {
           match: n => Element.isElement(n) && Editor.isBlock(editor, n)
         }) ?? [];

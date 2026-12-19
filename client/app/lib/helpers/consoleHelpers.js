@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+/* eslint-disable no-console -- this module formats console output */
 import * as emoji from "node-emoji";
 
 function baseString(emojiKey) {

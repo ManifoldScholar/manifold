@@ -50,7 +50,7 @@ export default function useCopyLinkToSelection(
     }
   }, [copied]);
 
-  /* eslint-disable */
+   
   const onClick = () => {
     const href = generateUrl();
     navigator?.clipboard.writeText(href).then(() => {
@@ -58,7 +58,7 @@ export default function useCopyLinkToSelection(
       if (afterCopy) afterCopy();
     });
   };
-  /* eslint-enable */
+   
 
   const icon = copied ? "checkmark16" : "RTELink24";
   const label = copied ? t("actions.copied") : t("reader.menus.popup.copy");

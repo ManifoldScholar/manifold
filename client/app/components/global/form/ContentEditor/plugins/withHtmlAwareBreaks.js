@@ -5,7 +5,6 @@ import { getListItemNode } from "../utils/slate/getters";
 
 // The plugins here provide sane defaults for dealing with enter/delete given that we have nested html structure, in particular nested blocks, which isn't accounted for in the default slate implementation.
 
-/* eslint-disable no-param-reassign */
 const withHtmlAwareBreaks = editor => {
   const { insertBreak, deleteBackward } = editor;
 
@@ -18,11 +17,8 @@ const withHtmlAwareBreaks = editor => {
       Transforms.delete(editor);
     }
 
-    /* eslint-disable no-unused-vars */
-    // Grab the node where the user hit enter
-    const [node, nodePath] = Editor.above(editor, selection);
     // Grab the nearest block node to determine what to insert
-    const [block, blockPath] = Editor.above(editor, {
+    const [block] = Editor.above(editor, {
       at: selection,
       match: n => Editor.isBlock(editor, n) && !n.slateOnly
     });
@@ -66,7 +62,7 @@ const withHtmlAwareBreaks = editor => {
           { at: selection, select: true }
         );
       });
-    } catch (e) {
+    } catch {
       insertBreak();
     }
   };

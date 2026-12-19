@@ -22,7 +22,7 @@ export default function checkLibraryMode({ url, context }) {
   }
 
   const isHome = url.pathname === "/";
-  const { general } = settings?.attributes;
+  const { general } = settings.attributes;
 
   const redirectUrl =
     isHome && general.homeRedirectUrl

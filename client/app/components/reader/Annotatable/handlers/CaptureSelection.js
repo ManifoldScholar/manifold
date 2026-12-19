@@ -175,8 +175,7 @@ class AnnotatableCaptureSelection extends Component {
       this.props.updateSelection(newState);
       window.getSelection().empty();
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.log("There was an error in updateSelection: %o", error);
+      console.error("There was an error in updateSelection: %o", error);
     }
   }
 
@@ -197,7 +196,7 @@ class AnnotatableCaptureSelection extends Component {
     startRange.setStart(startNode, 0);
     try {
       startRange.setEnd(range.startContainer, range.startOffset + 1);
-    } catch (error) {
+    } catch {
       startRange.setEnd(range.startContainer, range.startOffset);
     }
 
@@ -278,7 +277,7 @@ class AnnotatableCaptureSelection extends Component {
     );
 
     // Adjust the selection range if we added characters to capture an entire mathematical expression.
-    /* eslint-disable no-param-reassign */
+    /* eslint-disable no-param-reassign -- the live selection has to be extended in place */
     if (adjustStart) {
       range.setStart(startNode, 0);
       selection.allRanges[0] = range;
@@ -327,7 +326,7 @@ class AnnotatableCaptureSelection extends Component {
       });
       text = text.trim();
       return text;
-    } catch (error) {
+    } catch {
       return ranges.toString();
     }
   }
@@ -384,7 +383,7 @@ class AnnotatableCaptureSelection extends Component {
 
   render() {
     /* Element captures events that bubble from nested interactive elements */
-    /* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */
+    /* eslint-disable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex -- captures text selection, including by keyboard */
     return (
       <div
         id="text-section-interactive-region"

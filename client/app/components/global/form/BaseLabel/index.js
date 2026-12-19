@@ -10,7 +10,6 @@ export default function BaseLabel({
   isSelect = false,
   className
 }) {
-  /* eslint-disable no-nested-ternary */
   const Label =
     styleType === "primary"
       ? Styled.PrimaryLabel

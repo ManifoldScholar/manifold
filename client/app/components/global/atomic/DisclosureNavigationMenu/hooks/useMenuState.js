@@ -53,7 +53,7 @@ export default function useMenuState(initialVisible = false, onBlur) {
       disclosureProps,
       contentProps
     }),
-    [visible, id] // eslint-disable-line react-hooks/exhaustive-deps
+    [visible, id] // eslint-disable-line react-hooks/exhaustive-deps -- the props are derived from these values
   );
 
   useEffect(() => {

@@ -32,7 +32,7 @@ export default class LabelSet extends PureComponent {
     return label;
   }
 
-  /* eslint-disable react/no-array-index-key */
+  /* eslint-disable react/no-array-index-key -- labels have no ID and don't reorder */
   render() {
     return (
       <span className="entity-row__labels">

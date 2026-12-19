@@ -42,7 +42,7 @@ const mergeSlateOnlyChildren = node => {
   return node.children;
 };
 
-/* eslint-disable no-use-before-define */
+/* eslint-disable no-use-before-define -- the functions are mutually recursive */
 const serializeChildren = children => {
   if (!children) return [];
 

@@ -23,7 +23,7 @@ export default function MobileMarker({
     }
   }, []);
 
-  /* eslint-disable react-hooks/exhaustive-deps */
+  /* eslint-disable react-hooks/exhaustive-deps -- the setters are stable */
   const callback = useCallback(
     entries => {
       entries.forEach(entry => {

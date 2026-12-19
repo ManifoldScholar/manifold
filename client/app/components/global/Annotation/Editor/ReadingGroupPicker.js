@@ -23,14 +23,12 @@ export default function ReadingGroupPicker({
   const publicLabel = t("navigation.reading_group.my_public_annotations");
   const privateLabel = t("navigation.reading_group.my_private_annotations");
 
-  /* eslint-disable no-nested-ternary */
   const currentGroupName =
     currentGroupId === "public"
       ? publicLabel
       : currentGroupId === "private"
       ? privateLabel
       : currentGroupData?.attributes.name || privateLabel;
-  /* eslint-enable no-nested-ternary */
 
   useEffect(() => {
     const handleClick = event => {

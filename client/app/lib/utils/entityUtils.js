@@ -21,7 +21,7 @@ function hydrateEntity({ id, type }, entities, hydrationMap = {}) {
     // Disabling the linter because it's going to complain about hydrateRelationships
     // being called before it's defined. Nothing we can do about that, since this is a
     // recursive scenario, and the two functions call each other.
-    entity.relationships = hydrateRelationships(entity, entities, hydrationMap); // eslint-disable-line
+    entity.relationships = hydrateRelationships(entity, entities, hydrationMap); // eslint-disable-line no-use-before-define -- mutually recursive
   }
   return entity;
 }

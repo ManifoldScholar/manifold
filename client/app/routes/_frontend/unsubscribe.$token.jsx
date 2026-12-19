@@ -1,6 +1,5 @@
 import { redirect } from "react-router";
-import { notificationPreferencesAPI } from "api";
-import { queryApi } from "api";
+import { notificationPreferencesAPI, queryApi } from "api";
 
 export const loader = async ({ params, context }) => {
   try {

@@ -35,7 +35,6 @@ export const captureHotKeys = (e, editor) => {
 
   if (!e.metaKey && !e.ctrlKey) return;
 
-  /* eslint-disable default-case */
   // Prevent default only if we match a case so we don't block undo, paste, etc.
   if ((e.metaKey && e.altKey) || (e.ctrlKey && e.shiftKey)) {
     switch (e.keyCode) {
@@ -72,6 +71,7 @@ export const captureHotKeys = (e, editor) => {
       case 69:
         e.preventDefault();
         return toggleOrWrapNode(editor, "pre");
+      // no default
     }
   }
 
@@ -102,5 +102,6 @@ export const captureHotKeys = (e, editor) => {
     case "m":
       e.preventDefault();
       return handleIframeHotkey();
+    // no default
   }
 };

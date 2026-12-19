@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import { has, isPlainObject } from "lodash-es";
 import LowLevelApiClient from "./LowLevelApiClient";
 import denormalize from "api/denormalize";
@@ -60,7 +59,7 @@ export default class ApiClient {
         return { json, response };
       },
       () => {
-        console.log("API response error #4");
+        console.error("API response error #4");
         return Promise.reject({ response });
       }
     );

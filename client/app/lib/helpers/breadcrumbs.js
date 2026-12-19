@@ -88,7 +88,6 @@ export const getResourceBreadcrumbs = (
   belongsToJournalIssue,
   t
 ) => {
-  /* eslint-disable no-nested-ternary */
   const currentCrumb =
     resource === "import"
       ? [

@@ -1,6 +1,5 @@
-import { annotationsAPI, commentsAPI } from "api";
+import { annotationsAPI, commentsAPI, queryApi } from "api";
 import { routerContext } from "app/contexts";
-import { queryApi } from "api";
 import handleActionError from "lib/react-router/helpers/handleActionError";
 import unauthorizedError from "lib/react-router/helpers/unauthorizedError";
 

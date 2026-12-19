@@ -1,4 +1,4 @@
-/* eslint-disable import/extensions */
+ 
 import base from "./json/base.json";
 import backend from "./json/backend";
 import reader from "./json/reader";

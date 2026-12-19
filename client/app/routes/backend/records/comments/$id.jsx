@@ -78,7 +78,6 @@ export default function CommentDetail({ loaderData: comment }) {
 
   const { creator, flags } = relationships;
 
-  /* eslint-disable no-nested-ternary */
   const viewProps =
     subjectType === "Resource"
       ? !!projectSlug && !!subjectId

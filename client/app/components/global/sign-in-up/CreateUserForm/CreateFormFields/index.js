@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import Form from "components/global/form";
 import { useTranslation } from "react-i18next";
 

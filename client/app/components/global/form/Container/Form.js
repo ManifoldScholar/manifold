@@ -83,7 +83,7 @@ export default function FormContainer({
       ...notification,
       ...(notificationScope ? { scope: notificationScope } : {})
     });
-  }, [fetcher?.data?.success, fetcher?.state]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [fetcher?.data?.success, fetcher?.state]); // eslint-disable-line react-hooks/exhaustive-deps -- notify once per successful response
 
   const setValue = useCallback(
     (path, value, triggersDirty = true) => {
@@ -190,7 +190,6 @@ export default function FormContainer({
 
   const isBlocking = !doNotWarn && !fetcher?.data?.success && changed;
 
-  /* eslint-disable no-nested-ternary */
   const errorsToRender = errors?.length
     ? groupErrors
       ? errors

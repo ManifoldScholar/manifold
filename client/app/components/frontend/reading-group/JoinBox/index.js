@@ -74,7 +74,7 @@ function JoinBox({ readingGroup }) {
     if (fetcher.data?.errors) {
       handleFailure();
     }
-  }, [fetcher.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [fetcher.data]); // eslint-disable-line react-hooks/exhaustive-deps -- respond once per response
 
   const openConfirmation = useCallback(
     readingGroupData => {

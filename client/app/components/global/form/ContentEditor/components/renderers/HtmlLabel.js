@@ -25,7 +25,6 @@ export default function HtmlLabel({ visible, element }) {
 
   if (!visible) return null;
 
-  /* eslint-disable no-nested-ternary */
   const color = rteElements.includes(element.type)
     ? "green"
     : inlineNodes.includes(element.type) || markElements.includes(element.type)

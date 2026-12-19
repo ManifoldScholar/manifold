@@ -1,7 +1,6 @@
 import { useMemo } from "react";
-import { Outlet, useLocation, useNavigate } from "react-router";
+import { Outlet, useLocation, useNavigate, useRevalidator } from "react-router";
 import { useTranslation } from "react-i18next";
-import { useRevalidator } from "react-router";
 import { textsAPI } from "api";
 import authorize from "lib/react-router/loaders/authorize";
 import loadEntity from "lib/react-router/loaders/loadEntity";

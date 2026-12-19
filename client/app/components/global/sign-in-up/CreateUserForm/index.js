@@ -1,12 +1,11 @@
 import { useContext, useEffect } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
-import { useFetcher, useRevalidator } from "react-router";
+import { useFetcher, useRevalidator, useNavigate, useLocation } from "react-router";
 import { useAuthentication } from "hooks";
 import { AppContext } from "app/contexts";
 import CreateFormFields from "./CreateFormFields";
 import Form from "components/global/form";
-import { useNavigate, useLocation } from "react-router";
 import BrowserCookieHelper from "helpers/cookie/Browser";
 import * as SharedStyles from "../styles";
 

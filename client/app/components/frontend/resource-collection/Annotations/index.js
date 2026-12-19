@@ -35,7 +35,7 @@ export default function ResourceCollectionAnnotations({
 
   useEffect(() => {
     if (!initialAnnotations) loadPage(1);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- load only the first page here
   }, [initialAnnotations]);
 
   const afterDelete = id =>

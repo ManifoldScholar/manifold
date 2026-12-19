@@ -83,13 +83,11 @@ export default function useListFilters({
       )
     : [];
 
-  /* eslint-disable no-nested-ternary */
   const showReset = !resetState
     ? false
     : !activeTypes.length
     ? !!filters?.keyword
     : !isEqual(resetState, filters);
-  /* eslint-disable no-nested-ternary */
 
   const onReset = useCallback(() => {
     const newState = resetState || initialState;

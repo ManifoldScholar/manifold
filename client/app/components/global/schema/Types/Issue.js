@@ -28,8 +28,7 @@ export default function Issue({ issue }) {
   } = attributes;
   const { creators, flattenedCollaborators } = relationships;
 
-  /* eslint-disable-next-line no-unused-vars */
-  const [authors, others] = partition(flattenedCollaborators, fc =>
+  const [, others] = partition(flattenedCollaborators, fc =>
     creators.find(c => c.id === fc.relationships.maker.id)
   );
 

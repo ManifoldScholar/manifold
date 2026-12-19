@@ -31,10 +31,8 @@ class PressLogo extends Component {
     if (this.props.styles) {
       try {
         style = JSON.parse(this.props.styles);
-      } catch (e) {
-        /* eslint-disable no-console */
-        console.log(this.props.t("errors.logo_styles"));
-        /* eslint-enable no-console */
+      } catch {
+        console.error(this.props.t("errors.logo_styles"));
       }
     }
 

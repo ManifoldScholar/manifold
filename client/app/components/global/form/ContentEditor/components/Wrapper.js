@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import PropTypes from "prop-types";
 import FieldWrapper from "../../FieldWrapper";
 import { ErrorBoundary } from "react-error-boundary";
-import { Slate, withReact, ReactEditor } from "slate-react";
+import { Slate, withReact } from "slate-react";
 import { createEditor, Transforms } from "slate";
 import { withHistory, HistoryEditor } from "slate-history";
 import withPlugins from "../plugins";
@@ -43,7 +43,7 @@ export default function EditorWrapper({
   );
 
   // The value prop on the Slate provider component is unhelpfully named. It is really initialSlateValue and is only read once, so it's easy for Slate to get out of sync when waiting for data from the api. This resets the editor each time the form model changes.
-  /* eslint-disable react-hooks/exhaustive-deps */
+  /* eslint-disable react-hooks/exhaustive-deps -- only when the initial values change */
   useEffect(() => {
     if (!htmlMode && !isEqual(prevSlate.current, initialSlateValue)) {
       clearSlate(editor);

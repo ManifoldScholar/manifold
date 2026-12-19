@@ -39,7 +39,7 @@ export default function LoginForm({
   const {
     hideLocalLogin,
     identityProviders
-  } = settings?.attributes?.authentication;
+  } = settings?.attributes?.authentication ?? {};
   const fetcher = useFetcher();
   const { revalidate } = useRevalidator();
   const location = useLocation();

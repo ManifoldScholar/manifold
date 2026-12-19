@@ -32,7 +32,6 @@ export default function ResourceListItem({
     setActive(resource);
   };
 
-  /* eslint-disable no-nested-ternary */
   const imgProps =
     kind === "image"
       ? { src: attachmentStyles?.mediumLandscape, alt: attachmentAltText || "" }

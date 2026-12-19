@@ -14,7 +14,6 @@ export default function useListQueryParams({
   const { pathname, search } = useLocation();
   const { page, formats, ...filterParams } = queryString.parse(search);
 
-  /* eslint-disable no-nested-ternary */
   const formatsValue = formats
     ? Array.isArray(formats)
       ? { formats }

@@ -16,7 +16,7 @@ export default function ProfileFormFields({ mode }) {
   const {
     disallowEmailChange,
     hideLocalLogin
-  } = settings?.attributes?.authentication;
+  } = settings?.attributes?.authentication ?? {};
 
   return (
     <>

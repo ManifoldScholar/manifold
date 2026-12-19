@@ -6,7 +6,7 @@ function ResourceMediaImage({ resource, fixedAspectRatio }) {
     attachmentAltText,
     attachmentStyles,
     attachmentMeta
-  } = resource?.attributes;
+  } = resource?.attributes ?? {};
   const src = attachmentStyles?.large ?? attachmentStyles?.medium;
   const { width, height } =
     attachmentMeta?.large ?? attachmentMeta?.medium ?? {};

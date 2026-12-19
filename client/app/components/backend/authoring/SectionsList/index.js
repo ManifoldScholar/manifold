@@ -24,14 +24,12 @@ function SectionsList({
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(sections);
 
-  /* eslint-disable no-nested-ternary */
   const errorMessage =
     error === "reorder"
       ? t("errors.section_reorder")
       : Array.isArray(error)
       ? error.map(e => e.detail).join(". ")
       : error;
-  /* eslint-disable no-nested-ternary */
 
   const onReorder = async ({ id, title, position, ...rest }) => {
     setError(null);

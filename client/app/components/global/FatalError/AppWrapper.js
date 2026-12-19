@@ -45,10 +45,9 @@ export default function FatalErrorAppWrapper(props) {
         headerLineOne={t("errors.access_denied.header")}
         headerLineTwo=""
         userMessage={
-          /* eslint-disable-next-line no-nested-ternary */
           isPost
             ? error.body
-            : /* eslint-disable-next-line no-nested-ternary */
+            :
             isRG
             ? isAdmin
               ? t("errors.access_denied.authorization_admin_reading_group")

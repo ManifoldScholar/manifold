@@ -21,7 +21,7 @@ function GenericExcerpts({ excerpts, joinHighlightedFragments }) {
     if (!hasMounted) return;
     if (!visible && scrollTarget.current)
       scrollTarget.current.scrollIntoView({ block: "center" });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- scroll only when excerpts are hidden
   }, [visible]);
 
   return excerpts.length ? (

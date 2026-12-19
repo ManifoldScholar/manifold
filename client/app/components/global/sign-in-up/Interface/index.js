@@ -56,7 +56,6 @@ export default function SignInUpInterface({
     }
   }, [authenticated, hideOverlay, view, showLogout, willRedirect, isLinking]);
 
-  /* eslint-disable no-nested-ternary */
   const viewProps = {
     handleViewChange: updateView,
     redirectToHomeOnSignup: defaultView === "terms",

@@ -239,7 +239,6 @@ export const LiftButton = styled(DeleteButton)`
 `;
 
 export const getHtmlOutlineStyles = (nodeName, darkMode) => {
-  /* eslint-disable no-nested-ternary */
   const color = rteElements.includes(nodeName)
     ? "green"
     : inlineNodes.includes(nodeName) || markElements.includes(nodeName)

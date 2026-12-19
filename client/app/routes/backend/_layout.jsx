@@ -1,9 +1,8 @@
 import { Outlet } from "react-router";
 import Footers from "components/global/Footers";
 import Layout from "components/backend/layout";
-import { useBodyClass } from "hooks";
+import { useBodyClass, useScrollToTop } from "hooks";
 import { BreadcrumbsProvider } from "components/global/atomic/Breadcrumbs";
-import { useScrollToTop } from "hooks";
 import authorize from "lib/react-router/loaders/authorize";
 import { ErrorBoundary } from "./ErrorBoundary";
 

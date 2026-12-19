@@ -24,7 +24,7 @@ const PlaceholderActions = ({ actions = [] }) => {
   return (
     <Styled.Actions>
       {allActions.map((action, index) => (
-        // eslint-disable-next-line react/no-array-index-key
+        // eslint-disable-next-line react/no-array-index-key -- actions never change after render
         <Action key={index} {...action} />
       ))}
     </Styled.Actions>

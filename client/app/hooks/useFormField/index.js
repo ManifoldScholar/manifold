@@ -75,7 +75,6 @@ export default function useFormField(name, options = {}) {
       const doChange = () => {
         // Mutate event.target.value with transformed value if needed
         if (transformValue) {
-          // eslint-disable-next-line no-param-reassign
           event.target.value = transformedValue;
         }
         set(transformedValue);

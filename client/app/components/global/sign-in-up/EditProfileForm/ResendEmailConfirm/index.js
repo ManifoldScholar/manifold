@@ -23,7 +23,7 @@ export default function ResendEmailConfirmation({ id, hideOverlay }) {
           expiration: 3000
         });
         if (hideOverlay) hideOverlay();
-      } catch (err) {
+      } catch {
         if (hideOverlay) hideOverlay();
       }
     },

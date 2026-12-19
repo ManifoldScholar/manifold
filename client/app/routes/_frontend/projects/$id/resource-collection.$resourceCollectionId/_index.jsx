@@ -1,18 +1,16 @@
 import { useTranslation } from "react-i18next";
 import { useOutletContext } from "react-router";
-import { resourceCollectionsAPI } from "api";
+import { resourceCollectionsAPI, queryApi } from "api";
 import { RegisterBreadcrumbs } from "components/global/atomic/Breadcrumbs";
 import useEntityHeadContent from "components/frontend/entity/useEntityHeadContent";
 import HeadContent from "components/global/HeadContent";
 import EntityCollection from "components/frontend/entity/Collection";
 import { RESOURCE_DEFAULT_ORDER } from "components/frontend/resource/constants";
 import ResourceCollectionAnnotations from "components/frontend/resource-collection/Annotations";
-import { useListSearchParams, useListFilters } from "hooks";
+import { useListSearchParams, useListFilters, useSettings } from "hooks";
 import checkLibraryMode from "lib/react-router/loaders/checkLibraryMode";
 import loadList from "lib/react-router/loaders/loadList";
 import createListClientLoader from "lib/react-router/loaders/createListClientLoader";
-import { queryApi } from "api";
-import { useSettings } from "hooks";
 import { getJournalBreadcrumbs } from "helpers/breadcrumbs";
 
 export const handle = { frontendMode: { isProjectSubpage: true } };

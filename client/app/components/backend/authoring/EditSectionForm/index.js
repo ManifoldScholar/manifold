@@ -21,7 +21,7 @@ const getInitialSlateValue = value => {
   if (value && typeof value === "string")
     try {
       return serializeToSlate(formatHtml(value));
-    } catch (e) {
+    } catch {
       return { error: "serializer error", default: defaultValue };
     }
 

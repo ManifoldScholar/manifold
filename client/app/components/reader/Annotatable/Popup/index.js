@@ -44,8 +44,7 @@ export default function AnnotatablePopup(props) {
         );
         setFragment(fragment);
       } catch (err) {
-        // eslint-disable-next-line no-console
-        console.log("There was a text fragment generation error: %o", err);
+        console.error("There was a text fragment generation error: %o", err);
       }
     }
   }, [selectionState]);
@@ -56,7 +55,6 @@ export default function AnnotatablePopup(props) {
         <LoginMenu {...props} direction={direction} visible />
       </Authorize>
       <Authorize kind="any">
-        {/* eslint-disable no-nested-ternary */}
         {showLinkMenu ? (
           <LinkMenu {...props} direction={direction} visible />
         ) : activeAnnotation ? (

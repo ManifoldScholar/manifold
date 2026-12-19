@@ -35,14 +35,12 @@ function FiltersGroup(props) {
   const onSubmit = e =>
     updateFilterState(e, "keyword", searchInput.current.value);
 
-  /* eslint-disable no-nested-ternary */
   const resetLabel =
     filters?.length && !hideSearch
       ? t("filters.reset_search_and_filters")
       : filters?.length
       ? t("filters.reset_filters")
       : t("filters.reset_search");
-  /* eslint-disable no-nested-ternary */
 
   return (
     <Styled.Wrapper

@@ -26,7 +26,7 @@ export default function AddCollaboratorForm({
 
   const [roleOptions, setRoleOptions] = useState(null);
 
-  /* eslint-disable react-hooks/exhaustive-deps */
+  /* eslint-disable react-hooks/exhaustive-deps -- fetch once on mount */
   /* Only need to fetch this once on mount. */
   useEffect(() => {
     const getRoleOptions = async () => {

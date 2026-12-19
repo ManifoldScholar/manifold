@@ -2,7 +2,7 @@ import React, { useState, useCallback, useEffect, useRef } from "react";
 import classNames from "classnames";
 import { useTranslation } from "react-i18next";
 import { Transforms, Editor as SlateEditor } from "slate";
-import { withReact, ReactEditor, useSlate } from "slate-react";
+import { ReactEditor, useSlate } from "slate-react";
 import { HistoryEditor } from "slate-history";
 import Leaf from "./renderers/Leaf";
 import Element from "./renderers/Element";
@@ -165,7 +165,6 @@ export default function Editor({
     setDarkMode(val);
   };
 
-  /* eslint-disable no-nested-ternary */
   const errors = warnErrors
     ? Array.isArray(hasErrors)
       ? hasErrors

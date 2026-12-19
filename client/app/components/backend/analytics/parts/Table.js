@@ -42,7 +42,7 @@ function Table({
       <table id="pagination-target" className="analytics-table">
         <thead className="analytics-table__header">
           <tr>
-            {/* eslint-disable react/no-array-index-key */}
+            {/* eslint-disable react/no-array-index-key -- report rows are static and have no unique ID */}
             {headers.map((header, index) => (
               <th key={index} scope="col">
                 {header}

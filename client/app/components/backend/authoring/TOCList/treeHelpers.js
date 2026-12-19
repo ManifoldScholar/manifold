@@ -44,13 +44,11 @@ const formatTreeItem = (entry, parentId, depth = 1, finalParent) => {
     };
   }
 
-  /* eslint-disable no-nested-ternary */
   const children = setFinalParent
     ? getFinalParentChildren(entry.children)
     : !finalParent
     ? entry.children.map(c => (c ? c.uid : undefined)).filter(Boolean)
     : [];
-  /* eslint-disable no-nested-ternary */
 
   return [
     {

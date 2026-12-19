@@ -79,10 +79,10 @@ class SourceSummary extends React.PureComponent {
   render() {
     const { onClick, onHover, annotation } = this.props;
 
-    const { textTitle, textSectionTitle } = annotation?.attributes;
+    const { textTitle, textSectionTitle } = annotation?.attributes ?? {};
     if (!textTitle) return null;
 
-    /* eslint-disable jsx-a11y/anchor-is-valid */
+    /* eslint-disable jsx-a11y/anchor-is-valid -- styled as a link, but handled by onClick */
     return (
       <figcaption className="annotation-selection__source-summary">
         <a
@@ -90,6 +90,8 @@ class SourceSummary extends React.PureComponent {
           onClick={onClick}
           onMouseOver={() => onHover(true)}
           onMouseOut={() => onHover(false)}
+          onFocus={() => onHover(true)}
+          onBlur={() => onHover(false)}
           className="annotation-selection__source-summary-link"
         >
           <span className="annotation-selection__source-summary-text">

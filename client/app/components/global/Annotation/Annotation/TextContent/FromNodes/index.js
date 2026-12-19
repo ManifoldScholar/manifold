@@ -31,7 +31,6 @@ function AnnotationWithNodes({
   const bodyJSON = section?.attributes?.bodyJSON ?? null;
 
   const length = selection?.replace("\n", " ")?.length;
-  /* eslint-disable no-nested-ternary */
   const contextCharLimit = length > 500 ? 25 : length > 200 ? 50 : 100;
 
   const textSplit = useRef(0);

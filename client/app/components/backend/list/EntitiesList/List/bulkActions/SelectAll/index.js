@@ -26,7 +26,6 @@ export default function SelectAll({
   // Valid because page change resets bulk selection
   const allPageSelected = idsSelectedCount === pageCount;
 
-  /* eslint-disable no-nested-ternary */
   const ariaState = allPageSelected
     ? "true"
     : idsSelectedCount

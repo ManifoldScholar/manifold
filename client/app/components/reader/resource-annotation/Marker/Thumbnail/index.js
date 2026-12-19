@@ -82,7 +82,7 @@ export default function Thumbnail({
 
   const { width } = useWindowSize();
 
-  /* eslint-disable react-hooks/exhaustive-deps */
+  /* eslint-disable react-hooks/exhaustive-deps -- extra dependencies remeasure when the layout changes */
   useEffect(() => {
     if (setsPosition && el) {
       const rect = el.getBoundingClientRect();
@@ -140,7 +140,6 @@ export default function Thumbnail({
   } = entity.attributes;
 
   const renderedKind = collection ? t("glossary.collection_one") : kind;
-  /* eslint-disable no-nested-ternary */
   const imgProps =
     kind === "image"
       ? { src: attachmentStyles?.mediumLandscape, alt: attachmentAltText || "" }

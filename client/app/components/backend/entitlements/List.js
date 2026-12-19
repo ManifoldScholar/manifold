@@ -1,4 +1,4 @@
-import { useParams, useRevalidator } from "react-router";
+import { useParams, useRevalidator, Link } from "react-router";
 import { useTranslation, Trans } from "react-i18next";
 import { entitlementsAPI } from "api";
 import EntitiesList, {
@@ -11,7 +11,6 @@ import {
   useApiCallback,
   useFocusAfterRemoval
 } from "hooks";
-import { Link } from "react-router";
 
 const PER_PAGE = 20;
 

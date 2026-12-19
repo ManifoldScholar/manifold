@@ -86,11 +86,9 @@ export default class FormUploadPreview extends PureComponent {
       return fileObject.metadata.filename;
     }
     // We don't know what it is.
-    /* eslint-disable no-console */
-    console.log(
+    console.error(
       "Form.Upload.Preview component passed a file object with an unexpected shape."
     );
-    /* eslint-enable no-console */
     return "";
   }
 

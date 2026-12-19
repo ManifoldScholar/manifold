@@ -45,8 +45,7 @@ export function capitalize(s, all = false) {
 }
 
 // https://github.com/wilmoore/brackets2dots.js/blob/master/index.js
-// eslint-disable-next-line no-useless-escape
-const REPLACE_BRACKETS = /\[([^\[\]]+)\]/g;
+const REPLACE_BRACKETS = /\[([^[\]]+)\]/g;
 const LFT_RT_TRIM_DOTS = /^[.]*|[.]*$/g;
 
 export function brackets2dots(string) {

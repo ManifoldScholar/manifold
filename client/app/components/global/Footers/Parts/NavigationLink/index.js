@@ -46,6 +46,11 @@ export default function FooterPartsNavigationLink({
         role="button"
         tabIndex="0"
         onClick={item.onClick}
+        onKeyDown={e => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          item.onClick(e);
+        }}
         className={className}
       >
         {icon(item)}

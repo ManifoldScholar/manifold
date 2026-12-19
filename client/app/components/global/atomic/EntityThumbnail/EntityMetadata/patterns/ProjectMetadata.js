@@ -31,14 +31,12 @@ export default function ProjectMetadata({ entity, ...props }) {
     const draft = data.draft;
     const showUpdated = !data.finished && !!data.updated;
 
-    /* eslint-disable no-nested-ternary */
     const date = draft
       ? null
       : showUpdated
       ? data.updatedAt
       : data.publicationDate;
 
-    /* eslint-disable no-nested-ternary */
     const prefix = showUpdated
       ? t("dates.updated_title_case")
       : t("dates.published_title_case");

@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from "react";
-import { ReactEditor, useFocused, useSelected } from "slate-react";
+import { useFocused, useSelected } from "slate-react";
 import Utility from "components/global/utility";
 import HtmlLabel from "./HtmlLabel";
 import { getHtmlOutlineStyles } from "./styles";

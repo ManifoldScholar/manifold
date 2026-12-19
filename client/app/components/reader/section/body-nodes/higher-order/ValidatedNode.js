@@ -33,7 +33,7 @@ export default RenderComponent => {
       }
     }
 
-    /* eslint-disable react/no-find-dom-node */
+    /* eslint-disable react/no-find-dom-node -- child refs may be components */
     scrollToEl() {
       // Normally we want to avoid finding the DOM node for an element. However, we can't
       // rely on every child node to return the dom node instead of a ref to a react
@@ -46,14 +46,14 @@ export default RenderComponent => {
         }
       }
     }
-    /* eslint-enabnle react/no-find-dom-node */
+    /* eslint-enable react/no-find-dom-node */
 
     styleStringToObject(stylesString) {
       const declarations = stylesString.split(";");
       const object = declarations.reduce((previous, value) => {
         const parts = value.split(":");
         const styleProp = humps.camelize(parts[0]);
-        previous[styleProp] = parts[1]; // eslint-disable-line no-param-reassign
+        previous[styleProp] = parts[1];
         return previous;
       }, {});
       return object;

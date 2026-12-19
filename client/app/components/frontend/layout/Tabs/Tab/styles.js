@@ -1,10 +1,8 @@
 import styled from "styled-components";
-import { respond } from "theme/styles/mixins";
-import {
+import { respond,
   buttonUnstyled,
   defaultTransitionProps,
-  utilityPrimary
-} from "theme/styles/mixins";
+  utilityPrimary } from "theme/styles/mixins";
 
 export const Tab = styled.button`
   ${buttonUnstyled}

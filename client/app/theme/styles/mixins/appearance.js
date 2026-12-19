@@ -20,8 +20,7 @@ export function show(size, display = "inherit") {
 }
 
 export function fluidShrink(maxWidth, breakpoint = containerWidth.inner) {
-  /* eslint-disable radix */
-  return `min(${(parseInt(maxWidth) / parseInt(breakpoint)) *
+  return `min(${(parseInt(maxWidth, 10) / parseInt(breakpoint, 10)) *
     100}vw, ${maxWidth})`;
 }
 

@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useCallback } from "react";
-import PropTypes from "prop-types";
 import { throttle } from "lodash-es";
 
 function combineBoundingRects(firstEl, secondEl) {
@@ -55,13 +54,11 @@ export default function usePositioner({
 }) {
   const { selection, popupTriggerX, popupTriggerY } = selectionState;
 
-  /* eslint-disable no-nested-ternary */
   const selectionRect = selection?.range
     ? selection.range !== selection.endRange
       ? combineBoundingRects(selection.range, selection.endRange)
       : maybeAdjustForResourceFooter(selection.range)
     : null;
-  /* eslint-enable no-nested-ternary */
 
   const popupDimensions = useCallback(() => {
     if (!popupRef)
@@ -187,10 +184,8 @@ export default function usePositioner({
 
       return { direction: currentDirection, style: styleProps };
     } catch (error) {
-      /* eslint-disable no-console */
-      console.log("There was an error positioning the annotation popup");
-      console.log(error);
-      /* eslint-enable no-console */
+      console.error("There was an error positioning the annotation popup");
+      console.error(error);
       return { direction: "up", style: {} };
     }
   }, [

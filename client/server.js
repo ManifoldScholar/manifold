@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -9,7 +8,7 @@ import express from "express";
 import { createProxyMiddleware } from "http-proxy-middleware";
 import morgan from "morgan";
 
-// eslint-disable-next-line import/no-unresolved, import/extensions
+ 
 import * as build from "./build/server/index.js";
 
 const SHUTDOWN_TIMEOUT = 10000;

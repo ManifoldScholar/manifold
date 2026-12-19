@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
-import { useFetcher } from "react-router";
+import { useFetcher, useNavigate, useRevalidator } from "react-router";
 import ProfileFormFields from "./ProfileFormFields";
 import Greeting from "./Greeting";
-import { useNavigate } from "react-router";
-import { useRevalidator } from "react-router";
 import { useAuthentication, useSettings, useNotifications } from "hooks";
 import { useTranslation } from "react-i18next";
 import CookiesFields from "components/frontend/privacy/CookiesForm/CookiesFormFields";

@@ -115,7 +115,7 @@ function ListEntitiesListSearch({
 
   const baseClass = "entity-list-search";
 
-  /* eslint-disable react/no-array-index-key */
+  /* eslint-disable react/no-array-index-key -- filters never change after render */
   /* these filters never change after render */
   return (
     <div className={`entity-list__search ${baseClass}`}>

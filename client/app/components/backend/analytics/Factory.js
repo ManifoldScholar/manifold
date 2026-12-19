@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import ComposedAnalytics from "./composed";
 import { isArray, isString } from "lodash-es";
 

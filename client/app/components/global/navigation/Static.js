@@ -83,8 +83,8 @@ export default function NavigationStatic({
   const {
     defaultIdentityProvider,
     identityProviders
-  } = settings?.attributes?.authentication;
-  const defaultIdpUrl = identityProviders.find(
+  } = settings.attributes.authentication ?? {};
+  const defaultIdpUrl = identityProviders?.find(
     idp => idp.name === defaultIdentityProvider
   )?.url;
 

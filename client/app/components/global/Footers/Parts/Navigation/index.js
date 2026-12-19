@@ -7,7 +7,7 @@ export default function FooterPartNavigation({ children }) {
   const withoutIcons = children.filter(child => !has(child, "icon"));
   const groupedLinks = chunk(withoutIcons, 4);
 
-  /* eslint-disable react/no-array-index-key */
+  /* eslint-disable react/no-array-index-key -- groups of links are static */
   return (
     <div>
       <Styled.Nav $mobile aria-hidden>

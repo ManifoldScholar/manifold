@@ -10,7 +10,7 @@ function readStoredLanguage() {
   if (typeof window === "undefined") return null;
   try {
     return window.localStorage.getItem(STORAGE_KEY);
-  } catch (e) {
+  } catch {
     return null;
   }
 }
@@ -19,7 +19,7 @@ function storeLanguage(lang) {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(STORAGE_KEY, lang);
-  } catch (e) {
+  } catch {
     // localStorage unavailable — nothing to persist
   }
 }

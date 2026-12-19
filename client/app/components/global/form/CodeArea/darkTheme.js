@@ -1,8 +1,7 @@
-/* eslint-disable max-len, no-param-reassign, no-unused-vars */
 window.ace.define(
   "ace/theme/idle_fingers",
   ["require", "exports", "module", "ace/lib/dom"],
-  (acequire, exports, module) => {
+  (acequire, exports) => {
     exports.isDark = true;
     exports.cssClass = "ace-idle-fingers";
     exports.cssText = `
@@ -123,4 +122,3 @@ window.ace.define(
     dom.importCssString(exports.cssText, exports.cssClass);
   }
 );
-/* eslint-enable max-len, no-unused-vars */

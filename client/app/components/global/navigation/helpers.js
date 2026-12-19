@@ -178,7 +178,6 @@ const getFrontendPath = (pathname, entities) => {
   )
     return handleRouteWithProjectId(identifier, entities, routeKey);
 
-  /* eslint-disable no-nested-ternary */
   if (!identifier)
     return route.hasList
       ? typeof route.hasList === "string"
