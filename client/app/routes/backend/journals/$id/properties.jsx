@@ -6,7 +6,8 @@ import Form from "components/global/form";
 import FormContainer from "components/global/form/Container";
 import { subjectsAPI, tagsAPI, journalsAPI } from "api";
 import formAction from "lib/react-router/helpers/formAction";
-import { useApiCallback, useSettings } from "hooks";
+import { useSettings } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 
 export const action = formAction({
   mutation: ({ data, params }) => journalsAPI.update(params.id, data)
@@ -16,7 +17,11 @@ export default function JournalProperties() {
   const journal = useOutletContext();
   const { t } = useTranslation();
   const fetcher = useFetcher();
-  const createSubject = useApiCallback(subjectsAPI.create);
+  // Creating a subject changes nothing else on the page, so loaders stay put
+  // and the form keeps its unsaved changes.
+  const { submit: submitSubject } = useActionSubmit("/actions/subjects", {
+    revalidate: false
+  });
   const settings = useSettings();
 
   // Maybe extract to a global setting in the future when set of features is enabled/disabled
@@ -25,7 +30,9 @@ export default function JournalProperties() {
     !!settings?.attributes?.authentication?.identityProviders?.length;
 
   const createSubjectFromValue = name => {
-    return createSubject({ type: "subject", attributes: { name } });
+    return submitSubject("create", {
+      subject: { type: "subject", attributes: { name } }
+    }).then(({ result }) => result);
   };
 
   const formatData = data => {

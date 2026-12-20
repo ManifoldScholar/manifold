@@ -1,12 +1,13 @@
 import { useTranslation } from "react-i18next";
-import { useFetcher, useNavigate, useParams } from "react-router";
+import { useFetcher } from "react-router";
 import { journalVolumesAPI } from "api";
-import formAction from "lib/react-router/helpers/formAction";
 import loadEntity from "lib/react-router/loaders/loadEntity";
-import { useApiCallback, useConfirmation, useNotifications } from "hooks";
+import { useConfirmation, useNotifications } from "hooks";
 import Volume from "components/backend/volume";
 import Layout from "components/backend/layout";
 import Dialog from "components/global/dialog";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const handle = { drawer: true };
 
@@ -18,20 +19,24 @@ export const loader = async ({ params, context, url }) => {
   });
 };
 
-export const action = formAction({
-  mutation: ({ data, params }) =>
-    journalVolumesAPI.update(params.volumeId, data)
+export const action = intentAction({
+  save: {
+    mutation: ({ data, params }) =>
+      journalVolumesAPI.update(params.volumeId, data)
+  },
+  destroy: {
+    mutation: ({ params }) => journalVolumesAPI.destroy(params.volumeId),
+    redirectTo: ({ params }) => `/backend/journals/${params.id}/volumes`
+  }
 });
 
 export default function JournalVolumeEdit({ loaderData: volume }) {
   const { t } = useTranslation();
-  const { id } = useParams();
   const fetcher = useFetcher();
-  const navigate = useNavigate();
   const { confirm, confirmation } = useConfirmation();
   const { addNotification } = useNotifications();
 
-  const destroy = useApiCallback(journalVolumesAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const handleDelete = () => {
     confirm({
@@ -39,8 +44,7 @@ export default function JournalVolumeEdit({ loaderData: volume }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await destroy(volume.id);
-          navigate(`/backend/journals/${id}/volumes`);
+          await submit("destroy");
           addNotification({
             level: 0,
             id: `JOURNAL_VOLUME_DESTROYED_${volume.id}`,

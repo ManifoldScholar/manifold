@@ -1,12 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { useNavigate, useOutletContext, useRevalidator } from "react-router";
+import { useNavigate, useOutletContext } from "react-router";
 import { ingestionSourcesAPI } from "api";
 import loadList from "lib/react-router/loaders/loadList";
-import {
-  useListQueryParams,
-  useApiCallback,
-  useFocusAfterRemoval
-} from "hooks";
+import { useListQueryParams, useFocusAfterRemoval } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
 import Form from "components/global/form";
 import Dialog from "components/global/dialog";
@@ -18,6 +14,8 @@ import EntitiesList, {
 } from "components/backend/list/EntitiesList";
 import { INIT_SEARCH_PROPS } from "./filters";
 import * as Styled from "./styles";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, url, context }) => {
   return loadList({
@@ -29,12 +27,15 @@ export const loader = async ({ params, url, context }) => {
   });
 };
 
+export const action = intentAction({
+  destroy: ({ data }) => ingestionSourcesAPI.destroy(data.id)
+});
+
 export default function TextAssetsLayout({ loaderData }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const text = useOutletContext();
   const { confirm, confirmation } = useConfirmation();
-  const { revalidate } = useRevalidator();
   const { data: assets, meta } = loaderData;
 
   const { searchProps } = useListQueryParams({
@@ -46,7 +47,7 @@ export default function TextAssetsLayout({ loaderData }) {
     navigate(`/backend/projects/text/${text.id}/assets/${id}`);
   };
 
-  const deleteAsset = useApiCallback(ingestionSourcesAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(assets);
 
@@ -57,8 +58,7 @@ export default function TextAssetsLayout({ loaderData }) {
       callback: async closeDialog => {
         try {
           rememberRemoval(id);
-          await deleteAsset(id);
-          revalidate();
+          await submit("destroy", { id });
           closeDialog();
         } catch {
           closeDialog();

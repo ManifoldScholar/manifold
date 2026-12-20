@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useRevalidator } from "react-router";
-import { textsAPI, textCategoriesAPI } from "api";
+import { Link } from "react-router";
+import useActionSubmit from "hooks/useActionSubmit";
 import Category from "components/backend/category";
 import { cloneDeep } from "lodash-es";
 import Button from "components/global/atomic/Button";
-import { useApiCallback, useNotifications } from "hooks";
+import { useNotifications } from "hooks";
 
 const BUTTON_STYLE_PROPS = {
   size: "sm",
@@ -16,7 +16,6 @@ const BUTTON_STYLE_PROPS = {
 
 export default function TextsList({ project, confirm, setScreenReaderStatus }) {
   const { t } = useTranslation();
-  const { revalidate } = useRevalidator();
   const { addNotification } = useNotifications();
 
   // Text deletion is backgrounded on the API side, so the project may still
@@ -38,22 +37,18 @@ export default function TextsList({ project, confirm, setScreenReaderStatus }) {
     }
   }, [project]);
 
-  const updateCategory = useApiCallback(textCategoriesAPI.update);
-
-  const destroyCategory = useApiCallback(textCategoriesAPI.destroy);
-
-  const updateText = useApiCallback(textsAPI.update);
-
-  const destroyText = useApiCallback(textsAPI.destroy);
+  const { submit: submitCategory } = useActionSubmit(
+    "/actions/text-categories"
+  );
+  const { submit: submitText } = useActionSubmit("/actions/texts");
 
   const handleCategoryDestroy = category => {
     confirm({
       heading: t("modals.delete_category"),
       message: t("modals.delete_category_body"),
       callback: async closeDialog => {
-        await destroyCategory(category.id);
+        await submitCategory("destroy", { id: category.id });
         closeDialog();
-        revalidate();
       }
     });
   };
@@ -64,10 +59,9 @@ export default function TextsList({ project, confirm, setScreenReaderStatus }) {
       message: t("modals.delete_text_body"),
       callback: async closeDialog => {
         if (onConfirmed) onConfirmed();
-        await destroyText(text.id);
+        await submitText("destroy", { id: text.id });
         textRemovedRef.current = text.id;
         closeDialog();
-        revalidate();
         addNotification({
           level: 0,
           id: `TEXT_DESTROYED_${text.id}`,
@@ -91,9 +85,10 @@ export default function TextsList({ project, confirm, setScreenReaderStatus }) {
     newCategories.splice(position - 1, 0, category);
     setCategories(newCategories);
 
-    const changes = { attributes: { position } };
-    await updateCategory(category.id, changes);
-    revalidate();
+    await submitCategory("update", {
+      id: category.id,
+      attributes: { position }
+    });
 
     if (announce) {
       setScreenReaderStatus(
@@ -131,8 +126,7 @@ export default function TextsList({ project, confirm, setScreenReaderStatus }) {
     newTexts.splice(clone.attributes.position - 1, 0, clone);
     setTexts(newTexts);
 
-    await updateText(text.id, changes);
-    revalidate();
+    await submitText("update", { id: text.id, ...changes });
 
     if (announce) {
       setScreenReaderStatus(

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import classNames from "classnames";
-import { useOutletContext, useNavigate, useRevalidator } from "react-router";
+import { useOutletContext, useNavigate } from "react-router";
 import ProjectCollection from "components/backend/project-collection";
 import { projectsAPI, collectionProjectsAPI } from "api";
 import Layout from "components/backend/layout";
@@ -10,10 +10,12 @@ import EntitiesList, {
 } from "components/backend/list/EntitiesList";
 import withScreenReaderStatus from "components/hoc/withScreenReaderStatus";
 import IconComposer from "components/global/utility/IconComposer";
-import { useListQueryParams, useApiCallback } from "hooks";
+import { useListQueryParams } from "hooks";
 import loadList from "lib/react-router/loaders/loadList";
 import createListClientLoader from "lib/react-router/loaders/createListClientLoader";
 import { INIT_FILTERS, INIT_SEARCH_PROPS } from "./filters";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const handle = { drawer: true, manageProjects: true };
 
@@ -38,6 +40,19 @@ export const clientLoader = createListClientLoader({
   }
 });
 
+export const action = intentAction({
+  addProject: ({ data }) =>
+    collectionProjectsAPI.create(
+      data.projectCollectionId,
+      data.collectionProject
+    ),
+  removeProject: ({ data }) =>
+    collectionProjectsAPI.destroy(
+      data.projectCollectionId,
+      data.collectionProjectId
+    )
+});
+
 function ProjectCollectionManageProjects({
   loaderData,
   setScreenReaderStatus
@@ -45,7 +60,6 @@ function ProjectCollectionManageProjects({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { projectCollection, collectionProjects } = useOutletContext() || {};
-  const { revalidate } = useRevalidator();
 
   const { data: projects, meta: projectsMeta } = loaderData;
 
@@ -55,8 +69,7 @@ function ProjectCollectionManageProjects({
     initSearchProps: INIT_SEARCH_PROPS
   });
 
-  const addCollectionProject = useApiCallback(collectionProjectsAPI.create);
-  const removeCollectionProject = useApiCallback(collectionProjectsAPI.destroy);
+  const { submit } = useActionSubmit();
 
   if (!projectsMeta || !collectionProjects) return null;
 
@@ -94,12 +107,10 @@ function ProjectCollectionManageProjects({
   const handleProjectAdd = async project => {
     setScreenReaderStatus(projectAddMessage(project));
 
-    await addCollectionProject(
-      projectCollection.id,
-      collectionProjectParams(project)
-    );
-
-    revalidate();
+    await submit("addProject", {
+      projectCollectionId: projectCollection.id,
+      collectionProject: collectionProjectParams(project)
+    });
   };
 
   const handleProjectRemove = async project => {
@@ -108,9 +119,10 @@ function ProjectCollectionManageProjects({
     const collectionProject = findCollectionProjectForProject(project);
     if (!collectionProject) return;
 
-    await removeCollectionProject(projectCollection.id, collectionProject.id);
-
-    revalidate();
+    await submit("removeProject", {
+      projectCollectionId: projectCollection.id,
+      collectionProjectId: collectionProject.id
+    });
   };
 
   const projectCover = props => {

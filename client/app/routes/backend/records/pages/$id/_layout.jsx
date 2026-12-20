@@ -1,11 +1,13 @@
-import { Outlet, useNavigate } from "react-router";
+import { Outlet } from "react-router";
 import { useTranslation } from "react-i18next";
 import { pagesAPI } from "api";
 import loadEntity from "lib/react-router/loaders/loadEntity";
 import Layout from "components/backend/layout";
 import Dialog from "components/global/dialog";
 import PageHeader from "components/backend/layout/PageHeader";
-import { useApiCallback, useConfirmation, useNotifications } from "hooks";
+import { useConfirmation, useNotifications } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, context, url }) => {
   return loadEntity({
@@ -15,12 +17,18 @@ export const loader = async ({ params, context, url }) => {
   });
 };
 
+export const action = intentAction({
+  destroy: {
+    mutation: ({ params }) => pagesAPI.destroy(params.id),
+    redirectTo: () => "/backend/records/pages"
+  }
+});
+
 export default function PageDetailLayout({ loaderData: page }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { confirm, confirmation } = useConfirmation();
 
-  const deletePage = useApiCallback(pagesAPI.destroy);
+  const { submit } = useActionSubmit();
   const { addNotification } = useNotifications();
 
   const handleDestroy = () => {
@@ -29,7 +37,7 @@ export default function PageDetailLayout({ loaderData: page }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await deletePage(page.id);
+          await submit("destroy");
           addNotification({
             level: 0,
             id: `PAGE_DESTROYED_${page.id}`,
@@ -37,7 +45,6 @@ export default function PageDetailLayout({ loaderData: page }) {
             body: t("notifications.delete_record_body"),
             expiration: 3000
           });
-          navigate("/backend/records/pages");
         } catch {
           closeDialog();
           addNotification({

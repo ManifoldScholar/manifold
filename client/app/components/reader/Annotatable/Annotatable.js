@@ -23,7 +23,6 @@ export class Annotatable extends Component {
     sectionId: PropTypes.string.isRequired,
     createAnnotationApi: PropTypes.func.isRequired,
     destroyAnnotationApi: PropTypes.func.isRequired,
-    revalidate: PropTypes.func.isRequired,
     projectId: PropTypes.string.isRequired,
     navigate: PropTypes.func.isRequired,
     location: PropTypes.object.isRequired,
@@ -252,7 +251,6 @@ export class Annotatable extends Component {
       options.notation || null
     );
     promise.then(response => {
-      this.props.revalidate();
       this.setState(this.initialState, () => {
         setTimeout(() => {
           // delay till after closeDrawer() runs
@@ -282,7 +280,6 @@ export class Annotatable extends Component {
     );
     const promise = this.props.destroyAnnotationApi(annotation.id);
     promise.then(() => {
-      this.props.revalidate();
       if (onSuccess) onSuccess();
       // recreate destroyed node and append to renderedAnnotations
       const selectionAnnotation = this.createAnnotationFromSelection(

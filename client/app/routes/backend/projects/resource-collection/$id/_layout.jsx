@@ -1,4 +1,4 @@
-import { Outlet, useLocation, useNavigate } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { resourceCollectionsAPI } from "api";
 import authorize from "lib/react-router/loaders/authorize";
@@ -10,8 +10,10 @@ import { RegisterBreadcrumbs } from "components/global/atomic/Breadcrumbs";
 import { getResourceCollectionBreadcrumbs } from "helpers/breadcrumbs";
 import Dialog from "components/global/dialog";
 import navigation from "helpers/navigation";
-import { useApiCallback, useNotifications } from "hooks";
+import { useNotifications } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, context, url }) => {
   const resourceCollection = await loadEntity({
@@ -28,16 +30,23 @@ export const loader = async ({ params, context, url }) => {
   return resourceCollection;
 };
 
+export const action = intentAction({
+  destroy: {
+    mutation: ({ params }) => resourceCollectionsAPI.destroy(params.id),
+    redirectTo: ({ data }) =>
+      `/backend/projects/${data.projectId}/resource-collections`
+  }
+});
+
 export default function ResourceCollectionDetailLayout({
   loaderData: resourceCollection
 }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const location = useLocation();
   const { confirm, confirmation } = useConfirmation();
   const { addNotification } = useNotifications();
 
-  const destroy = useApiCallback(resourceCollectionsAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const project = resourceCollection.relationships.project;
 
@@ -47,7 +56,7 @@ export default function ResourceCollectionDetailLayout({
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await destroy(resourceCollection.id);
+          await submit("destroy", { projectId: project.id });
           addNotification({
             level: 0,
             id: `RESOURCE_COLLECTION_DESTROYED_${resourceCollection.id}`,
@@ -57,7 +66,6 @@ export default function ResourceCollectionDetailLayout({
             }),
             expiration: 5000
           });
-          navigate(`/backend/projects/${project.id}/resource-collections`);
         } catch {
           closeDialog();
           addNotification({

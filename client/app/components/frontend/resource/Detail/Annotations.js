@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router";
-import { useFetch, usePaginationState } from "hooks";
-import { resourcesAPI } from "api";
+import { usePaginationState } from "hooks";
+import useResourceLoader, { resourcePath } from "hooks/useResourceLoader";
 import Utility from "components/global/utility";
 import AnnotationList from "components/global/Annotation/List/Default";
 import * as Styled from "./styles";
@@ -15,18 +15,11 @@ function ResourceDetailAnnotations() {
 
   const [annotationsPagination, setAnnotationsPage] = usePaginationState(1, 5);
 
-  const {
-    data: annotations,
-    meta: annotationsMeta,
-    refresh: refreshAnnotations
-  } = useFetch(
-    () =>
-      resourcesAPI.annotations(
-        resourceId,
-        ANNOTATION_FILTERS,
-        annotationsPagination
-      ),
-    [resourceId, annotationsPagination]
+  const { data: annotations, meta: annotationsMeta } = useResourceLoader(
+    resourcePath(`/data/resources/${resourceId}/annotations`, {
+      filters: ANNOTATION_FILTERS,
+      pagination: annotationsPagination
+    })
   );
 
   const remainingAnnotations =
@@ -37,11 +30,7 @@ function ResourceDetailAnnotations() {
 
   return annotations?.length ? (
     <>
-      <AnnotationList
-        annotations={annotations}
-        onDelete={refreshAnnotations}
-        compact
-      />
+      <AnnotationList annotations={annotations} compact />
       {!!annotationsMeta?.pagination?.nextPage && (
         <button
           className="comment-more"

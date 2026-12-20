@@ -1,27 +1,25 @@
 import PropTypes from "prop-types";
-import { useRevalidator } from "react-router";
-import { useListFilters, useApiCallback } from "hooks";
-import { projectCollectionsAPI } from "api";
+import { useListFilters } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 import { Toggle } from "components/global/form/Switch/ToggleOnly";
 import { useTranslation } from "react-i18next";
 import * as Styled from "./styles";
 
 export default function ProjectCollectionSortBy({ projectCollection }) {
   const { t } = useTranslation();
-  const { revalidate } = useRevalidator();
 
   const isManualSort = projectCollection.attributes.manuallySorted;
 
   const sortOrder = projectCollection.attributes.sortOrder;
 
-  const updateProjectCollection = useApiCallback(projectCollectionsAPI.update);
+  const { submit } = useActionSubmit("/actions/project-collections");
 
   const handleSortOrderChange = async order => {
     if (!projectCollection) return;
-    await updateProjectCollection(projectCollection.id, {
+    await submit("update", {
+      id: projectCollection.id,
       attributes: { sortOrder: order.sortBy }
     });
-    revalidate();
   };
 
   const handleClick = event => {

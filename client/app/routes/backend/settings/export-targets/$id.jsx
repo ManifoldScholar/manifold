@@ -1,13 +1,13 @@
 import { useTranslation } from "react-i18next";
-import { useFetcher, useNavigate } from "react-router";
+import { useFetcher } from "react-router";
 import { exportTargetsAPI } from "api";
-import formAction from "lib/react-router/helpers/formAction";
 import loadEntity from "lib/react-router/loaders/loadEntity";
 import Layout from "components/backend/layout";
-import { useApiCallback } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
 import Dialog from "components/global/dialog";
 import ExportTargetForm from "components/backend/export-targets/Form";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const handle = { drawer: true };
 
@@ -19,8 +19,14 @@ export const loader = async ({ params, context, url }) => {
   });
 };
 
-export const action = formAction({
-  mutation: ({ data, params }) => exportTargetsAPI.update(params.id, data)
+export const action = intentAction({
+  save: {
+    mutation: ({ data, params }) => exportTargetsAPI.update(params.id, data)
+  },
+  destroy: {
+    mutation: ({ params }) => exportTargetsAPI.destroy(params.id),
+    redirectTo: () => "/backend/settings/export-targets"
+  }
 });
 
 export default function SettingsExportTargetsEdit({
@@ -28,10 +34,9 @@ export default function SettingsExportTargetsEdit({
 }) {
   const { t } = useTranslation();
   const fetcher = useFetcher();
-  const navigate = useNavigate();
   const { confirm, confirmation } = useConfirmation();
 
-  const destroyExportTarget = useApiCallback(exportTargetsAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const handleExportTargetDestroy = () => {
     confirm({
@@ -39,8 +44,7 @@ export default function SettingsExportTargetsEdit({
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await destroyExportTarget(exportTarget?.id);
-          navigate("/backend/settings/export-targets");
+          await submit("destroy");
         } catch {
           closeDialog();
         }

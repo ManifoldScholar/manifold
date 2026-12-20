@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import PropTypes from "prop-types";
 import { FormContext } from "contexts";
 import Form from "components/global/form";
 import InputError from "components/global/form/InputError";
 import { useTranslation, Trans } from "react-i18next";
-import { makersAPI, collaboratorsAPI } from "api";
-import { useApiCallback } from "hooks";
+import { makersAPI } from "api";
+import useResourceLoader from "hooks/useResourceLoader";
 import { capitalize } from "lodash-es";
 import * as Styled from "./styles";
 
@@ -22,23 +22,7 @@ export default function AddCollaboratorForm({
   const [roles, setRoles] = useState(collaborator?.attributes?.roles || []);
   const [formErrors, setFormErrors] = useState(null);
 
-  const fetchRoles = useApiCallback(collaboratorsAPI.roles);
-
-  const [roleOptions, setRoleOptions] = useState(null);
-
-  /* eslint-disable react-hooks/exhaustive-deps -- fetch once on mount */
-  /* Only need to fetch this once on mount. */
-  useEffect(() => {
-    const getRoleOptions = async () => {
-      const res = await fetchRoles();
-      setRoleOptions(res.data);
-    };
-
-    if (!roleOptions) {
-      getRoleOptions();
-    }
-  }, []);
-  /* eslint-enable react-hooks/exhaustive-deps */
+  const { data: roleOptions } = useResourceLoader("/data/collaborator-roles");
 
   const serverErrors = fetcher.data?.errors;
 

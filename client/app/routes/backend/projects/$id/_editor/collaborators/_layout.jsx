@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useOutletContext, useNavigate, useRevalidator } from "react-router";
+import { useOutletContext, useNavigate } from "react-router";
 import { collaboratorsAPI, projectsAPI } from "api";
 import OutletWithDrawers from "components/global/router/OutletWithDrawers";
 import EntitiesList, {
@@ -8,19 +8,30 @@ import EntitiesList, {
 } from "components/backend/list/EntitiesList";
 import Authorization from "helpers/authorization";
 import Dialog from "components/global/dialog";
-import { useApiCallback, useFocusAfterRemoval } from "hooks";
+import { useFocusAfterRemoval } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 const authorization = new Authorization();
 
 /* Rows are keyed by maker, not the flattened-collaborator id that `entity.id` returns. */
 const getMakerId = collaborator => collaborator.relationships?.maker?.id;
 
+export const action = intentAction({
+  removeMaker: ({ data, params }) =>
+    collaboratorsAPI.destroy("projects", params.id, { maker: data.makerId }),
+  reorder: ({ data, params }) =>
+    projectsAPI.update(params.id, {
+      attributes: {},
+      relationships: { collaborators: { data: data.collaborators } }
+    })
+});
+
 export default function ProjectCollaboratorsLayout() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const project = useOutletContext();
-  const { revalidate } = useRevalidator();
   const { confirm, confirmation } = useConfirmation();
 
   const closeUrl = `/backend/projects/${project.id}/collaborators`;
@@ -30,23 +41,20 @@ export default function ProjectCollaboratorsLayout() {
     ability: "updateMakers"
   });
 
-  const destroyCollaborator = useApiCallback(collaboratorsAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(
     project?.relationships?.flattenedCollaborators,
     { getId: getMakerId }
   );
 
-  const updateProject = useApiCallback(projectsAPI.update);
-
   const onDelete = makerId => {
     confirm({
       heading: t("modals.remove_contributor"),
       callback: async closeDialog => {
         rememberRemoval(makerId);
-        await destroyCollaborator("projects", project.id, { maker: makerId });
+        await submit("removeMaker", { makerId });
         closeDialog();
-        revalidate();
       }
     });
   };
@@ -61,14 +69,8 @@ export default function ProjectCollaboratorsLayout() {
       )
       .flat();
 
-    const { errors } = await updateProject(project.id, {
-      attributes: {},
-      relationships: { collaborators: { data } }
-    });
-
-    if (errors) {
-      revalidate();
-    }
+    // The page reloads afterwards, so a failed reorder snaps back
+    await submit("reorder", { collaborators: data }).catch(() => {});
   };
 
   const onEdit = id => {

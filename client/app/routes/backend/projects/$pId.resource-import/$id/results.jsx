@@ -1,8 +1,14 @@
 import { useEffect, useRef } from "react";
 import { useParams, useOutletContext, useRevalidator } from "react-router";
 import { resourceImportsAPI } from "api";
-import { useApiCallback } from "hooks";
 import ResourceImport from "components/backend/resource-import";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
+
+export const action = intentAction({
+  update: ({ data, params }) =>
+    resourceImportsAPI.update(params.pId, params.id, data.resourceImport)
+});
 
 export default function ResourceImportResults() {
   const { pId, id } = useParams();
@@ -10,14 +16,10 @@ export default function ResourceImportResults() {
   const { revalidate } = useRevalidator();
   const intervalRef = useRef(null);
 
-  const executeUpdateCall = useApiCallback((projectId, impId, attrs) =>
-    resourceImportsAPI.update(projectId, impId, attrs)
-  );
+  const { submit } = useActionSubmit();
 
-  const executeUpdate = async attributes => {
-    await executeUpdateCall(pId, id, attributes);
-    revalidate();
-  };
+  const executeUpdate = changes =>
+    submit("update", { resourceImport: changes });
 
   const updateImportState = async state => {
     await executeUpdate({ attributes: { state } });

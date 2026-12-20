@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Link } from "react-router";
-import { useAuthentication, useSettings, useApiCallback } from "hooks";
-import { meAPI } from "api";
+import { useAuthentication, useSettings } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 import NarrowBanner from "./NarrowBanner";
 
 export default function CurrentUserBanner() {
@@ -13,7 +13,8 @@ export default function CurrentUserBanner() {
   const { manifoldAnalyticsEnabled, googleAnalyticsEnabled } =
     settings?.attributes?.calculated ?? {};
 
-  const acceptCookies = useApiCallback(meAPI.update);
+  // The reloaded current user no longer needs asking, so the banner goes
+  const { submit } = useActionSubmit("/actions/me");
 
   const [errors, setErrors] = useState(null);
 
@@ -23,11 +24,12 @@ export default function CurrentUserBanner() {
       consentGoogleAnalytics: !googleAnalyticsEnabled ? null : true
     };
 
-    const res = await acceptCookies(args);
-    if (res?.errors) {
-      setErrors(res.errors);
+    try {
+      await submit("update", { attributes: args });
+    } catch (error) {
+      setErrors(error.body.errors);
     }
-  }, [acceptCookies, googleAnalyticsEnabled, manifoldAnalyticsEnabled]);
+  }, [submit, googleAnalyticsEnabled, manifoldAnalyticsEnabled]);
 
   if (!(consentNeededGoogleAnalytics || consentNeededManifoldAnalytics))
     return null;

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useOutletContext, useRevalidator } from "react-router";
+import { useOutletContext } from "react-router";
 import { resourceCollectionsAPI, projectsAPI } from "api";
-import { useListQueryParams, useApiCallback, useNotifications } from "hooks";
+import { useListQueryParams, useNotifications } from "hooks";
 import EntitiesList, {
   Search,
   ResourceRow
@@ -11,6 +11,8 @@ import { isNil } from "lodash-es";
 import loadList from "lib/react-router/loaders/loadList";
 import loadEntity from "lib/react-router/loaders/loadEntity";
 import { INIT_FILTERS, dynamicSearchProps } from "./filters";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 const LIST_OPTIONS = {
   defaultFilters: INIT_FILTERS,
@@ -46,10 +48,16 @@ export const loader = async ({ params, context, url }) => {
   return { ...list, projectId, project };
 };
 
+export const action = intentAction({
+  addResource: ({ data, params }) =>
+    resourceCollectionsAPI.addResource(params.id, data.resourceId),
+  removeResource: ({ data, params }) =>
+    resourceCollectionsAPI.removeResource(params.id, data.resourceId)
+});
+
 export default function ResourceCollectionResources({ loaderData }) {
   const { t } = useTranslation();
   const resourceCollection = useOutletContext();
-  const { revalidate } = useRevalidator();
   const { addNotification } = useNotifications();
 
   const { data: resources, meta, project } = loaderData;
@@ -63,8 +71,7 @@ export default function ResourceCollectionResources({ loaderData }) {
     initSearchProps: dynamicSearchProps(project)
   });
 
-  const addResource = useApiCallback(resourceCollectionsAPI.addResource);
-  const removeResource = useApiCallback(resourceCollectionsAPI.removeResource);
+  const { submit } = useActionSubmit();
 
   // Track membership locally so each switch reflects its own request, however
   // quickly several are toggled.
@@ -87,11 +94,9 @@ export default function ResourceCollectionResources({ loaderData }) {
     setMembership(resource.id, !isInCollection);
 
     try {
-      if (isInCollection) {
-        await removeResource(resourceCollection.id, resource.id);
-      } else {
-        await addResource(resourceCollection.id, resource.id);
-      }
+      await submit(isInCollection ? "removeResource" : "addResource", {
+        resourceId: resource.id
+      });
     } catch (error) {
       // keep the optimistic update if desired state is already applied
       const alreadyApplied = error?.status === (isInCollection ? 404 : 409);
@@ -106,11 +111,8 @@ export default function ResourceCollectionResources({ loaderData }) {
             : t("resource_collections.add_resource_error"),
           expiration: 5000
         });
-        return;
       }
     }
-
-    revalidate();
   };
 
   const toggleCollectionOnly = event => {

@@ -21,8 +21,8 @@ import {
   mutateTreeItem,
   removeKeys
 } from "./treeHelpers";
-import { textsAPI } from "api";
-import { useApiCallback, useFocusAfterRemoval } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
+import { useFocusAfterRemoval } from "hooks";
 import * as Styled from "./styles";
 
 // Distinguishes this list's drags from any other pragmatic-dnd surface on the page.
@@ -50,17 +50,23 @@ export default function TOCList({ tree, setTree, textId, error, setError }) {
     itemSelector: "[data-toc-row]"
   });
 
-  const updateText = useApiCallback(textsAPI.update);
+  // The tree here is the source of truth while editing; reloading the text
+  // would rebuild it and lose which entries are expanded.
+  const { submit } = useActionSubmit("/actions/texts", { revalidate: false });
 
   const persist = useCallback(
     async newTree => {
       setError(null);
-      const res = await updateText(textId, {
-        attributes: { toc: formatTOCData(newTree) }
-      });
-      if (res?.errors) setError("reorder");
+      try {
+        await submit("update", {
+          id: textId,
+          attributes: { toc: formatTOCData(newTree) }
+        });
+      } catch {
+        setError("reorder");
+      }
     },
-    [textId, updateText, setError]
+    [textId, submit, setError]
   );
 
   const commit = useCallback(
@@ -91,11 +97,14 @@ export default function TOCList({ tree, setTree, textId, error, setError }) {
       const update = removeKeys(toDelete, current.items);
       const newToc = formatTOCData({ ...current, items: update });
 
-      const res = await updateText(textId, { attributes: { toc: newToc } });
-      if (res?.errors) return setError(res.errors);
+      try {
+        await submit("update", { id: textId, attributes: { toc: newToc } });
+      } catch (err) {
+        return setError(err.body.errors);
+      }
       setTree(formatTreeData(newToc));
     },
-    [textId, updateText, setError, setTree, rememberRemoval]
+    [textId, submit, setError, setTree, rememberRemoval]
   );
 
   const onKeyboardMove = useCallback(

@@ -2,9 +2,7 @@ import { useState, useRef, useEffect, useCallback, useId } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { singularEntityName } from "utils/entityUtils";
-import { commentsAPI } from "api";
 import { useThread } from "../Thread/Context";
-import useApiCallback from "hooks/api/useApiCallback";
 import * as Styled from "./styles";
 import GlobalForm from "components/global/form";
 import Authorize from "components/hoc/Authorize";
@@ -21,7 +19,7 @@ export default function CommentEditor({
   initialOpen = false
 }) {
   const { t } = useTranslation();
-  const { subject, showLogin, addComment } = useThread();
+  const { subject, showLogin, submit, onPosted } = useThread();
   const uid = useId();
   const textAreaRef = useRef(null);
   const loginRef = useRef(null);
@@ -45,40 +43,29 @@ export default function CommentEditor({
     }
   });
 
-  const createComment = useApiCallback(commentsAPI.create);
-  const updateComment = useApiCallback(commentsAPI.update);
-
   const handleSubmit = useCallback(
     async event => {
       event.preventDefault();
-      const payload = { body, parentId };
+      const attributes = { body, parentId };
       try {
-        let response;
         if (isEdit) {
-          response = await updateComment(comment.id, payload);
+          await submit("update", { id: comment.id, attributes });
         } else {
-          response = await createComment(subject, payload);
+          await submit("create", {
+            subject: { type: subject.type, id: subject.id },
+            attributes
+          });
+          onPosted();
         }
         setBody(isEdit ? comment.attributes.body : "");
         setErrors([]);
         setOpen(false);
-        addComment(response?.data);
         if (cancel) cancel();
       } catch (response) {
         setErrors(response?.body?.errors ?? []);
       }
     },
-    [
-      body,
-      parentId,
-      isEdit,
-      comment,
-      subject,
-      createComment,
-      updateComment,
-      addComment,
-      cancel
-    ]
+    [body, parentId, isEdit, comment, subject, submit, onPosted, cancel]
   );
 
   const submitOnReturnKey = useCallback(

@@ -1,19 +1,16 @@
 import { useId } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useRevalidator } from "react-router";
 import Button from "components/backend/layout/PageHeader/utility/ActionButtons/Button";
 import Dialog from "components/global/dialog";
 import { useArchiveOrActivateGroup } from "components/frontend/reading-group/hooks";
-import { readingGroupMembershipsAPI } from "api";
-import { useApiCallback, useAuthentication, useConfirmation } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
+import { useAuthentication, useConfirmation } from "hooks";
 import * as Styled from "./styles";
 
 function MembershipActions({ readingGroup }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { currentUser } = useAuthentication();
-  const { revalidate } = useRevalidator();
   const id = useId();
   const { confirm, confirmation } = useConfirmation();
 
@@ -23,14 +20,15 @@ function MembershipActions({ readingGroup }) {
   const { onClick: onArchiveClick, confirmation: archiveConfirmation } =
     useArchiveOrActivateGroup({ membership });
 
-  const deleteMembership = useApiCallback(readingGroupMembershipsAPI.destroy);
+  const { submit } = useActionSubmit("/actions/reading-group-membership");
 
-  // Navigate before revalidating: a private group's own loaders would fail
-  // once the user is no longer a member.
-  async function destroyMembership() {
-    await deleteMembership(membership.id);
-    await navigate("/my/groups");
-    revalidate();
+  // The action redirects rather than letting this page reload: a private
+  // group's own loaders would fail once the user is no longer a member.
+  function destroyMembership() {
+    return submit("leave", {
+      membershipId: membership.id,
+      redirectTo: "/my/groups"
+    });
   }
 
   if (!membership) return null;

@@ -1,11 +1,10 @@
 import { useCallback } from "react";
 import PropTypes from "prop-types";
-import { useNavigate, useRevalidator } from "react-router";
-import useApiCallback from "hooks/api/useApiCallback";
+import { useNavigate } from "react-router";
+import useActionSubmit from "hooks/useActionSubmit";
 import TextAnnotation from "./TextAnnotation";
 import HighlightAnnotation from "./HighlightAnnotation";
 import ResourceAnnotation from "./ResourceAnnotation";
-import { annotationsAPI } from "api";
 
 export default function Annotation({
   annotation,
@@ -18,15 +17,12 @@ export default function Annotation({
   ...props
 }) {
   const navigate = useNavigate();
-  const { revalidate } = useRevalidator();
-
-  const deleteAnnotation = useApiCallback(annotationsAPI.destroy);
+  const { submit } = useActionSubmit("/actions/annotations");
 
   const deleteHandler = useCallback(async () => {
-    await deleteAnnotation(annotation.id);
-    revalidate();
+    await submit("destroy", { id: annotation.id });
     if (onDelete) onDelete(annotation.id);
-  }, [annotation.id, deleteAnnotation, revalidate, onDelete]);
+  }, [annotation.id, submit, onDelete]);
 
   const handleVisit = useCallback(
     event => {

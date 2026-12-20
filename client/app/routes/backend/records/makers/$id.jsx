@@ -1,13 +1,14 @@
 import { useTranslation } from "react-i18next";
-import { useFetcher, useNavigate } from "react-router";
+import { useFetcher } from "react-router";
 import { makersAPI } from "api";
-import formAction from "lib/react-router/helpers/formAction";
 import loadEntity from "lib/react-router/loaders/loadEntity";
-import { useApiCallback, useConfirmation } from "hooks";
+import { useConfirmation } from "hooks";
 import Form from "components/global/form";
 import FormContainer from "components/global/form/Container";
 import Layout from "components/backend/layout";
 import Dialog from "components/global/dialog";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const handle = { drawer: true };
 
@@ -19,17 +20,22 @@ export const loader = async ({ params, context, url }) => {
   });
 };
 
-export const action = formAction({
-  mutation: ({ data, params }) => makersAPI.update(params.id, data)
+export const action = intentAction({
+  save: {
+    mutation: ({ data, params }) => makersAPI.update(params.id, data)
+  },
+  destroy: {
+    mutation: ({ params }) => makersAPI.destroy(params.id),
+    redirectTo: () => "/backend/records/makers"
+  }
 });
 
 export default function MakersEdit({ loaderData: maker }) {
   const { t } = useTranslation();
   const fetcher = useFetcher();
-  const navigate = useNavigate();
   const { confirm, confirmation } = useConfirmation();
 
-  const deleteMaker = useApiCallback(makersAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const handleDestroy = () => {
     confirm({
@@ -37,8 +43,7 @@ export default function MakersEdit({ loaderData: maker }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await deleteMaker(maker.id);
-          navigate("/backend/records/makers");
+          await submit("destroy");
         } catch {
           closeDialog();
         }

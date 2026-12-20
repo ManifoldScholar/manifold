@@ -7,7 +7,9 @@ import PageHeader from "components/backend/layout/PageHeader";
 import HeadContent from "components/global/HeadContent";
 import Dialog from "components/global/dialog";
 import navigation from "helpers/navigation";
-import { useApiCallback, useConfirmation, useNotifications } from "hooks";
+import { useConfirmation, useNotifications } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, context, url }) => {
   const userGroup = await loadEntity({
@@ -18,6 +20,13 @@ export const loader = async ({ params, context, url }) => {
   return userGroup;
 };
 
+export const action = intentAction({
+  destroy: {
+    mutation: ({ params }) => userGroupsAPI.destroy(params.id),
+    redirectTo: () => "/backend/records/user-groups"
+  }
+});
+
 export default function UserGroupDetailLayout({ loaderData: userGroup }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -25,9 +34,7 @@ export default function UserGroupDetailLayout({ loaderData: userGroup }) {
   const { confirm, confirmation } = useConfirmation();
   const { addNotification } = useNotifications();
 
-  const destroy = useApiCallback(userGroupsAPI.destroy, {
-    removes: userGroup
-  });
+  const { submit } = useActionSubmit();
 
   const handleDestroy = () => {
     confirm({
@@ -35,7 +42,7 @@ export default function UserGroupDetailLayout({ loaderData: userGroup }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await destroy(userGroup.id);
+          await submit("destroy");
           addNotification({
             level: 0,
             id: `USER_GROUP_DESTROYED_${userGroup.id}`,
@@ -44,7 +51,8 @@ export default function UserGroupDetailLayout({ loaderData: userGroup }) {
             }),
             expiration: 5000
           });
-        } finally {
+          closeDialog();
+        } catch {
           closeDialog();
           navigate("/backend/records/user-groups");
         }

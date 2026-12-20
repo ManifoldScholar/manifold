@@ -1,16 +1,12 @@
-import { useParams, useRevalidator, Link } from "react-router";
+import { useParams, Link } from "react-router";
 import { useTranslation, Trans } from "react-i18next";
-import { entitlementsAPI } from "api";
+import useActionSubmit from "hooks/useActionSubmit";
 import EntitiesList, {
   Button,
   Search,
   EntitlementRow
 } from "components/backend/list/EntitiesList";
-import {
-  useListQueryParams,
-  useApiCallback,
-  useFocusAfterRemoval
-} from "hooks";
+import { useListQueryParams, useFocusAfterRemoval } from "hooks";
 
 const PER_PAGE = 20;
 
@@ -28,21 +24,18 @@ function EntitlementsList({
   const { t } = useTranslation();
   const { id: active } = useParams();
 
-  const { revalidate } = useRevalidator();
-
   const { searchProps } = useListQueryParams({
     initSize: PER_PAGE,
     initSearchProps: INIT_SEARCH_PROPS
   });
 
-  const deleteEntitlement = useApiCallback(entitlementsAPI.destroy);
+  const { submit } = useActionSubmit("/actions/entitlements");
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(entitlements);
 
   const onDelete = async entitlement => {
     rememberRemoval(entitlement.id);
-    await deleteEntitlement(entitlement.id);
-    revalidate();
+    await submit("destroy", { id: entitlement.id });
   };
 
   if (!entitlements || !entitlementsMeta || !entity) return null;

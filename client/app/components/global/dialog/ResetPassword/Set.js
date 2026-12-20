@@ -1,10 +1,9 @@
 import { useState } from "react";
 import classNames from "classnames";
 import { useTranslation } from "react-i18next";
-import { usersAPI } from "api";
+import useActionSubmit from "hooks/useActionSubmit";
 import { FormContext } from "contexts";
 import BaseInput from "components/global/form/BaseInput";
-import { useApiCallback } from "hooks";
 import * as Styled from "./styles";
 
 export default function SetNewPassword({ user, resolve, toggleSetForm }) {
@@ -13,19 +12,13 @@ export default function SetNewPassword({ user, resolve, toggleSetForm }) {
   const [password, setPassword] = useState(null);
   const [errors, setErrors] = useState([]);
 
-  const updatePassword = useApiCallback(usersAPI.update);
+  const { submit } = useActionSubmit("/actions/users");
 
   const resetUserPassword = e => {
     e.preventDefault();
-    const adjustedUser = {
-      type: user.type,
-      id: user.id,
-      attributes: { password }
-    };
-
-    updatePassword(user.id, adjustedUser)
-      .then(resolve())
-      .catch(err => setErrors(err));
+    submit("setPassword", { id: user.id, password })
+      .then(() => resolve())
+      .catch(error => setErrors(error.body.errors));
   };
 
   const id = "reset-password";

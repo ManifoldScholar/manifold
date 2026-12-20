@@ -1,12 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  useApiCallback,
-  useNotifications,
-  useAuthentication,
-  useLogout
-} from "hooks";
-import { meAPI } from "api";
+import { useNotifications, useAuthentication, useLogout } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 import Form from "components/global/form";
 import * as Styled from "./styles";
 
@@ -20,12 +15,12 @@ export default function DeleteConfirm() {
   const [errors, setErrors] = useState(null);
 
   const { addNotification } = useNotifications();
-  const destroyMe = useApiCallback(meAPI.destroy);
+  // Logging out follows, which reloads everything anyway
+  const { submit } = useActionSubmit("/actions/me", { revalidate: false });
 
   const deleteAndRedirect = async () => {
     try {
-      const res = await destroyMe();
-      if (res?.errors) return setErrors(res.errors);
+      await submit("destroy");
       addNotification({
         level: 0,
         id: `USER_DESTROYED_${currentUser.id}`,
@@ -38,7 +33,9 @@ export default function DeleteConfirm() {
       logout();
     } catch (error) {
       console.error("Failed to delete account:", error);
-      setErrors(error?.errors || [{ detail: "Failed to delete account" }]);
+      setErrors(
+        error?.body?.errors || [{ detail: "Failed to delete account" }]
+      );
     }
   };
 

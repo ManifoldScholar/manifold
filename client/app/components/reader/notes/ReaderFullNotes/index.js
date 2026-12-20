@@ -2,16 +2,15 @@ import { useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useNavigate } from "react-router";
 import { groupBy, isEqual } from "lodash-es";
-import { meAPI, readingGroupsAPI } from "api";
 import Overlay from "components/global/Overlay";
 import {
-  useFetch,
   useFilterState,
   usePaginationState,
   useListFilters,
   useReadingGroups,
   useLoaderEntity
 } from "hooks";
+import useResourceLoader, { resourcePath } from "hooks/useResourceLoader";
 import { ReaderContext } from "app/contexts";
 import EntityCollection from "components/frontend/entity/Collection";
 
@@ -53,16 +52,13 @@ function ReaderFullNotesContainer({ closeCallback }) {
   const [filters, setFilters] = useFilterState(initialFilters);
 
   const isMe = currentGroupId === "me" || currentGroupId === "orphaned";
-  const {
-    data: annotations,
-    meta,
-    refresh
-  } = useFetch(
-    () =>
+  const { data: annotations, meta } = useResourceLoader(
+    resourcePath(
       isMe
-        ? meAPI.annotations(filters, pagination)
-        : readingGroupsAPI.annotations(currentGroupId, filters, pagination),
-    [isMe, currentGroupId, filters, pagination]
+        ? "/data/me/annotations"
+        : `/data/reading-groups/${currentGroupId}/annotations`,
+      { filters, pagination }
+    )
   );
 
   const readingGroup =
@@ -138,7 +134,6 @@ function ReaderFullNotesContainer({ closeCallback }) {
         paginationProps={{
           paginationClickHandler: page => () => setPageNumber(page)
         }}
-        onDelete={refresh}
         nested
       />
     </Overlay>

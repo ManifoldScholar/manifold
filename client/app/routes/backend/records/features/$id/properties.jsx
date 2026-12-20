@@ -3,14 +3,15 @@ import { useNavigate, useFetcher } from "react-router";
 import { useTranslation } from "react-i18next";
 import { featuresAPI } from "api";
 import loadEntity from "lib/react-router/loaders/loadEntity";
-import formAction from "lib/react-router/helpers/formAction";
 import Layout from "components/backend/layout";
 import Dialog from "components/global/dialog";
 import Form from "components/global/form";
 import FrontendLayout from "components/frontend/layout";
 import PageHeader from "components/backend/layout/PageHeader";
 import Properties from "components/backend/feature/Properties";
-import { useApiCallback, useConfirmation, useNotifications } from "hooks";
+import { useConfirmation, useNotifications } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, context, url }) => {
   return loadEntity({
@@ -20,8 +21,14 @@ export const loader = async ({ params, context, url }) => {
   });
 };
 
-export const action = formAction({
-  mutation: ({ data, params }) => featuresAPI.update(params.id, data)
+export const action = intentAction({
+  save: {
+    mutation: ({ data, params }) => featuresAPI.update(params.id, data)
+  },
+  destroy: {
+    mutation: ({ params }) => featuresAPI.destroy(params.id),
+    redirectTo: () => "/backend/records/features"
+  }
 });
 
 export default function FeaturePropertiesRoute({ loaderData: feature }) {
@@ -32,7 +39,7 @@ export default function FeaturePropertiesRoute({ loaderData: feature }) {
   const [dirtyModel, setDirtyModel] = useState(null);
   const dirtyAttrs = dirtyModel?.attributes;
 
-  const deleteFeature = useApiCallback(featuresAPI.destroy);
+  const { submit } = useActionSubmit();
   const { addNotification } = useNotifications();
 
   const handleDestroy = () => {
@@ -41,7 +48,7 @@ export default function FeaturePropertiesRoute({ loaderData: feature }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await deleteFeature(feature.id);
+          await submit("destroy");
           addNotification({
             level: 0,
             id: `FEATURE_DESTROYED_${feature.id}`,
@@ -50,7 +57,6 @@ export default function FeaturePropertiesRoute({ loaderData: feature }) {
             expiration: 3000
           });
           closeDialog();
-          navigate("/backend/records/features");
         } catch {
           closeDialog();
           navigate("/backend/records/features");

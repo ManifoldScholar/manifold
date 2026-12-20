@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { get } from "lodash-es";
 import CookieHelper from "helpers/cookie/Browser";
 import ch from "helpers/consoleHelpers";
-import { analyticEventsAPI } from "api";
-import { useApiCallback, useAuthentication } from "hooks";
+import { useAuthentication } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 
 const cookie = new CookieHelper();
 
@@ -34,7 +34,10 @@ function getTokens() {
 
 export default function useManifoldAnalytics(location, settings) {
   const { currentUser } = useAuthentication();
-  const createAnalyticEvent = useApiCallback(analyticEventsAPI.create);
+  // Recording an event changes nothing on the page, so no loaders rerun
+  const { submit } = useActionSubmit("/actions/analytic-events", {
+    revalidate: false
+  });
   const [consentManifoldAnalytics, setConsentManifoldAnalytics] = useState(
     currentUser?.attributes?.consentManifoldAnalytics || false
   );
@@ -78,7 +81,9 @@ export default function useManifoldAnalytics(location, settings) {
         recordId: resourceId
       }
     };
-    createAnalyticEvent(visitorToken, visitToken, payload).catch(() => {});
+    submit("create", { visitorToken, visitToken, event: payload }).catch(
+      () => {}
+    );
   };
 
   if (!manifoldAnalyticsEnabled(settings) || !consentManifoldAnalytics)

@@ -1,9 +1,7 @@
 import { useMemo, useCallback } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
-import { actionCalloutsAPI } from "api";
-import { useApiCallback } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 import FormContainer from "components/global/form/Container";
 import Form from "components/global/form";
 import Layout from "components/backend/layout";
@@ -12,7 +10,6 @@ import Dialog from "components/global/dialog";
 
 function ActionCalloutForm({ calloutable, closeUrl, fetcher, actionCallout }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { confirm, confirmation } = useConfirmation();
 
   const drawerTitle = actionCallout?.id
@@ -66,19 +63,19 @@ function ActionCalloutForm({ calloutable, closeUrl, fetcher, actionCallout }) {
     return options.concat(texts);
   }, [calloutable?.relationships?.texts, t]);
 
-  const deleteActionCallout = useApiCallback(actionCalloutsAPI.destroy);
+  const { submit } = useActionSubmit("/actions/action-callouts");
 
   const onConfirmedDelete = useCallback(
     async closeDialog => {
       if (!actionCallout?.id) return;
       try {
-        await deleteActionCallout(actionCallout.id);
-        navigate(closeUrl);
+        // Leaves the drawer, whose route loads the deleted callout
+        await submit("destroy", { id: actionCallout.id, redirectTo: closeUrl });
       } catch {
         closeDialog();
       }
     },
-    [actionCallout?.id, deleteActionCallout, navigate, closeUrl]
+    [actionCallout?.id, submit, closeUrl]
   );
 
   const onDelete = useCallback(() => {

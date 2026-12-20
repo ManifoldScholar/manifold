@@ -2,10 +2,9 @@ import { useRef } from "react";
 import PropTypes from "prop-types";
 import Utility from "components/global/utility";
 import { useTranslation } from "react-i18next";
-import { Link, useRevalidator } from "react-router";
+import { Link } from "react-router";
 import Tooltip from "components/global/atomic/Tooltip";
-import { textsAPI, sectionsAPI } from "api";
-import { useApiCallback } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 import PopoverMenu from "components/global/popover/Menu";
 import * as Styled from "./styles";
 
@@ -29,7 +28,8 @@ export default function SectionListItem(props) {
   } = props;
 
   const { t } = useTranslation();
-  const { revalidate } = useRevalidator();
+  const { submit: submitText } = useActionSubmit("/actions/texts");
+  const { submit: submitSection } = useActionSubmit("/actions/text-sections");
 
   const popoverDisclosureRef = useRef(null);
 
@@ -37,27 +37,28 @@ export default function SectionListItem(props) {
   const ingestUrl = `/backend/projects/text/${textId}/sections/${section.id}/ingestion`;
   const propertiesUrl = `/backend/projects/text/${textId}/sections/${section.id}/properties`;
 
-  const updateText = useApiCallback(textsAPI.update);
-
   const onSetStart = async id => {
     setError(null);
-    const res = await updateText(textId, {
-      attributes: { startTextSectionId: id }
-    });
-    if (res?.errors) setError(res.errors);
-    revalidate();
+    try {
+      await submitText("update", {
+        id: textId,
+        attributes: { startTextSectionId: id }
+      });
+    } catch (error) {
+      setError(error.body.errors);
+    }
   };
 
   const isStart = startSectionId === section.id;
 
-  const deleteSection = useApiCallback(sectionsAPI.destroy);
-
   const doDelete = async () => {
     setError(null);
     if (onBeforeDestroy) onBeforeDestroy(section.id);
-    const res = await deleteSection(section.id);
-    if (res?.errors) setError(res.errors);
-    revalidate();
+    try {
+      await submitSection("destroy", { id: section.id });
+    } catch (error) {
+      setError(error.body.errors);
+    }
   };
 
   const onDelete = () => {

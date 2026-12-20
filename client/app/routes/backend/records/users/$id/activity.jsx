@@ -1,15 +1,11 @@
-import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useOutletContext } from "react-router";
 import { usersAPI, readingGroupMembershipsAPI, annotationsAPI } from "api";
-import {
-  useFetch,
-  usePaginationState,
-  useApiCallback,
-  useConfirmation,
-  useFocusAfterRemoval,
-  useSettings
-} from "hooks";
+import { routerContext } from "app/contexts";
+import { useConfirmation, useFocusAfterRemoval } from "hooks";
+import usePageParam, { readPageParam } from "hooks/usePageParam";
+import useActionSubmit from "hooks/useActionSubmit";
+import loadParallelLists from "lib/react-router/loaders/loadParallelLists";
+import intentAction from "lib/react-router/helpers/intentAction";
 import Layout from "components/backend/layout";
 import EntitiesList, {
   ReadingGroupMembershipRow,
@@ -17,32 +13,59 @@ import EntitiesList, {
 } from "components/backend/list/EntitiesList";
 import Dialog from "components/global/dialog";
 
-export default function UserActivityRoute() {
-  const { user } = useOutletContext();
+const PER_PAGE = 5;
+const ANNOTATION_FILTERS = {
+  formats: ["annotation"],
+  order: "created_at DESC"
+};
+
+export const loader = async ({ params, url, context }) => {
+  const { settings } = context.get(routerContext) ?? {};
+  const rgsDisabled = settings?.attributes?.general?.disableReadingGroups;
+  const page = name => ({
+    number: readPageParam(url.searchParams, name),
+    size: PER_PAGE
+  });
+
+  const lists = await loadParallelLists({
+    context,
+    fetchFns: {
+      annotations: () =>
+        usersAPI.annotations(
+          params.id,
+          ANNOTATION_FILTERS,
+          page("annotationsPage")
+        ),
+      ...(rgsDisabled
+        ? {}
+        : {
+            memberships: () =>
+              usersAPI.readingGroupMemberships(
+                params.id,
+                null,
+                page("groupsPage")
+              )
+          })
+    }
+  });
+  return { annotations: lists.annotations, memberships: lists.memberships };
+};
+
+export const action = intentAction({
+  destroyAnnotation: ({ data }) => annotationsAPI.destroy(data.id),
+  destroyMembership: ({ data }) => readingGroupMembershipsAPI.destroy(data.id)
+});
+
+export default function UserActivityRoute({ loaderData }) {
   const { t } = useTranslation();
   const { confirm, confirmation } = useConfirmation();
-  const settings = useSettings();
+  const { submit } = useActionSubmit();
 
-  const [annotationsPagination, setAnnotationsPageNumber] = usePaginationState(
-    1,
-    5
-  );
+  const [, setAnnotationsPageNumber] = usePageParam("annotationsPage");
+  const [, setRgPageNumber] = usePageParam("groupsPage");
 
-  const filters = useMemo(
-    () => ({ formats: ["annotation"], order: "created_at DESC" }),
-    []
-  );
-
-  const {
-    data: annotations,
-    meta: annotationsMeta,
-    refresh: refreshAnnotations
-  } = useFetch(
-    () => usersAPI.annotations(user.id, filters, annotationsPagination),
-    [user.id, filters, annotationsPagination]
-  );
-
-  const deleteAnnotation = useApiCallback(annotationsAPI.destroy);
+  const { data: annotations, meta: annotationsMeta } = loaderData.annotations;
+  const { data: rgMemberships, meta: rgMeta } = loaderData.memberships ?? {};
 
   const {
     listRef: annotationsListRef,
@@ -55,27 +78,11 @@ export default function UserActivityRoute() {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         rememberAnnotationRemoval(id);
-        await deleteAnnotation(id);
+        await submit("destroyAnnotation", { id });
         closeDialog();
-        refreshAnnotations();
       }
     });
   };
-
-  const [rgPagination, setRgPageNumber] = usePaginationState(1, 5);
-
-  const rgsDisabled = settings?.attributes?.general.disableReadingGroups;
-  const {
-    data: rgMemberships,
-    meta: rgMeta,
-    refresh: refreshRgs
-  } = useFetch(
-    () => usersAPI.readingGroupMemberships(user.id, null, rgPagination),
-    [user.id, rgPagination],
-    { condition: !rgsDisabled }
-  );
-
-  const deleteMembership = useApiCallback(readingGroupMembershipsAPI.destroy);
 
   const { listRef: rgListRef, rememberRemoval: rememberMembershipRemoval } =
     useFocusAfterRemoval(rgMemberships);
@@ -86,9 +93,8 @@ export default function UserActivityRoute() {
       message: t("modals.delete_membership_body"),
       callback: async closeDialog => {
         rememberMembershipRemoval(id);
-        await deleteMembership(id);
+        await submit("destroyMembership", { id });
         closeDialog();
-        refreshRgs();
       }
     });
   };

@@ -1,43 +1,43 @@
 import { useTranslation } from "react-i18next";
-import { Link, useOutletContext, useRevalidator } from "react-router";
+import { Link, useOutletContext } from "react-router";
 import classNames from "classnames";
 import { stylesheetsAPI } from "api";
 import IconComposer from "components/global/utility/IconComposer";
 import Stylesheet from "components/backend/stylesheet";
 import Dialog from "components/global/dialog";
-import { useApiCallback } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
+
+export const action = intentAction({
+  move: ({ data }) =>
+    stylesheetsAPI.update(data.id, { attributes: { position: data.position } }),
+  destroy: ({ data }) => stylesheetsAPI.destroy(data.id)
+});
 
 export default function TextStylesIndex() {
   const { t } = useTranslation();
   const text = useOutletContext();
-  const { revalidate } = useRevalidator();
   const { confirm, confirmation } = useConfirmation();
 
-  const destroyStylesheet = useApiCallback(stylesheetsAPI.destroy);
-  const updateStylesheet = useApiCallback(stylesheetsAPI.update);
+  const { submit } = useActionSubmit();
 
   const confirmDestroy = stylesheet => {
     confirm({
       heading: t("modals.delete_text"),
       message: t("modals.delete_text_body"),
       callback: async closeDialog => {
-        await destroyStylesheet(stylesheet.id);
+        await submit("destroy", { id: stylesheet.id });
         closeDialog();
-        revalidate();
       }
     });
   };
 
   const updatePosition = async (stylesheet, newPos, callback) => {
-    const changes = {
-      attributes: { position: newPos }
-    };
-    const { errors } = await updateStylesheet(stylesheet.id, changes);
-
-    if (errors) {
-      revalidate();
-    }
+    // The page reloads afterwards, so a failed move snaps back
+    await submit("move", { id: stylesheet.id, position: newPos }).catch(
+      () => {}
+    );
     if (callback && typeof callback === "function") {
       callback();
     }

@@ -1,12 +1,11 @@
 import { useTranslation } from "react-i18next";
-import { useParams, useRevalidator } from "react-router";
+import { useParams } from "react-router";
 import { commentsAPI, bulkDeleteAPI } from "api";
 import authorize from "lib/react-router/loaders/authorize";
 import loadList from "lib/react-router/loaders/loadList";
 import OutletWithDrawers from "components/global/router/OutletWithDrawers";
 import {
   useListQueryParams,
-  useApiCallback,
   useNotifications,
   useFocusAfterRemoval
 } from "hooks";
@@ -24,6 +23,8 @@ import {
 } from "components/backend/list/EntitiesList/List/bulkActions";
 import PageHeader from "components/backend/layout/PageHeader";
 import { INIT_FILTERS, INIT_SEARCH_PROPS } from "./filters";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ context, url }) => {
   await authorize({ url, context, kind: "admin" });
@@ -38,10 +39,14 @@ export const loader = async ({ context, url }) => {
   });
 };
 
+export const action = intentAction({
+  destroy: ({ data }) => commentsAPI.destroy(data.id),
+  bulkDelete: ({ data }) => bulkDeleteAPI.comments(data.params)
+});
+
 export default function CommentsLayout({ loaderData }) {
   const { t } = useTranslation();
   const { id } = useParams();
-  const { revalidate } = useRevalidator();
   const { confirm, confirmation } = useConfirmation();
   const { addNotification } = useNotifications();
 
@@ -72,8 +77,7 @@ export default function CommentsLayout({ loaderData }) {
     bulkSelectionEmpty
   );
 
-  const destroyComment = useApiCallback(commentsAPI.destroy);
-  const bulkDelete = useApiCallback(bulkDeleteAPI.comments);
+  const { submit } = useActionSubmit();
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(comments);
 
@@ -83,9 +87,8 @@ export default function CommentsLayout({ loaderData }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         rememberRemoval(annotationId);
-        await destroyComment(annotationId);
+        await submit("destroy", { id: annotationId });
         closeDialog();
-        revalidate();
       }
     });
   };
@@ -105,7 +108,7 @@ export default function CommentsLayout({ loaderData }) {
         const params = bulkSelection.filters
           ? { filters: bulkSelection.filters, ids: [] }
           : { filters: {}, ids: bulkSelection.ids };
-        const res = await bulkDelete(params);
+        const { result: res } = await submit("bulkDelete", { params });
         const total = res.bulk_deletions.total;
         addNotification({
           level: 0,
@@ -118,7 +121,6 @@ export default function CommentsLayout({ loaderData }) {
           expiration: 5000
         });
         closeDialog();
-        revalidate();
         resetBulkSelection();
       }
     });

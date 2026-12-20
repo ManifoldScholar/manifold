@@ -1,4 +1,4 @@
-import { Outlet, useLocation, useNavigate } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { resourcesAPI } from "api";
 import authorize from "lib/react-router/loaders/authorize";
@@ -10,8 +10,10 @@ import { RegisterBreadcrumbs } from "components/global/atomic/Breadcrumbs";
 import { getResourceBreadcrumbs } from "helpers/breadcrumbs";
 import Dialog from "components/global/dialog";
 import navigation from "helpers/navigation";
-import { useApiCallback, useNotifications } from "hooks";
+import { useNotifications } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, context, url }) => {
   const resource = await loadEntity({
@@ -28,14 +30,20 @@ export const loader = async ({ params, context, url }) => {
   return resource;
 };
 
+export const action = intentAction({
+  destroy: {
+    mutation: ({ params }) => resourcesAPI.destroy(params.id),
+    redirectTo: ({ data }) => `/backend/projects/${data.projectId}/resources`
+  }
+});
+
 export default function ResourceDetailLayout({ loaderData: resource }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const location = useLocation();
   const { confirm, confirmation } = useConfirmation();
   const { addNotification } = useNotifications();
 
-  const destroy = useApiCallback(resourcesAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const project = resource.relationships.project;
 
@@ -45,7 +53,7 @@ export default function ResourceDetailLayout({ loaderData: resource }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await destroy(resource.id);
+          await submit("destroy", { projectId: project.id });
           addNotification({
             level: 0,
             id: `RESOURCE_DESTROYED_${resource.id}`,
@@ -55,7 +63,6 @@ export default function ResourceDetailLayout({ loaderData: resource }) {
             }),
             expiration: 5000
           });
-          navigate(`/backend/projects/${project.id}/resources`);
         } catch {
           closeDialog();
           addNotification({

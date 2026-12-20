@@ -1,11 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { useOutletContext, useRevalidator } from "react-router";
+import { useOutletContext } from "react-router";
 import { readingGroupsAPI, bulkDeleteAPI, annotationsAPI } from "api";
 import loadList from "lib/react-router/loaders/loadList";
 import OutletWithDrawers from "components/global/router/OutletWithDrawers";
 import {
   useListQueryParams,
-  useApiCallback,
   useNotifications,
   useFocusAfterRemoval
 } from "hooks";
@@ -22,6 +21,8 @@ import {
   BulkActionButtons
 } from "components/backend/list/EntitiesList/List/bulkActions";
 import { INIT_FILTERS, INIT_SEARCH_PROPS } from "./filters";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, url, context }) => {
   return loadList({
@@ -37,10 +38,14 @@ export const loader = async ({ params, url, context }) => {
   });
 };
 
+export const action = intentAction({
+  destroy: ({ data }) => annotationsAPI.destroy(data.id),
+  bulkDelete: ({ data }) => bulkDeleteAPI.annotations(data.params)
+});
+
 export default function GroupAnnotationsLayout({ loaderData }) {
   const { t } = useTranslation();
   const { readingGroup } = useOutletContext() || {};
-  const { revalidate } = useRevalidator();
   const { confirm, confirmation } = useConfirmation();
   const { addNotification } = useNotifications();
 
@@ -71,8 +76,7 @@ export default function GroupAnnotationsLayout({ loaderData }) {
     bulkSelectionEmpty
   );
 
-  const destroyAnnotation = useApiCallback(annotationsAPI.destroy);
-  const bulkDelete = useApiCallback(bulkDeleteAPI.annotations);
+  const { submit } = useActionSubmit();
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(annotations);
 
@@ -82,9 +86,8 @@ export default function GroupAnnotationsLayout({ loaderData }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         rememberRemoval(id);
-        await destroyAnnotation(id);
+        await submit("destroy", { id });
         closeDialog();
-        revalidate();
       }
     });
   };
@@ -104,7 +107,7 @@ export default function GroupAnnotationsLayout({ loaderData }) {
         const params = bulkSelection.filters
           ? { filters: bulkSelection.filters, ids: [] }
           : { filters: {}, ids: bulkSelection.ids };
-        const res = await bulkDelete(params);
+        const { result: res } = await submit("bulkDelete", { params });
         const total = res.bulk_deletions.total;
         addNotification({
           level: 0,
@@ -117,7 +120,6 @@ export default function GroupAnnotationsLayout({ loaderData }) {
           expiration: 5000
         });
         closeDialog();
-        revalidate();
         resetBulkSelection();
       }
     });

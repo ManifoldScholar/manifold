@@ -1,4 +1,4 @@
-import { useOutletContext, useRevalidator } from "react-router";
+import { useOutletContext } from "react-router";
 import { useTranslation } from "react-i18next";
 import { readingGroupsAPI } from "api";
 import { getEntityCollection } from "components/frontend/collecting/helpers";
@@ -49,15 +49,8 @@ export default function ReadingGroupHomepageWrapper({ loaderData }) {
   const { responses, categories } = loaderData;
   const readingGroup = useOutletContext();
   const { t } = useTranslation();
-  const { revalidate } = useRevalidator();
 
   const closeUrl = `/groups/${readingGroup.id}/home`;
-
-  function handleUncollect(collection) {
-    if (collection.id === readingGroup.id) {
-      revalidate();
-    }
-  }
 
   const collection = getEntityCollection(readingGroup);
   const uncategorizedMappings =
@@ -87,7 +80,6 @@ export default function ReadingGroupHomepageWrapper({ loaderData }) {
                 category={category}
                 mappings={collection.attributes.categoryMappings}
                 responses={responses}
-                onUncollect={handleUncollect}
               />
             ))}
           {hasUncategorized && (
@@ -95,7 +87,6 @@ export default function ReadingGroupHomepageWrapper({ loaderData }) {
               category={uncategorized}
               mappings={collection.attributes.categoryMappings}
               responses={responses}
-              onUncollect={handleUncollect}
             />
           )}
         </>

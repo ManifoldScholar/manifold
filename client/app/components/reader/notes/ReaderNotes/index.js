@@ -1,14 +1,9 @@
 import { cloneElement, useMemo, useContext } from "react";
 import PropTypes from "prop-types";
 import { useNavigate, useParams } from "react-router";
-import { readingGroupsAPI, meAPI } from "api";
 import { groupBy, isString } from "lodash-es";
-import {
-  useFetch,
-  useFilterState,
-  useReadingGroups,
-  useLoaderEntity
-} from "hooks";
+import { useFilterState, useReadingGroups, useLoaderEntity } from "hooks";
+import useResourceLoader, { resourcePath } from "hooks/useResourceLoader";
 import { ReaderContext } from "app/contexts";
 
 const DEFAULT_FORMATS = ["annotation"];
@@ -48,21 +43,14 @@ function ReaderNotesContainer({ children }) {
   }, [filters]);
   const showMyAnnotations = groupId === "me";
 
-  const initPageParam = useMemo(() => ({ size: 20, number: 1 }), []);
-
-  const { data: myAnnotations, meta: myMeta } = useFetch(
-    () => meAPI.annotations(fetchFilters, initPageParam),
-    [fetchFilters, initPageParam],
-    { condition: showMyAnnotations, loadAll: true }
+  const { data: annotations, meta } = useResourceLoader(
+    resourcePath(
+      showMyAnnotations
+        ? "/data/me/annotations"
+        : `/data/reading-groups/${groupId}/annotations`,
+      { filters: fetchFilters, pagination: { size: 20, number: 1 }, all: true }
+    )
   );
-  const { data: rgAnnotations, meta: rgMeta } = useFetch(
-    () => readingGroupsAPI.annotations(groupId, fetchFilters, initPageParam),
-    [groupId, fetchFilters, initPageParam],
-    { condition: !showMyAnnotations, loadAll: true }
-  );
-
-  const annotations = showMyAnnotations ? myAnnotations : rgAnnotations;
-  const meta = showMyAnnotations ? myMeta : rgMeta;
 
   function mapAnnotationsToSections() {
     const annotationGroups = groupBy(annotations, "attributes.textSectionId");

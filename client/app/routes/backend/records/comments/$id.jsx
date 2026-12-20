@@ -1,8 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { useNavigate, useRevalidator } from "react-router";
 import { commentsAPI } from "api";
 import loadEntity from "lib/react-router/loaders/loadEntity";
-import { useApiCallback } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
 import Layout from "components/backend/layout";
 import Dialog from "components/global/dialog";
@@ -12,6 +10,8 @@ import {
   Body,
   Metadata
 } from "components/backend/annotation/detail";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const handle = { drawer: true };
 
@@ -23,14 +23,19 @@ export const loader = async ({ params, context, url }) => {
   });
 };
 
+export const action = intentAction({
+  resolveFlags: ({ params }) => commentsAPI.resolveAllFlags(params.id),
+  destroy: {
+    mutation: ({ params }) => commentsAPI.destroy(params.id),
+    redirectTo: () => "/backend/records/comments"
+  }
+});
+
 export default function CommentDetail({ loaderData: comment }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const { revalidate } = useRevalidator();
   const { confirm, confirmation } = useConfirmation();
 
-  const deleteComment = useApiCallback(commentsAPI.destroy);
-  const resolveFlags = useApiCallback(commentsAPI.resolveAllFlags);
+  const { submit } = useActionSubmit();
 
   const onDelete = () => {
     confirm({
@@ -38,8 +43,7 @@ export default function CommentDetail({ loaderData: comment }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await deleteComment(comment.id);
-          navigate("/backend/records/comments");
+          await submit("destroy");
         } catch {
           closeDialog();
         }
@@ -52,9 +56,8 @@ export default function CommentDetail({ loaderData: comment }) {
       heading: t("modals.resolve_flags"),
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
-        await resolveFlags(comment.id);
+        await submit("resolveFlags");
         closeDialog();
-        revalidate();
       }
     });
   };

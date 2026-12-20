@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import {
   AnalyticsFactory,
@@ -7,23 +6,20 @@ import {
 } from "components/backend/analytics";
 import PageHeader from "components/backend/layout/PageHeader";
 import useAnalyticsReport from "hooks/useAnalyticsReport";
+import loadAnalytics from "lib/react-router/loaders/loadAnalytics";
 
-export default function AnalyticsGlobalContainer() {
+export const loader = ({ url, context }) =>
+  loadAnalytics({ url, context, report: "global", statistics: true });
+
+export default function AnalyticsGlobalContainer({ loaderData }) {
   const { t } = useTranslation();
   const {
     analytics,
     statistics,
-    fetchStats,
-    fetchAnalytics,
     updateAnalyticsRange,
     analyticsStartDate,
     analyticsEndDate
-  } = useAnalyticsReport();
-
-  useEffect(() => {
-    fetchStats();
-    fetchAnalytics("global");
-  }, [fetchStats, fetchAnalytics]);
+  } = useAnalyticsReport(loaderData);
 
   return (
     <>

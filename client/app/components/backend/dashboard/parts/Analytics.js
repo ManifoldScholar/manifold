@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import {
   AnalyticsFactory,
   Grid,
@@ -6,22 +5,15 @@ import {
 } from "components/backend/analytics";
 import useAnalyticsReport from "hooks/useAnalyticsReport";
 
-export default function DashboardAnalytics() {
+export default function DashboardAnalytics({ report }) {
   const {
     statistics,
     analytics,
-    fetchStats,
-    fetchAnalytics,
     updateAnalyticsRange,
     analyticsStartDate,
     analyticsEndDate,
     analyticsRangeInWords
-  } = useAnalyticsReport();
-
-  useEffect(() => {
-    fetchStats();
-    fetchAnalytics("global");
-  }, [fetchStats, fetchAnalytics]);
+  } = useAnalyticsReport(report ?? {});
 
   return (
     <Grid columns={2}>

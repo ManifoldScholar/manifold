@@ -1,49 +1,22 @@
-import { readingGroupMembershipsAPI, queryApi } from "api";
-import { routerContext } from "app/contexts";
-import handleActionError from "lib/react-router/helpers/handleActionError";
-import unauthorizedError from "lib/react-router/helpers/unauthorizedError";
+import { readingGroupMembershipsAPI } from "api";
+import intentAction from "lib/react-router/helpers/intentAction";
 
-export async function action({ request, context }) {
-  const { auth } = context.get(routerContext) ?? {};
-  if (!auth?.authToken) return unauthorizedError();
-
-  const data = await request.json();
-  const { intent } = data;
-
-  try {
-    let result;
-
-    if (intent === "join") {
-      const { userId, readingGroupId } = data;
-      if (!userId || !readingGroupId) {
-        return { errors: [{ detail: "Missing userId or readingGroupId" }] };
-      }
-      result = await queryApi(
-        readingGroupMembershipsAPI.create({ userId, readingGroupId }),
-        context
-      );
-    } else if (intent === "join-via-link") {
-      const { endpoint, method } = data;
-      if (!endpoint?.startsWith("/api/v1/")) {
-        return { errors: [{ detail: "Invalid endpoint" }] };
-      }
-      result = await queryApi({ endpoint, method, options: {} }, context);
-    } else if (intent === "leave") {
-      const { membershipId } = data;
-      if (!membershipId) {
-        return { errors: [{ detail: "Missing membershipId" }] };
-      }
-      result = await queryApi(
-        readingGroupMembershipsAPI.destroy(membershipId),
-        context
-      );
-    } else {
-      return { errors: [{ detail: "Invalid intent" }] };
+export const action = intentAction(
+  {
+    join: ({ data: { userId, readingGroupId } }) => {
+      if (!userId || !readingGroupId)
+        throw new Error("Missing userId or readingGroupId");
+      return readingGroupMembershipsAPI.create({ userId, readingGroupId });
+    },
+    "join-via-link": ({ data: { endpoint, method } }) => {
+      if (!endpoint?.startsWith("/api/v1/"))
+        throw new Error("Invalid endpoint");
+      return { endpoint, method, options: {} };
+    },
+    leave: ({ data: { membershipId } }) => {
+      if (!membershipId) throw new Error("Missing membershipId");
+      return readingGroupMembershipsAPI.destroy(membershipId);
     }
-
-    if (result?.errors) return { errors: result.errors };
-    return { success: true };
-  } catch (error) {
-    return handleActionError(error);
-  }
-}
+  },
+  { requireAuth: true }
+);

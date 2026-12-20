@@ -1,14 +1,10 @@
-import { useRevalidator } from "react-router";
 import EntitiesList, {
   ProjectRow,
   CollectionProjectRow
 } from "components/backend/list/EntitiesList";
-import { projectCollectionsAPI } from "api";
-import { useApiCallback } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 
 export default function Manual({ projectCollection, collectionProjects }) {
-  const { revalidate } = useRevalidator();
-
   const isManuallySorted = projectCollection.attributes.manuallySorted;
 
   const entities = isManuallySorted
@@ -20,15 +16,15 @@ export default function Manual({ projectCollection, collectionProjects }) {
     label: projectCollection.attributes.title
   };
 
-  const updateCollectionProject = useApiCallback(
-    projectCollectionsAPI.updateCollectionProject
-  );
+  const { submit } = useActionSubmit("/actions/project-collections");
 
   const handleProjectOrderChange = async result => {
     if (!projectCollection) return;
-    const changes = { attributes: { position: result.position } };
-    await updateCollectionProject(projectCollection.id, result.id, changes);
-    revalidate();
+    await submit("updateCollectionProject", {
+      projectCollectionId: projectCollection.id,
+      id: result.id,
+      attributes: { position: result.position }
+    });
   };
 
   const callbacks = isManuallySorted

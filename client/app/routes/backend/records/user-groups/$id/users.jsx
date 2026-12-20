@@ -1,14 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useOutletContext, useRevalidator } from "react-router";
-import { usersAPI, userGroupMembershipsAPI, userGroupsAPI } from "api";
+import { useOutletContext } from "react-router";
+import { userGroupMembershipsAPI, userGroupsAPI } from "api";
 import loadList from "lib/react-router/loaders/loadList";
-import {
-  useListQueryParams,
-  useFetch,
-  useApiCallback,
-  useConfirmation
-} from "hooks";
+import { useListQueryParams, useConfirmation } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
+import useResourceLoader, { resourcePath } from "hooks/useResourceLoader";
+import intentAction from "lib/react-router/helpers/intentAction";
 import Dialog from "components/global/dialog";
 import EntitiesList, {
   UserRow,
@@ -25,10 +23,20 @@ export const loader = async ({ params, url, context }) => {
   });
 };
 
+export const action = intentAction({
+  addMember: ({ data, params }) =>
+    userGroupMembershipsAPI.create({ id: data.userId, userGroupId: params.id }),
+  removeMember: ({ data, params }) =>
+    userGroupMembershipsAPI.destroy({
+      id: data.membershipId,
+      userGroupId: params.id
+    })
+});
+
 export default function UserGroupUsersRoute({ loaderData }) {
   const { t } = useTranslation();
   const { userGroup } = useOutletContext();
-  const { revalidate } = useRevalidator();
+  const { submit } = useActionSubmit();
   const { confirm, confirmation } = useConfirmation();
 
   const [allVisible, setAllVisible] = useState(false);
@@ -39,16 +47,13 @@ export default function UserGroupUsersRoute({ loaderData }) {
     initSearchProps: INIT_SEARCH_PROPS
   });
 
-  const { data: users, meta: usersMeta } = useFetch(
-    () => usersAPI.index(filters, pagination),
-    [filters, pagination],
-    { condition: allVisible }
+  // Every user, to pick new members from, loads once asked for
+  const { data: users, meta: usersMeta } = useResourceLoader(
+    resourcePath("/data/users", { filters, pagination }),
+    { enabled: allVisible }
   );
 
   const { data: members, meta: membersMeta } = loaderData;
-
-  const createMembership = useApiCallback(userGroupMembershipsAPI.create);
-  const destroyMembership = useApiCallback(userGroupMembershipsAPI.destroy);
 
   const onAddMember = (id, name) => {
     confirm({
@@ -58,9 +63,8 @@ export default function UserGroupUsersRoute({ loaderData }) {
       }),
       message: t("modals.add_auth_membership_body"),
       callback: async closeDialog => {
-        await createMembership({ id, userGroupId: userGroup.id });
+        await submit("addMember", { userId: id });
         closeDialog();
-        revalidate();
       }
     });
   };
@@ -70,9 +74,8 @@ export default function UserGroupUsersRoute({ loaderData }) {
       heading: t("modals.delete_auth_membership", { name }),
       message: t("modals.delete_auth_membership_body"),
       callback: async closeDialog => {
-        await destroyMembership({ id, userGroupId: userGroup.id });
+        await submit("removeMember", { membershipId: id });
         closeDialog();
-        revalidate();
       }
     });
   };

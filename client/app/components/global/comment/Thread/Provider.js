@@ -1,13 +1,11 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useRef } from "react";
 import PropTypes from "prop-types";
-import { commentsAPI } from "api";
 import { useSignInUpOverlay } from "components/global/sign-in-up/Overlay/context";
+import useActionSubmit from "hooks/useActionSubmit";
+import useResourceLoader, { resourcePath } from "hooks/useResourceLoader";
 import ThreadContext from "./Context";
-import useFetch from "hooks/api/useFetch";
-import useApiCallback from "hooks/api/useApiCallback";
 
 const perPage = 10;
-const EMPTY_FILTER = {};
 
 export default function CommentProvider({
   subject,
@@ -16,126 +14,65 @@ export default function CommentProvider({
 }) {
   const { toggle: showLogin } = useSignInUpOverlay();
 
-  const [page, setPage] = useState(1);
-  const [allComments, setAllComments] = useState([]);
-  const paginationParams = useMemo(
-    () => ({ number: page, size: perPage }),
-    [page]
-  );
+  // Comments load as one growing page, so the whole thread is a single request
+  // that React Router reloads after each write. Posting adds one to the size so
+  // the new comment shows even when older ones haven't all loaded.
+  const [pages, setPages] = useState(1);
+  const [posted, setPosted] = useState(0);
+  // Changes shown before the API confirms them, by comment id
+  const [pending, setPending] = useState({});
 
   const activatedRef = useRef(condition);
   if (condition) activatedRef.current = true;
 
-  const { data, meta: commentsMeta } = useFetch(
-    () => commentsAPI.index(subject, EMPTY_FILTER, paginationParams),
-    [subject, paginationParams],
-    { condition: !!subject && activatedRef.current }
+  const { data, meta } = useResourceLoader(
+    subject &&
+      resourcePath("/data/comments", {
+        subject: { type: subject.type, id: subject.id },
+        pagination: { number: 1, size: perPage * pages + posted }
+      }),
+    { enabled: activatedRef.current }
   );
 
-  useEffect(() => {
-    if (!data) return;
-    setAllComments(prev => {
-      const mergeMap = new Map(prev.map(c => [c.id, c]));
-      data.forEach(c => mergeMap.set(c.id, c));
-      return Array.from(mergeMap.values());
-    });
-  }, [data]);
+  const { submit } = useActionSubmit("/actions/comments");
 
-  const destroyCommentApi = useApiCallback(commentsAPI.destroy);
-  const updateCommentApi = useApiCallback(commentsAPI.update);
-
-  const addComment = newComment => {
-    if (!newComment) return;
-    setAllComments(prev => {
-      const exists = prev.some(c => c.id === newComment.id);
-      if (exists) {
-        return prev.map(c =>
-          c.id === newComment.id
-            ? {
-                ...c,
-                attributes: { ...c.attributes, ...newComment.attributes }
-              }
-            : c
-        );
-      }
-      return [...prev, newComment];
-    });
-  };
-
-  const handleDelete = async comment => {
-    setAllComments(prev =>
-      prev.map(c =>
-        c.id === comment.id
-          ? { ...c, attributes: { ...c.attributes, deleted: true } }
-          : c
-      )
+  const comments = (data ?? [])
+    .filter(c => pending[c.id] !== "destroyed")
+    .map(c =>
+      typeof pending[c.id] === "boolean"
+        ? { ...c, attributes: { ...c.attributes, deleted: pending[c.id] } }
+        : c
     );
-    try {
-      await updateCommentApi(comment.id, { deleted: true });
-    } catch {
-      setAllComments(prev =>
-        prev.map(c =>
-          c.id === comment.id
-            ? { ...c, attributes: { ...c.attributes, deleted: false } }
-            : c
-        )
-      );
-    }
-  };
 
-  const handleRestore = async comment => {
-    setAllComments(prev =>
-      prev.map(c =>
-        c.id === comment.id
-          ? { ...c, attributes: { ...c.attributes, deleted: false } }
-          : c
-      )
-    );
+  const optimistically = async (comment, change, intent, payload) => {
+    setPending(prev => ({ ...prev, [comment.id]: change }));
     try {
-      await updateCommentApi(comment.id, { deleted: false });
+      await submit(intent, { id: comment.id, ...payload });
     } catch {
-      setAllComments(prev =>
-        prev.map(c =>
-          c.id === comment.id
-            ? { ...c, attributes: { ...c.attributes, deleted: true } }
-            : c
-        )
-      );
+      // The reloaded thread shows the comment as it was
+    } finally {
+      setPending(({ [comment.id]: _done, ...rest }) => rest);
     }
-  };
-
-  const handleDestroy = async comment => {
-    let originalIndex;
-    setAllComments(prev => {
-      originalIndex = prev.findIndex(c => c.id === comment.id);
-      return prev.filter(c => c.id !== comment.id);
-    });
-    try {
-      await destroyCommentApi(comment);
-    } catch {
-      setAllComments(prev => {
-        const next = [...prev];
-        next.splice(originalIndex, 0, comment);
-        return next;
-      });
-    }
-  };
-
-  const loadNextPage = () => {
-    setPage(prev => prev + 1);
   };
 
   const ctx = {
-    comments: allComments,
+    comments,
     subject,
     showLogin,
-    addComment,
-    handleDelete,
-    handleRestore,
-    handleDestroy,
-    pagination: commentsMeta?.pagination,
-    loadedCount: allComments.length,
-    loadNextPage
+    submit,
+    onPosted: () => setPosted(prev => prev + 1),
+    handleDelete: comment =>
+      optimistically(comment, true, "update", {
+        attributes: { deleted: true }
+      }),
+    handleRestore: comment =>
+      optimistically(comment, false, "update", {
+        attributes: { deleted: false }
+      }),
+    handleDestroy: comment => optimistically(comment, "destroyed", "destroy"),
+    pagination: meta?.pagination,
+    loadedCount: data?.length ?? 0,
+    loadNextPage: () => setPages(prev => prev + 1)
   };
 
   return (

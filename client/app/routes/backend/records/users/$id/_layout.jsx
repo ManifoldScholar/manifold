@@ -7,7 +7,9 @@ import Layout from "components/backend/layout";
 import PageHeader from "components/backend/layout/PageHeader";
 import Dialog from "components/global/dialog";
 import navigation from "helpers/navigation";
-import { useApiCallback, useConfirmation, useNotifications } from "hooks";
+import { useConfirmation, useNotifications } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, context, url }) => {
   return loadEntity({
@@ -16,6 +18,15 @@ export const loader = async ({ params, context, url }) => {
     url
   });
 };
+
+export const action = intentAction({
+  update: ({ data, params }) =>
+    usersAPI.update(params.id, { attributes: data.attributes }),
+  destroy: {
+    mutation: ({ params }) => usersAPI.destroy(params.id),
+    redirectTo: () => "/backend/records/users"
+  }
+});
 
 export default function UserDetailLayout({ loaderData: user }) {
   const { t } = useTranslation();
@@ -26,8 +37,7 @@ export default function UserDetailLayout({ loaderData: user }) {
   const [passwordModalOpen, toggleOpen] = useState(false);
   const [passwordModalProps, setModalProps] = useState(null);
 
-  const destroy = useApiCallback(usersAPI.destroy, { removes: user });
-  const update = useApiCallback(usersAPI.update);
+  const { submit } = useActionSubmit();
 
   const handleUserDestroy = () => {
     confirm({
@@ -35,7 +45,7 @@ export default function UserDetailLayout({ loaderData: user }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await destroy(user.id);
+          await submit("destroy");
           addNotification({
             level: 0,
             id: `USER_DESTROYED_${user.id}`,
@@ -45,7 +55,6 @@ export default function UserDetailLayout({ loaderData: user }) {
             expiration: 5000
           });
           closeDialog();
-          navigate("/backend/records/users");
         } catch {
           closeDialog();
           navigate("/backend/records/users");
@@ -74,11 +83,7 @@ export default function UserDetailLayout({ loaderData: user }) {
       heading,
       message,
       callback: async closeDialog => {
-        const adjustedUser = {
-          ...user,
-          attributes: { ...user.attributes, adminVerified: !verified }
-        };
-        await update(user.id, adjustedUser);
+        await submit("update", { attributes: { adminVerified: !verified } });
         closeDialog();
       }
     });
@@ -89,11 +94,7 @@ export default function UserDetailLayout({ loaderData: user }) {
       heading: t("modals.unsubscribe"),
       message: t("modals.unsubscribe_body"),
       callback: async closeDialog => {
-        const adjustedUser = {
-          ...user,
-          attributes: { ...user.attributes, unsubscribe: true }
-        };
-        await update(user.id, adjustedUser);
+        await submit("update", { attributes: { unsubscribe: true } });
         closeDialog();
       }
     });

@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useFetcher, useSearchParams } from "react-router";
-import { useApiCallback, useAuthentication, useConfirmation } from "hooks";
-import { readingGroupsAPI } from "api";
+import { useAuthentication, useConfirmation } from "hooks";
 import { has, template } from "lodash-es";
 import Dialog from "components/global/dialog";
 import ActionBox from "components/frontend/reading-group/ActionBox";
@@ -18,8 +17,11 @@ function JoinBox({ readingGroup }) {
   const { confirm, confirmation } = useConfirmation();
   const [code, setCode] = useState("");
   const id = useId();
-  const fetchGroup = useApiCallback(readingGroupsAPI.show);
   const handledJoinCode = useRef(null);
+  // Looks a group up by its code. Fetchers reload after every action, so
+  // only answers to a lookup we asked for are acted on.
+  const lookup = useFetcher();
+  const lookingUp = useRef(false);
 
   const messages = t("messages.reading_group.join", {
     name: readingGroup,
@@ -105,6 +107,22 @@ function JoinBox({ readingGroup }) {
     });
   }, [messages, confirm, t]);
 
+  const { load: loadGroup } = lookup;
+  const findGroup = useCallback(
+    joinCode => {
+      lookingUp.current = true;
+      loadGroup(`/data/reading-groups/${encodeURIComponent(joinCode)}/details`);
+    },
+    [loadGroup]
+  );
+
+  useEffect(() => {
+    if (!lookingUp.current || lookup.state !== "idle" || !lookup.data) return;
+    lookingUp.current = false;
+    if (lookup.data.data) openConfirmation(lookup.data.data);
+    else openNotFound();
+  }, [lookup.state, lookup.data]); // eslint-disable-line react-hooks/exhaustive-deps -- respond once per lookup
+
   useEffect(() => {
     const query = queryString.parse(location.search);
     if (!has(query, "join")) return;
@@ -116,16 +134,8 @@ function JoinBox({ readingGroup }) {
     handledJoinCode.current = joinCode;
 
     setCode(joinCode);
-    fetchGroup(joinCode)
-      .then(response => {
-        setTimeout(() => {
-          openConfirmation(response?.data ?? response);
-        }, 0);
-      })
-      .catch(() => {
-        openNotFound();
-      });
-  }, [location.search, openConfirmation, openNotFound, fetchGroup]);
+    findGroup(joinCode);
+  }, [location.search, findGroup]);
 
   const updateCode = event => {
     if (event) {
@@ -143,15 +153,7 @@ function JoinBox({ readingGroup }) {
       event.stopPropagation();
       event.nativeEvent.stopImmediatePropagation();
     }
-    fetchGroup(code)
-      .then(response => {
-        setTimeout(() => {
-          openConfirmation(response?.data ?? response);
-        }, 0);
-      })
-      .catch(() => {
-        openNotFound();
-      });
+    findGroup(code);
   };
 
   return (

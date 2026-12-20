@@ -1,4 +1,4 @@
-import { Outlet, useLocation, useNavigate } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { journalsAPI } from "api";
 import authorize from "lib/react-router/loaders/authorize";
@@ -9,8 +9,10 @@ import HeadContent from "components/global/HeadContent";
 import { RegisterBreadcrumbs } from "components/global/atomic/Breadcrumbs";
 import Dialog from "components/global/dialog";
 import navigation from "helpers/navigation";
-import { useApiCallback, useNotifications } from "hooks";
+import { useNotifications } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, context, url }) => {
   const journal = await loadEntity({
@@ -22,14 +24,20 @@ export const loader = async ({ params, context, url }) => {
   return journal;
 };
 
+export const action = intentAction({
+  destroy: {
+    mutation: ({ params }) => journalsAPI.destroy(params.id),
+    redirectTo: () => "/backend/journals"
+  }
+});
+
 export default function JournalDetailLayout({ loaderData: journal }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const location = useLocation();
   const { confirm, confirmation } = useConfirmation();
   const { addNotification } = useNotifications();
 
-  const destroy = useApiCallback(journalsAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const handleDelete = () => {
     confirm({
@@ -37,7 +45,7 @@ export default function JournalDetailLayout({ loaderData: journal }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await destroy(journal.id);
+          await submit("destroy");
           addNotification({
             level: 0,
             id: `JOURNAL_DESTROYED_${journal.id}`,
@@ -47,7 +55,6 @@ export default function JournalDetailLayout({ loaderData: journal }) {
             }),
             expiration: 5000
           });
-          navigate("/backend/journals");
         } catch {
           closeDialog();
           addNotification({

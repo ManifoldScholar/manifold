@@ -1,26 +1,17 @@
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
-import { ltiRegistrationsAPI } from "api";
-import {
-  useFetch,
-  useApiCallback,
-  useFocusAfterRemoval,
-  useNotifications
-} from "hooks";
+import { useFocusAfterRemoval, useNotifications } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 import withConfirmation from "components/hoc/withConfirmation";
 import EntitiesList, {
   LtiRegistrationRow
 } from "components/backend/list/EntitiesList";
 
-function Registrations({ confirm }) {
+// Rendered by routes/backend/settings/integrations, whose loader provides the
+// registrations and whose action handles these intents.
+function Registrations({ registrations, confirm }) {
   const { t } = useTranslation();
-
-  const { data: registrations, refresh } = useFetch(ltiRegistrationsAPI.index);
-
-  const approveRegistration = useApiCallback(ltiRegistrationsAPI.approve);
-  const denyRegistration = useApiCallback(ltiRegistrationsAPI.deny);
-  const blockRegistration = useApiCallback(ltiRegistrationsAPI.block);
-  const destroyRegistration = useApiCallback(ltiRegistrationsAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(registrations);
 
@@ -35,22 +26,19 @@ function Registrations({ confirm }) {
       expiration: 5000
     });
 
-  // Failed requests reject with the parsed response in `body`. The API
-  // explains invalid transitions in `errors[0].detail`.
-  const transition = callback => async registration => {
+  // The API explains invalid transitions in `errors[0].detail`. The page
+  // reloads either way, in case the state changed elsewhere.
+  const transition = intent => async registration => {
     try {
-      await callback(registration.id);
+      await submit(intent, { id: registration.id });
     } catch (error) {
       notifyTransitionError(error?.body?.errors?.[0]?.detail);
-    } finally {
-      // Refresh on failure too, in case the state changed elsewhere.
-      refresh().catch(() => {});
     }
   };
 
-  const onApprove = transition(approveRegistration);
-  const onDeny = transition(denyRegistration);
-  const onBlock = transition(blockRegistration);
+  const onApprove = transition("approveRegistration");
+  const onDeny = transition("denyRegistration");
+  const onBlock = transition("blockRegistration");
 
   const onDelete = registration => {
     const { name, issuer } = registration.attributes;
@@ -65,8 +53,7 @@ function Registrations({ confirm }) {
     if (confirm)
       confirm(heading, message, async () => {
         rememberRemoval(registration.id);
-        await destroyRegistration(registration.id);
-        refresh().catch(() => {});
+        await submit("destroyRegistration", { id: registration.id });
       });
   };
 
@@ -90,6 +77,7 @@ function Registrations({ confirm }) {
 Registrations.displayName = "Settings.Lti.Registrations";
 
 Registrations.propTypes = {
+  registrations: PropTypes.array,
   confirm: PropTypes.func.isRequired
 };
 
