@@ -1,0 +1,12 @@
+{
+  "reading_groups": {
+    "members_header": "Manage Members",
+    "annotations_header": "Manage Annotations",
+    "role_options": {
+      "moderator": "Moderator",
+      "member": "Member"
+    },
+    "add_member": "Add to group",
+    "remove_member": "Remove from group"
+  }
+}
