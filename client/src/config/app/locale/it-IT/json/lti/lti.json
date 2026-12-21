@@ -1,93 +1,93 @@
 {
   "lti": {
-    "title": "Deep Linking",
+    "title": "",
     "status": {
-      "loading": "Loading…",
-      "invalid_heading": "This deep-linking session has expired",
-      "invalid_body": "Your session is no longer valid. Please relaunch Manifold from your course to start again."
+      "loading": "",
+      "invalid_heading": "",
+      "invalid_body": ""
     },
     "header": {
-      "help": "Help",
-      "my_links": "My Links"
+      "help": "",
+      "my_links": ""
     },
     "actions": {
-      "back_to_search": "Back to Search Results",
-      "view_contents": "Contents"
+      "back_to_search": "",
+      "view_contents": ""
     },
     "landing": {
-      "title": "$t(actions.add) $t(app.manifold) Links",
-      "subtitle": "Search content from your Manifold instance to add to your LMS syllabus",
-      "placeholder": "Search by title, author, keyword …",
-      "message_heading": "How it works",
-      "message_body": "<0>Manifold Projects, Texts, Text Sections, and Resources can be searched and selected in this interface. Both public materials and any private materials that you have access to on the Manifold instance are available.</0><0>When materials are added to a course, Manifold creates a Reading Group for the course in Manifold. This Reading Group manages access to any restricted materials you've added to the course, allowing any student or instructor who accesses Manifold via the LMS to access these resources.</0>",
-      "message_body_single": "<0>Manifold Projects, Texts, Text Sections, and Resources can be searched and selected in this interface. Both public materials and any private materials that you have access to on the Manifold instance are available.</0><0>When materials are added to a course, Manifold creates a Reading Group for the course in Manifold. This Reading Group manages access to any restricted materials you've added to the course, allowing any student or instructor who accesses Manifold via the LMS to access these resources.</0><0>Your LMS only allows Manifold to return a single link, regardless of how many resources you select. The link you'll see in your syllabus will take you to the Manifold Reading Group where you can find all of the selected materials.</0>"
+      "title": "",
+      "subtitle": "",
+      "placeholder": "",
+      "message_heading": "",
+      "message_body": "",
+      "message_body_single": ""
     },
     "search": {
-      "title": "Search",
-      "title_with_keyword": "Search results for {{keyword}}",
-      "empty_prompt": "Enter a keyword in the search box above to find Manifold resources to link.",
-      "no_results": "No results for “{{keyword}}”.",
-      "no_facets_selected": "Select at least one result type to see results.",
-      "result_count_one": "{{count}} Item",
-      "result_count_other": "{{count}} Items",
-      "results_include": "Search results include:",
-      "more": "More",
-      "less": "Less"
+      "title": "",
+      "title_with_keyword": "",
+      "empty_prompt": "",
+      "no_results": "",
+      "no_facets_selected": "",
+      "result_count_one": "",
+      "result_count_other": "",
+      "results_include": "",
+      "more": "",
+      "less": ""
     },
     "text_detail": {
-      "toc_empty": "This $t(glossary.text_one) does not have a table of contents."
+      "toc_empty": ""
     },
     "toggle": {
-      "link": "Add Link",
-      "linked": "Added",
-      "add_item": "$t(actions.add) {{title}}",
-      "remove_item": "$t(actions.remove) {{title}}"
+      "link": "",
+      "linked": "",
+      "add_item": "",
+      "remove_item": ""
     },
     "cart": {
-      "heading": "My Links",
-      "empty_heading": "No links selected.",
-      "empty_body": "Search the list to find links to add to this collection.",
-      "add_to_course": "Save Links to [App]",
-      "saving": "Saving …",
-      "single_link_note": "Your LMS only accepts a single link. This content will be added to a Manifold Reading Group, and the link created will be to that group.",
-      "submit_error": "We couldn't save your links. Your session may have expired — please relaunch Manifold from your course and try again."
+      "heading": "",
+      "empty_heading": "",
+      "empty_body": "",
+      "add_to_course": "",
+      "saving": "",
+      "single_link_note": "",
+      "submit_error": ""
     },
     "breadcrumb": {
-      "search": "Search Results",
-      "project": "$t(glossary.project_title_case_one): {{title}}",
-      "text": "$t(glossary.text_title_case_one): {{title}}",
-      "resourceCollection": "$t(glossary.resource_collection_title_case_one): {{title}}"
+      "search": "",
+      "project": "",
+      "text": "",
+      "resourceCollection": ""
     },
     "types_one": {
-      "project": "$t(glossary.project_title_case_one)",
-      "text": "$t(glossary.text_title_case_one)",
-      "textSection": "$t(glossary.text_section_title_case_one)",
-      "resource": "$t(glossary.resource_title_case_one)",
-      "resourceCollection": "$t(glossary.resource_collection_title_case_one)"
+      "project": "",
+      "text": "",
+      "textSection": "",
+      "resource": "",
+      "resourceCollection": ""
     },
     "types_plural": {
-      "project": "$t(glossary.project_title_case_other)",
-      "text": "$t(glossary.text_title_case_other)",
-      "textSection": "$t(glossary.text_section_title_case_other)",
-      "resource": "$t(glossary.resource_title_case_other)",
-      "resourceCollection": "$t(glossary.resource_collection_title_case_other)"
+      "project": "",
+      "text": "",
+      "textSection": "",
+      "resource": "",
+      "resourceCollection": ""
     },
     "order": {
-      "label": "Sort by",
-      "recently_updated": "Recently Updated",
-      "recently_published": "Recently Published",
-      "alphabetical": "Alphabetical"
+      "label": "",
+      "recently_updated": "",
+      "recently_published": "",
+      "alphabetical": ""
     },
     "pagination": {
-      "previous_page": "Previous page",
-      "next_page": "Next page",
-      "current_page": "Current page",
-      "of_total": "of {{totalPages}}",
-      "per_page_label": "Items per page:",
-      "count_one": "{{startItem}} - {{endItem}} of {{totalCount}} Item",
-      "count_other": "{{startItem}} - {{endItem}} of {{totalCount}} Items",
-      "screen_reader_count_one": "{{totalCount}} result. Showing items {{startItem}} through {{endItem}}.",
-      "screen_reader_count_other": "{{totalCount}} results. Showing items {{startItem}} through {{endItem}}."
+      "previous_page": "",
+      "next_page": "",
+      "current_page": "",
+      "of_total": "",
+      "per_page_label": "",
+      "count_one": "",
+      "count_other": "",
+      "screen_reader_count_one": "",
+      "screen_reader_count_other": ""
     }
   }
 }
