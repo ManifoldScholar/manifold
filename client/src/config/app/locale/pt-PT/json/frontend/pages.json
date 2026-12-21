@@ -1,0 +1,43 @@
+{
+  "pages": {
+    "events": "",
+    "events_all": "",
+    "journals": "",
+    "issues": "",
+    "issues_all": "",
+    "projects": "",
+    "projects_all": "",
+    "project_collections": "",
+    "project_collections_all": "",
+    "resource_collections_all": "",
+    "resources_all": "",
+    "my_notes": "",
+    "my_notes_truncated": "",
+    "my_starred": "",
+    "my_groups": "",
+    "public_groups": "",
+    "reading_group": {
+      "homepage_edit_header": "",
+      "homepage_edit_instructions": "",
+      "search_title": "",
+      "search_instructions": "",
+      "search_button_label": ""
+    },
+    "data_use": {
+      "header": "",
+      "internal_analytics": "",
+      "annotations": "",
+      "reading_groups": ""
+    },
+    "subheaders": {
+      "journal_info": "",
+      "full_description": "",
+      "tags_list": "",
+      "variants": "",
+      "resource_slideshow": "",
+      "resource_list": "",
+      "group_details": "",
+      "group_summary": ""
+    }
+  }
+}
