@@ -5,7 +5,7 @@ import Figure from "./Figure";
 function FigureList({ figures }) {
   return (
     <ul className="analytics-block__figure-list">
-      {/* eslint-disable react/no-array-index-key */}
+      {/* eslint-disable react/no-array-index-key -- report rows are static and have no unique ID */}
       {figures.map((figure, index) => {
         /* Allow 0 but filter NaN and undefined. */
         const canRender =

@@ -1,7 +1,7 @@
 import React, { forwardRef, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Editor, Range } from "slate";
-import { useSlate, ReactEditor } from "slate-react";
+import { useSlate } from "slate-react";
 import Utility from "components/global/utility";
 import InsertLinkForm from "./insert/LinkForm";
 import Modal from "./insert/Modal";

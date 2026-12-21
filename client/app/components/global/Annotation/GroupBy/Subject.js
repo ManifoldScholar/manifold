@@ -14,7 +14,6 @@ export default class AnnotationGroupedBySubject extends PureComponent {
     annotations: []
   };
 
-  /* eslint-disable no-param-reassign */
   get grouped() {
     const grouped = this.props.annotations.reduce((memo, annotation) => {
       const key = hash(annotation.attributes.subject.trim());
@@ -37,7 +36,6 @@ export default class AnnotationGroupedBySubject extends PureComponent {
     }, {});
     return Object.values(grouped);
   }
-  /* eslint-enable no-param-reassign */
 
   render() {
     return <>{this.grouped.map(group => this.props.render(group))}</>;

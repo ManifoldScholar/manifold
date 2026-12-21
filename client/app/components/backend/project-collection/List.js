@@ -1,9 +1,8 @@
 import PropTypes from "prop-types";
-import { useNavigate, useRevalidator } from "react-router";
+import { useNavigate, useRevalidator, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import ListItem from "./ListItem";
 import EntitiesList from "components/backend/list/EntitiesList";
-import { useParams } from "react-router";
 import withScreenReaderStatus from "components/hoc/withScreenReaderStatus";
 import { projectCollectionsAPI } from "api";
 import { useApiCallback } from "hooks";

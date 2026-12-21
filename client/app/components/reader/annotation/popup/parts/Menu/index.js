@@ -18,7 +18,7 @@ function Menu({
     const fromRGtoMain =
       activeMenu === "main" && lastActiveMenu?.current === "readingGroup";
     fromRGtoMain ? menu.last() : menu.first();
-  }, [menuProps.visible]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [menuProps.visible]); // eslint-disable-line react-hooks/exhaustive-deps -- move focus only when the menu opens
 
   return (
     <Styled.Menu

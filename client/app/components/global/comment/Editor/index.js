@@ -26,7 +26,6 @@ export default function CommentEditor({
   const textAreaRef = useRef(null);
   const loginRef = useRef(null);
 
-  // eslint-disable-next-line no-nested-ternary
   const mode = comment ? "edit" : parentId ? "reply" : "comment";
   const isEdit = mode === "edit";
   const isReply = mode === "reply";

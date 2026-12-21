@@ -38,7 +38,7 @@ function MathNode({
   const childNodes = () => {
     try {
       return children.map((child, index) => createNode(child, index, baseId));
-    } catch (e) {
+    } catch {
       handleError();
     }
   };
@@ -62,7 +62,6 @@ function MathNode({
     t
   });
 
-  /* eslint-disable no-nested-ternary */
   const Wrapper =
     interactiveTag ?? (attributes.display === "inline" ? "span" : "div");
 

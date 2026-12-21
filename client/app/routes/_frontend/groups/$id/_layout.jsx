@@ -1,6 +1,5 @@
-import { useLocation, Outlet } from "react-router";
+import { useLocation, Outlet, redirect } from "react-router";
 import { useTranslation } from "react-i18next";
-import { redirect } from "react-router";
 import { readingGroupsAPI } from "api";
 import loadEntity from "lib/react-router/loaders/loadEntity";
 import { hasItemsInCollection } from "components/frontend/collecting/helpers";

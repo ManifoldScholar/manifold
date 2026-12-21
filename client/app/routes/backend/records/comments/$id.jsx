@@ -78,7 +78,6 @@ export default function CommentDetail({ loaderData: comment }) {
 
   const { creator, flags } = relationships;
 
-  /* eslint-disable no-nested-ternary */
   const viewProps =
     subjectType === "Resource"
       ? !!projectSlug && !!subjectId
@@ -87,10 +86,10 @@ export default function CommentDetail({ loaderData: comment }) {
           }
         : null
       : !!subjectTextSlug && !!subjectTextSectionId
-      ? {
-          path: `/read/${subjectTextSlug}/section/${subjectTextSectionId}#annotation-${subjectId}`
-        }
-      : null;
+        ? {
+            path: `/read/${subjectTextSlug}/section/${subjectTextSectionId}#annotation-${subjectId}`
+          }
+        : null;
 
   return (
     <>

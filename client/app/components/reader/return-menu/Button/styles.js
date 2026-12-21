@@ -18,7 +18,8 @@ export const Button = styled("button")`
   padding-inline-end: var(--padding-lateral);
   padding-inline-start: var(--padding-lateral);
   font-size: 13px;
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps};
 
   ${respond(`font-size: 14px;`, 50)}

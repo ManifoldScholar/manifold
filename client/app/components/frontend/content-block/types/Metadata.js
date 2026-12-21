@@ -23,12 +23,8 @@ export default class ProjectContentBlockMetadataBlock extends PureComponent {
   }
 
   render() {
-    const {
-      metadata,
-      metadataFormatted,
-      license,
-      licenseLabel
-    } = this.entity.attributes;
+    const { metadata, metadataFormatted, license, licenseLabel } =
+      this.entity.attributes;
 
     if ((!metadata || isEmpty(metadata)) && !license) return null;
 

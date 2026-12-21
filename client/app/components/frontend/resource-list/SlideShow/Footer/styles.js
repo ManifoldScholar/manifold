@@ -72,7 +72,9 @@ export const PageButton = styled.button`
 
   ${buttonUnstyled} rect,
   ${buttonUnstyled} path {
-    transition: fill ${defaultTransitionProps}, stroke ${defaultTransitionProps};
+    transition:
+      fill ${defaultTransitionProps},
+      stroke ${defaultTransitionProps};
   }
 `;
 

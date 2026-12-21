@@ -22,8 +22,8 @@ export default function ProjectProperties() {
 
   // Maybe extract to a global setting in the future when set of features is enabled/disabled
   // based on the instance's external IDP
-  const showExternalId = !!settings?.attributes?.authentication
-    ?.identityProviders?.length;
+  const showExternalId =
+    !!settings?.attributes?.authentication?.identityProviders?.length;
 
   const { journal, journalIssue } = project.relationships;
 

@@ -20,20 +20,19 @@ export default function AnonymousUserBanner() {
   const { manifoldAnalyticsEnabled, googleAnalyticsEnabled } =
     settings?.attributes?.calculated ?? {};
 
-  /* eslint-disable no-nested-ternary */
   const savePrefs = useCallback(
     ({ all = null, manifold, google }) => {
       const prefs = {
         consentManifoldAnalytics: !manifoldAnalyticsEnabled
           ? null
           : typeof manifold === "boolean"
-          ? manifold
-          : all,
+            ? manifold
+            : all,
         consentGoogleAnalytics: !googleAnalyticsEnabled
           ? null
           : typeof google === "boolean"
-          ? google
-          : all
+            ? google
+            : all
       };
 
       cookie.write("anonAnalyticsConsent", JSON.stringify(prefs), {

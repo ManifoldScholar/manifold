@@ -12,7 +12,7 @@ export default function useEventTracker() {
         resourceId
       });
     },
-    [JSON.stringify(context)] // eslint-disable-line react-hooks/exhaustive-deps
+    [JSON.stringify(context)] // eslint-disable-line react-hooks/exhaustive-deps -- compare context by value
   );
 
   return trackEvent;

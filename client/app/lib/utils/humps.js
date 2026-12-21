@@ -9,7 +9,7 @@
 //
 // https://github.com/domchristie/humps/blob/master/humps.js
 
-/* eslint-disable */
+/* eslint-disable -- adapted from a third-party library */
 
 const _processKeys = function (convert, obj, options) {
   if (
@@ -35,7 +35,11 @@ const _processKeys = function (convert, obj, options) {
     output = {};
     for (var key in obj) {
       if (Object.prototype.hasOwnProperty.call(obj, key)) {
-        output[convert(key, options)] = _processKeys(convert, obj[key], options);
+        output[convert(key, options)] = _processKeys(
+          convert,
+          obj[key],
+          options
+        );
       }
     }
   }

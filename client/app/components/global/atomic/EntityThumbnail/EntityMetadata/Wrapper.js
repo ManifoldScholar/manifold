@@ -9,7 +9,6 @@ export default function Wrapper(props) {
 
   if (!entity) return;
 
-  /* eslint-disable no-nested-ternary */
   return entity.type === "projects" ? (
     <ProjectMetadata {...props} />
   ) : entity.type === "projectCollections" ? (

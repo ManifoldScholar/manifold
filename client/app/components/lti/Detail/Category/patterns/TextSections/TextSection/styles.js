@@ -15,7 +15,8 @@ export const Row = styled.div`
   border: 1px solid transparent;
   border-radius: 6px;
   color: var(--color-base-neutral90);
-  transition: background-color ${defaultTransitionProps},
+  transition:
+    background-color ${defaultTransitionProps},
     border-color ${defaultTransitionProps};
 
   ${({ $linkable }) =>
@@ -58,8 +59,10 @@ export const AddButton = styled.button`
   pointer-events: none;
   background-color: transparent;
   border-radius: 0 5px 5px 0;
-  transition: opacity ${defaultTransitionProps},
-    background-color ${defaultTransitionProps}, color ${defaultTransitionProps};
+  transition:
+    opacity ${defaultTransitionProps},
+    background-color ${defaultTransitionProps},
+    color ${defaultTransitionProps};
 
   ${Row}:hover &,
   ${Row}:focus-within & {

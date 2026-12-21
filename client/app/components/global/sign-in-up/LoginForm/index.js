@@ -32,14 +32,12 @@ export default function LoginForm({
     isLinking
   } = useAccountLink();
   // The form session reopens when the model identity changes, so memoize it.
-  const model = useMemo(() => (isLinking ? { email: linkEmail } : undefined), [
-    isLinking,
-    linkEmail
-  ]);
-  const {
-    hideLocalLogin,
-    identityProviders
-  } = settings?.attributes?.authentication;
+  const model = useMemo(
+    () => (isLinking ? { email: linkEmail } : undefined),
+    [isLinking, linkEmail]
+  );
+  const { hideLocalLogin, identityProviders } =
+    settings?.attributes?.authentication ?? {};
   const fetcher = useFetcher();
   const { revalidate } = useRevalidator();
   const location = useLocation();

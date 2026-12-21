@@ -1,5 +1,4 @@
 import PropTypes from "prop-types";
-// eslint-disable-next-line import/no-cycle
 import Detail from "../detail";
 import ViewMore from "./ViewMore";
 import { useThread } from "./Context";

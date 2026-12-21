@@ -74,7 +74,6 @@ function CollectingPopover({
   function settle(collectionId) {
     setPendingIds(previous => previous.filter(value => value !== collectionId));
     setOptimistic(previous => {
-      // eslint-disable-next-line camelcase
       const { [collectionId]: _settled, ...rest } = previous;
       return rest;
     });

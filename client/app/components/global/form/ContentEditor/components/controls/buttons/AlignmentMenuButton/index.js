@@ -25,7 +25,7 @@ const AlignmentMenuButton = ({ size, ...rest }, ref) => {
 
   const condition = node => node.type !== "list-sibling";
   const [block, path] = selection
-    ? getCommonBlock(editor, condition) ?? []
+    ? (getCommonBlock(editor, condition) ?? [])
     : [];
 
   const activeAlignment = getActiveAlignment(selection, block, path);

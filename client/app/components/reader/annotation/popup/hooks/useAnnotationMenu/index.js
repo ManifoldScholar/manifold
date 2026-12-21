@@ -18,7 +18,7 @@ export default function useAnnotationMenu({
    * Normally we shouldn't use a hook inside a callback like this.
    * But since `menuArray` never changes, it should be safe to do so here.
    */
-  /* eslint-disable react-hooks/rules-of-hooks */
+  /* eslint-disable react-hooks/rules-of-hooks -- the menu list never changes */
   const menus = Object.fromEntries(
     menuArray.map(menu => [menu, useMenuState(MENU_OPTIONS)])
   );

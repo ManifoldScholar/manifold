@@ -30,10 +30,8 @@ class GroupItem extends Component {
   }
 
   get showLock() {
-    const {
-      readingGroupPrivacy,
-      private: isPrivate
-    } = this.props.annotation.attributes;
+    const { readingGroupPrivacy, private: isPrivate } =
+      this.props.annotation.attributes;
     return (
       readingGroupPrivacy === "private" ||
       readingGroupPrivacy === "anonymous" ||

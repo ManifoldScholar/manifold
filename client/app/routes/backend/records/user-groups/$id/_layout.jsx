@@ -69,8 +69,9 @@ export default function UserGroupDetailLayout({ loaderData: userGroup }) {
       {confirmation && <Dialog.Confirm {...confirmation} />}
       {subpage && (
         <HeadContent
-          title={`${t(`titles.${subpage}`)} | ${userGroup.attributes.name ||
-            t("glossary.user_group_title_case_one")} | ${t("common.admin")}`}
+          title={`${t(`titles.${subpage}`)} | ${
+            userGroup.attributes.name || t("glossary.user_group_title_case_one")
+          } | ${t("common.admin")}`}
           appendDefaultTitle
         />
       )}

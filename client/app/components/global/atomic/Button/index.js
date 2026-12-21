@@ -17,10 +17,8 @@ const Button = forwardRef(
     },
     ref
   ) => {
-    /* eslint-disable no-nested-ternary */
     const iconSize =
       size === "lg" ? 32 : size === "md" ? 24 : size === "sm" ? 20 : 16;
-    /* eslint-enable no-nested-ternary */
 
     return (
       <Styled.Button

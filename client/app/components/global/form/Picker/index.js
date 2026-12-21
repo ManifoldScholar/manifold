@@ -146,7 +146,11 @@ export default function FormPicker({
   const authorization = useMemo(() => new Authorization(), []);
 
   // Form field integration
-  const { value: formValue, set, errors } = useFormField(name, {
+  const {
+    value: formValue,
+    set,
+    errors
+  } = useFormField(name, {
     controlledValue: valueProp,
     controlledOnChange: onChangeProp,
     controlledErrors: errorsProp

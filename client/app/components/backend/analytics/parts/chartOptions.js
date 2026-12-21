@@ -5,28 +5,30 @@ const HIGHLIGHT_COLOR = "#61CAFF";
 const AXIS_COLOR = "#9a9a9a";
 const GRID_COLOR = "#696969";
 
-const CustomTooltip = ({ tooltipLabel, t }) => ({ active, payload, label }) => {
-  if (!active) return null;
-  const count = payload ? payload[0].value : 0;
-  let date = "";
-  if (label) date = isDate(label) ? label : new Date(label);
+const CustomTooltip =
+  ({ tooltipLabel, t }) =>
+  ({ active, payload, label }) => {
+    if (!active) return null;
+    const count = payload ? payload[0].value : 0;
+    let date = "";
+    if (label) date = isDate(label) ? label : new Date(label);
 
-  return (
-    <div className="analytics-chart__tooltip">
-      <span className="analytics-chart__tooltip-label">
-        {t("dates.date", {
-          val: date,
-          formatParams: {
-            val: { month: "long", day: "numeric" }
-          }
-        })}
-      </span>
-      <span className="analytics-chart__tooltip-value">
-        {t(tooltipLabel, { count })}
-      </span>
-    </div>
-  );
-};
+    return (
+      <div className="analytics-chart__tooltip">
+        <span className="analytics-chart__tooltip-label">
+          {t("dates.date", {
+            val: date,
+            formatParams: {
+              val: { month: "long", day: "numeric" }
+            }
+          })}
+        </span>
+        <span className="analytics-chart__tooltip-value">
+          {t(tooltipLabel, { count })}
+        </span>
+      </div>
+    );
+  };
 
 const rechartsOptions = ({ tooltipLabel, t }) => ({
   chartProps: {

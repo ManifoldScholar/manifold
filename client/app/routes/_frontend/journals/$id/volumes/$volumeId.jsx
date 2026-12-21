@@ -1,4 +1,4 @@
-import { useOutletContext } from "react-router";
+import { useOutletContext, useParams } from "react-router";
 import { journalVolumesAPI } from "api";
 import loadEntity from "lib/react-router/loaders/loadEntity";
 import { RegisterBreadcrumbs } from "components/global/atomic/Breadcrumbs";
@@ -8,7 +8,6 @@ import EntityMasthead from "components/frontend/entity/Masthead";
 import Journal from "components/frontend/journal";
 import { useSettings } from "hooks";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router";
 
 export const handle = { frontendMode: { isProjectSubpage: true } };
 

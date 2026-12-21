@@ -43,16 +43,14 @@ export default function MobileBreadcrumb({ links, journalIsActive }) {
     if (typeof journalIsActive !== "boolean") return segments;
 
     const firstMatch = match(links);
-    /* eslint-disable no-nested-ternary */
     const first =
       journalIsActive && firstMatch
         ? firstMatch.path === "/projects"
           ? { label: "titles.journals", path: "/journals" }
           : firstMatch.path === "/backend/projects"
-          ? { label: "titles.journals", path: "/backend/journals" }
-          : firstMatch
+            ? { label: "titles.journals", path: "/backend/journals" }
+            : firstMatch
         : firstMatch;
-    /* eslint-enable no-nested-ternary */
 
     if (first) {
       segments.push(first);

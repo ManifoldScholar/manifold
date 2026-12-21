@@ -65,19 +65,16 @@ export default function SearchQueryForm({
 
 SearchQueryForm.displayName = "Search.Query.Form";
 
-const exclusiveWith = (otherProp, baseValidator) => (
-  props,
-  propName,
-  componentName,
-  ...rest
-) => {
-  if (props[propName] != null && props[otherProp] != null) {
-    return new Error(
-      `\`${componentName}\` accepts either \`${propName}\` or \`${otherProp}\`, not both.`
-    );
-  }
-  return baseValidator(props, propName, componentName, ...rest);
-};
+const exclusiveWith =
+  (otherProp, baseValidator) =>
+  (props, propName, componentName, ...rest) => {
+    if (props[propName] != null && props[otherProp] != null) {
+      return new Error(
+        `\`${componentName}\` accepts either \`${propName}\` or \`${otherProp}\`, not both.`
+      );
+    }
+    return baseValidator(props, propName, componentName, ...rest);
+  };
 
 SearchQueryForm.propTypes = {
   action: PropTypes.string,

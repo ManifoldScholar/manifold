@@ -1,5 +1,4 @@
 import { Editor as SlateEditor, Transforms, Node, Point } from "slate";
-import { ReactEditor } from "slate-react";
 import { getListNode, getListItemNode } from "../getters";
 import { setSelectionAtPoint } from "../general";
 import { unwrapNode } from "./shared";

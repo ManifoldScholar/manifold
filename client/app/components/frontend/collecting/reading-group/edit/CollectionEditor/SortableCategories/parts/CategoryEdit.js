@@ -42,7 +42,7 @@ function CategoryEdit({ category, onError, onClose, index }) {
     if (fetcher.data?.errors) {
       onError(fetcher.data.errors);
     }
-  }, [fetcher.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [fetcher.data]); // eslint-disable-line react-hooks/exhaustive-deps -- respond once per response
 
   const confirmClose = () => {
     if (isDirty) {

@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-// eslint-disable-next-line import/no-cycle
 import CommentThread from "../Thread";
 import PropTypes from "prop-types";
 import Avatar from "components/global/avatar/index";

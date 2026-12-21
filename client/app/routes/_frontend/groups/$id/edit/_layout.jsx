@@ -2,13 +2,12 @@ import {
   useNavigate,
   useParams,
   useOutletContext,
-  useLocation
+  useLocation,
+  useRevalidator
 } from "react-router";
 import { useTranslation } from "react-i18next";
-import { useRevalidator } from "react-router";
-import { readingGroupsAPI, collectingAPI } from "api";
+import { readingGroupsAPI, collectingAPI, queryApi } from "api";
 import { routerContext } from "app/contexts";
-import { queryApi } from "api";
 import handleActionError from "lib/react-router/helpers/handleActionError";
 import unauthorizedError from "lib/react-router/helpers/unauthorizedError";
 import loadParallelLists from "lib/react-router/loaders/loadParallelLists";

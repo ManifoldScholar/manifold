@@ -2,7 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import Collectable from "./Collectable";
 
-const CollectablesList = React.memo(function CollectablesList({
+const CollectablesList = React.memo(function CollectablesListInner({
   type,
   collectedIds,
   categoryId,

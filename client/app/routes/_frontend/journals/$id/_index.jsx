@@ -15,10 +15,8 @@ export const handle = { frontendMode: { isProjectHomepage: true } };
 
 export default function JournalDetailRoute() {
   const journal = useOutletContext();
-  const {
-    journalVolumes: volumes = [],
-    journalIssues: issues = []
-  } = journal.relationships;
+  const { journalVolumes: volumes = [], journalIssues: issues = [] } =
+    journal.relationships;
   const { t } = useTranslation();
   const settings = useSettings();
   const libraryDisabled = settings?.attributes?.general?.libraryDisabled;

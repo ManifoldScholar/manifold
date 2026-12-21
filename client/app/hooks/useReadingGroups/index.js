@@ -10,10 +10,8 @@ export default function useReadingGroups() {
   const context = useContext(ReaderContext);
   const dispatch = context?.dispatch;
   const text = useLoaderEntity("texts");
-  const {
-    currentUser,
-    readingGroups: readingGroupEntities
-  } = useAuthentication();
+  const { currentUser, readingGroups: readingGroupEntities } =
+    useAuthentication();
 
   // Reading group selection state: from context when available, defaults otherwise
   const {

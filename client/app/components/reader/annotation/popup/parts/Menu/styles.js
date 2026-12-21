@@ -17,7 +17,8 @@ export const Menu = styled(ReakitMenu)`
   box-shadow: 0 12px 32px 3px rgba(0, 0, 0, 0.3);
   opacity: 0;
   pointer-events: none;
-  transition: opacity ${transitionDuration} var(--transition-timing-function),
+  transition:
+    opacity ${transitionDuration} var(--transition-timing-function),
     transform ${transitionDuration} var(--transition-timing-function);
   transform: translateX(25%);
   min-width: 244px;
@@ -41,7 +42,8 @@ export const Menu = styled(ReakitMenu)`
     opacity: 1;
     pointer-events: auto;
     transform: translateX(0);
-    transition: opacity ${transitionDuration} var(--transition-timing-function),
+    transition:
+      opacity ${transitionDuration} var(--transition-timing-function),
       transform ${transitionDuration} var(--transition-timing-function);
   }
 

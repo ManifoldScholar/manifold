@@ -23,7 +23,8 @@ export const List = styled.ul`
   white-space: nowrap;
   overflow: auto;
   max-block-size: calc(100vh - var(--reader-header-height) * 2);
-  transition: opacity ${defaultTransitionProps},
+  transition:
+    opacity ${defaultTransitionProps},
     transform ${defaultTransitionProps};
 
   ${respond(

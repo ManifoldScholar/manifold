@@ -116,7 +116,7 @@ const deserializeElement = el => {
     return deserializeVoid(el, nodeName, el.childNodes);
   }
 
-  /* eslint-disable no-use-before-define */
+  /* eslint-disable no-use-before-define -- the functions are mutually recursive */
   const children = deserializeChildren(
     el.childNodes,
     nodeName ? getSlateNodeContext(nodeName) : ""

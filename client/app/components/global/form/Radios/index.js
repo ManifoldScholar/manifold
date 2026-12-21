@@ -42,7 +42,7 @@ export default function FormRadios({
     stringValue => {
       return stringValue === null
         ? null
-        : valueMap.get(stringValue) ?? stringValue;
+        : (valueMap.get(stringValue) ?? stringValue);
     },
     [valueMap]
   );

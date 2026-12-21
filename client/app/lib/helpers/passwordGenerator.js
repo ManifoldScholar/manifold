@@ -18,7 +18,7 @@ function getRandomByte() {
 export default function generatePassword() {
   const password = [];
   while (password.length < length) {
-    let char = null;
+    let char;
 
     do {
       char = String.fromCharCode(getRandomByte());

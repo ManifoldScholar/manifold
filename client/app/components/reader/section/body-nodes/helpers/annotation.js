@@ -140,7 +140,6 @@ export const getAnnotationProps = ({
             ? `#annotation-${textAnnotationIds[0]}`
             : undefined,
           role: removableHighlight ? "button" : undefined,
-          /* eslint-disable-next-line no-nested-ternary */
           tabIndex: removableHighlight ? 0 : previous ? -1 : undefined,
           "aria-haspopup": removableHighlight ? "menu" : undefined,
           "aria-label": ariaLabelForAnnotations(
@@ -152,12 +151,11 @@ export const getAnnotationProps = ({
         }
       : {};
 
-  /* eslint-disable-next-line no-nested-ternary */
   const interactiveTag = interactiveAttributes.href
     ? "a"
     : textAnnotationIds?.length > 0
-    ? "mark"
-    : null;
+      ? "mark"
+      : null;
 
   return {
     classes,

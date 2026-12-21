@@ -1,8 +1,7 @@
-/* eslint-disable camelcase */
 import jsBeautify from "js-beautify";
 import { markElements } from "./elements";
 
-const { html_beautify } = jsBeautify;
+const { html_beautify: beautifyHtml } = jsBeautify;
 
 export const formatHtml = html => {
   const options = {
@@ -15,13 +14,13 @@ export const formatHtml = html => {
     unformatted: [...markElements, "pre"]
   };
 
-  return html_beautify(html, options);
+  return beautifyHtml(html, options);
 };
 
 export const isValidUrl = str => {
   try {
     return Boolean(new URL(str));
-  } catch (e) {
+  } catch {
     return false;
   }
 };
@@ -33,10 +32,11 @@ export const isImageUrl = url => {
   return ["gif", "jpg", "jpeg", "png", "svg"].includes(ext);
 };
 
-/* eslint-disable no-useless-escape */
-const vimeoRegex = /^(http|https)?:\/\/(www\.|player\.)?vimeo\.com\/(?:channels\/(?:\w+\/)?|groups\/([^\/]*)\/videos\/|video\/|)(\d+)(?:|\/\?)$/gim;
+const vimeoRegex =
+  /^(http|https)?:\/\/(www\.|player\.)?vimeo\.com\/(?:channels\/(?:\w+\/)?|groups\/([^/]*)\/videos\/|video\/|)(\d+)(?:|\/\?)$/gim;
 
-const ytRegex = /^((?:https?:)?\/\/)?((?:www|m)\.)?((?:youtube\.com|youtu.be))(\/(?:[\w\-]+\?v=|embed\/|v\/)?)([\w\-]+)(\S+)?$/gm;
+const ytRegex =
+  /^((?:https?:)?\/\/)?((?:www|m)\.)?((?:youtube\.com|youtu.be))(\/(?:[\w-]+\?v=|embed\/|v\/)?)([\w-]+)(\S+)?$/gm;
 
 export const isVideoUrl = url => {
   const isYT = ytRegex.test(url);

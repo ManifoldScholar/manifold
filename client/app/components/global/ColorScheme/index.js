@@ -54,9 +54,7 @@ class ColorScheme extends Component {
   }
 
   lighten(hexValue) {
-    return `${colorHelper(hexValue)
-      .lighten(5)
-      .toHexString()}`;
+    return `${colorHelper(hexValue).lighten(5).toHexString()}`;
   }
 
   setColorScheme() {
@@ -66,9 +64,7 @@ class ColorScheme extends Component {
       );
       this.colorSchemeGenerator.setColorScheme();
     } catch (error) {
-      /* eslint-disable no-console */
-      console.log(error, this.props.t("errors.color_scheme"));
-      /* eslint-enable no-console */
+      console.error(error, this.props.t("errors.color_scheme"));
     }
   }
 
@@ -91,21 +87,17 @@ class ColorScheme extends Component {
         }
       });
     } catch (error) {
-      /* eslint-disable no-console */
-      console.log(error, this.props.t("errors.color_scheme"));
-      /* eslint-enable no-console */
+      console.error(error, this.props.t("errors.color_scheme"));
     }
   }
 
   colorSchemeAsCSS() {
-    let rules = [];
     if (!this.hasCustomAccentColor) return null;
+    let rules;
     try {
       rules = this.colorSchemeGenerator.generatedRules;
     } catch (error) {
-      /* eslint-disable no-console */
-      console.log(error, this.props.t("errors.color_scheme"));
-      /* eslint-enable no-console */
+      console.error(error, this.props.t("errors.color_scheme"));
       return null;
     }
     if (rules.length === 0) return null;
@@ -129,9 +121,7 @@ class ColorScheme extends Component {
         }
       });
     } catch (error) {
-      /* eslint-disable no-console */
-      console.log(error, this.props.t("errors.color_scheme"));
-      /* eslint-enable no-console */
+      console.error(error, this.props.t("errors.color_scheme"));
       return null;
     }
     if (rules.length === 0) return null;

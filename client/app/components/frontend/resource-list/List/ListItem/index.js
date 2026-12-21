@@ -32,19 +32,18 @@ export default function ResourceListItem({
     setActive(resource);
   };
 
-  /* eslint-disable no-nested-ternary */
   const imgProps =
     kind === "image"
       ? { src: attachmentStyles?.mediumLandscape, alt: attachmentAltText || "" }
       : variantThumbnailStyles?.mediumLandscape
-      ? {
-          src: variantThumbnailStyles.mediumLandscape,
-          alt: variantThumbnailAltText || ""
-        }
-      : {
-          src: attachmentStyles?.mediumLandscape,
-          alt: ""
-        };
+        ? {
+            src: variantThumbnailStyles.mediumLandscape,
+            alt: variantThumbnailAltText || ""
+          }
+        : {
+            src: attachmentStyles?.mediumLandscape,
+            alt: ""
+          };
 
   return resource ? (
     <li>

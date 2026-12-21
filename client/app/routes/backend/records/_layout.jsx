@@ -26,12 +26,11 @@ export default function RecordsLayout() {
         <HeadContent
           title={`${t(
             `titles.${
-              /* eslint-disable-next-line no-nested-ternary */
               subpage === "reading-groups"
                 ? "groups"
                 : subpage === "user-groups"
-                ? "user_groups"
-                : subpage
+                  ? "user_groups"
+                  : subpage
             }`
           )} | ${t("common.admin")}`}
           appendDefaultTitle

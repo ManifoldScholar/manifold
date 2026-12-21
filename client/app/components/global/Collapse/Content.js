@@ -20,13 +20,8 @@ const getAnimationParams = (height, maxDuration) => {
 };
 
 function Content(props) {
-  const {
-    children,
-    className,
-    activeClassName,
-    focusOnVisible,
-    maxDuration
-  } = props;
+  const { children, className, activeClassName, focusOnVisible, maxDuration } =
+    props;
   const {
     visible,
     contentProps: { resizeRef, ...contentProps },

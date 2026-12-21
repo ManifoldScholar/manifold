@@ -150,7 +150,7 @@ class TextNode extends Component {
       );
 
       return (
-        // eslint-disable-next-line react/no-array-index-key
+        // eslint-disable-next-line react/no-array-index-key -- chunks of a text node have no ID
         <Tag key={index} {...props}>
           {chunk}
           {endingResources.length > 0 ? (

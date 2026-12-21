@@ -15,7 +15,7 @@ class ReaderFooter extends Component {
     const html =
       metadata.citationOverride && metadata.rights
         ? `<p>${metadata.citationOverride}</p><p>${metadata.rights}<p>`
-        : metadata.rights ?? metadata.citationOverride;
+        : (metadata.rights ?? metadata.citationOverride);
 
     return (
       <Styled.Copyright

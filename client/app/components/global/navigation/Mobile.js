@@ -3,14 +3,13 @@ import PropTypes from "prop-types";
 import { useLocation, NavLink } from "react-router";
 import classnames from "classnames";
 import { useTranslation } from "react-i18next";
-import { useShowJournalsActive, useFrontendMode } from "hooks";
+import { useShowJournalsActive, useFrontendMode, useBodyClass } from "hooks";
 import UserLinks from "./mobile-components/UserLinks";
 import MobileSearch from "./mobile-components/Search";
 import MobileBreadcrumb from "./mobile-components/Breadcrumb";
 import { FocusTrap } from "focus-trap-react";
 import IconComposer from "components/global/utility/IconComposer";
 import Authorize from "components/hoc/Authorize";
-import { useBodyClass } from "hooks";
 
 export default function NavigationMobile({ links, backendButton, mode }) {
   const { t } = useTranslation();

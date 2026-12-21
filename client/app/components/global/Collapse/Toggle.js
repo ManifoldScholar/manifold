@@ -20,17 +20,10 @@ function Toggle({
   as,
   hideAriaExpanded
 }) {
-  const {
-    visible,
-    toggleProps,
-    labelProps,
-    height,
-    stubHeight
-  } = useCollapseContext();
-  const {
-    "aria-expanded": dynamicAriaExpanded,
-    ...restToggleProps
-  } = toggleProps;
+  const { visible, toggleProps, labelProps, height, stubHeight } =
+    useCollapseContext();
+  const { "aria-expanded": dynamicAriaExpanded, ...restToggleProps } =
+    toggleProps;
   const applyLabelPropsToToggle =
     !isValidElement(children) || typeof children === "string";
   const mergedToggleProps = {

@@ -31,7 +31,7 @@ export default function DrawerDialog({
       if (el?.open) el.close();
     };
     // Runs once: mounting opens the dialog and unmounting closes it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- open on mount and close on unmount
   }, []);
 
   const dialog = { dialogRef, open: true, onCloseClick: onClose };

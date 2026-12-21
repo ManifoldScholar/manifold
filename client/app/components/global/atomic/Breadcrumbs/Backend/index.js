@@ -10,7 +10,7 @@ export default function BackendBreadcrumbs({
 }) {
   const { t } = useTranslation();
 
-  /* eslint-disable react/no-array-index-key */
+  /* eslint-disable react/no-array-index-key -- breadcrumbs have no ID */
   return (
     <Styled.BackendOuter
       aria-label={t("navigation.breadcrumbs.aria_label")}

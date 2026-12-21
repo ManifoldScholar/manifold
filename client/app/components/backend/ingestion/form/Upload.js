@@ -51,13 +51,11 @@ export default function IngestionFormUpload({
     </span>
   );
 
-  /* eslint-disable no-nested-ternary */
   const urlInstructions = isSection
     ? sectionId
       ? t("texts.section.reingest_url_instructions")
       : t("texts.section.url_instructions")
     : t("texts.ingestion.url_instructions");
-  /* eslint-enable no-nested-ternary */
 
   return (
     <>

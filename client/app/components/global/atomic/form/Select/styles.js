@@ -41,8 +41,8 @@ export const PreIcon = styled(IconComposer)`
 export const Select = styled.select`
   ${unstyledSelect}
   ${utilityPrimary}
-  padding: 11px ${ICON_WIDTH +
-    ICON_PADDING * 1.5}px 13px var(--padding-inline-start, 13px);
+  padding: 11px ${ICON_WIDTH + ICON_PADDING * 1.5}px 13px
+    var(--padding-inline-start, 13px);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

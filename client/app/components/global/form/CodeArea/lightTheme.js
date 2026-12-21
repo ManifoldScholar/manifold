@@ -1,8 +1,7 @@
-/* eslint-disable max-len, no-param-reassign, no-unused-vars */
 window.ace.define(
   "ace/theme/kuroir",
   ["require", "exports", "module", "ace/lib/dom"],
-  (acequire, exports, module) => {
+  (acequire, exports) => {
     exports.isDark = false;
     exports.cssClass = "ace-kuroir";
     exports.cssText = `
@@ -148,4 +147,3 @@ window.ace.define(
     dom.importCssString(exports.cssText, exports.cssClass);
   }
 );
-/* eslint-enable max-len, no-unused-vars */

@@ -17,11 +17,8 @@ function notificationText(notification) {
 }
 
 function Notifications({ scope = "global", style = "header", noDismiss }) {
-  const {
-    notifications,
-    addNotification,
-    removeNotifications
-  } = useNotifications();
+  const { notifications, addNotification, removeNotifications } =
+    useNotifications();
   const notificationListRef = useRef(null);
 
   const filteredNotifications = notifications.filter(n => n.scope === scope);
@@ -78,10 +75,7 @@ function Notifications({ scope = "global", style = "header", noDismiss }) {
     if (fresh.length === 0) return;
 
     fresh.forEach(notification => announcedIds.add(notification.id));
-    const text = fresh
-      .map(notificationText)
-      .filter(Boolean)
-      .join(". ");
+    const text = fresh.map(notificationText).filter(Boolean).join(". ");
     if (!text) return;
 
     pendingTextRef.current = pendingTextRef.current

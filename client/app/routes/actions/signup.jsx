@@ -1,5 +1,4 @@
-import { usersAPI, tokensAPI } from "api";
-import { queryApi } from "api";
+import { usersAPI, tokensAPI, queryApi } from "api";
 import handleActionError from "lib/react-router/helpers/handleActionError";
 
 export async function action({ request, context }) {

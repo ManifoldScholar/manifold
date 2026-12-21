@@ -29,8 +29,8 @@ export default function IngestionHeader({ ingestion, sectionIngest, loading }) {
 
   const { textId, textSectionId } = ingestion.attributes ?? {};
   const entityId = sectionIngest
-    ? textSectionId ?? t("texts.section.ingest_id_placeholder")
-    : textId ?? t("texts.ingestion.id_placeholder");
+    ? (textSectionId ?? t("texts.section.ingest_id_placeholder"))
+    : (textId ?? t("texts.ingestion.id_placeholder"));
 
   const idLabelKey = sectionIngest
     ? "texts.section.ingest_id_label"

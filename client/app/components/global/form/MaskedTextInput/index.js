@@ -19,10 +19,8 @@ const currencyMask = () =>
   });
 
 const hashTagMask = () => raw => {
-  // eslint-disable-next-line
-  const wordChar = /^#?[^\s!@#$%^&*()=+.\/,[{]};:'"?><]+$/;
-  // eslint-disable-next-line
-  const notWordChar = /[\s!@#$%^&*()=+.\/,[{]};:'"?><]+/g;
+  const wordChar = /^#?[^\s!@#$%^&*()=+./,[{]};:'"?><]+$/;
+  const notWordChar = /[\s!@#$%^&*()=+./,[{]};:'"?><]+/g;
   const adjusted = raw.replace(notWordChar, "").replace("_", "");
   const length = adjusted.length;
   let mask = Array(length);

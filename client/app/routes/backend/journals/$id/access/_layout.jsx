@@ -1,6 +1,5 @@
 import { useOutletContext } from "react-router";
-import { permissionsAPI, entitlementsAPI } from "api";
-import { queryApi } from "api";
+import { permissionsAPI, entitlementsAPI, queryApi } from "api";
 import handleActionError from "lib/react-router/helpers/handleActionError";
 import loadList from "lib/react-router/loaders/loadList";
 import OutletWithDrawers from "components/global/router/OutletWithDrawers";

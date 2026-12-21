@@ -8,7 +8,6 @@ import {
   ResponsiveContainer
 } from "recharts";
 
-/* eslint-disable react/prop-types */
 function LoadableChart({
   data,
   chartProps,

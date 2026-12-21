@@ -17,7 +17,8 @@ export const Header = styled.header`
   padding: 0 20px;
   background-color: ${({ $bg }) =>
     $bg ? `var(--dropzone-bg-color)` : `var(--box-medium-bg-color)`};
-  transition: background-color ${defaultTransitionProps},
+  transition:
+    background-color ${defaultTransitionProps},
     border-radius ${defaultTransitionProps};
   border-radius: var(--box-border-radius);
   min-block-size: 52px;

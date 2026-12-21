@@ -23,9 +23,8 @@ export default function SearchResultsList(props) {
   const { context = "frontend", hideParent = false, padding = 3 } = props;
 
   const { t } = useTranslation();
-  const { facets, keyword, setPage } = useSearchQueryContext(
-    "SearchResults.List"
-  );
+  const { facets, keyword, setPage } =
+    useSearchQueryContext("SearchResults.List");
   const { results, resultsMeta } = useSearchResults();
   const pagination = resultsMeta?.pagination;
 

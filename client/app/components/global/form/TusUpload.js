@@ -28,8 +28,7 @@ export function FormTusUpload({
 
   const handleUploadError = useCallback(
     err => {
-      // eslint-disable-next-line no-console
-      console.log(err, "TUS Upload Error");
+      console.error(err, "TUS Upload Error");
       setError(t("errors.upload_failed"));
     },
     [t]

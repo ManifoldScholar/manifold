@@ -1,11 +1,10 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { useRevalidator } from "react-router";
-import { useListFilters } from "hooks";
+import { useListFilters, useApiCallback } from "hooks";
 import { projectCollectionsAPI } from "api";
 import { Toggle } from "components/global/form/Switch/ToggleOnly";
 import { useTranslation } from "react-i18next";
-import { useApiCallback } from "hooks";
 import * as Styled from "./styles";
 
 export default function ProjectCollectionSortBy({ projectCollection }) {

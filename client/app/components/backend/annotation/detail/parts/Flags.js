@@ -39,7 +39,7 @@ export default function FlagsList({
             relationships: { creator }
           } = f;
           return (
-            <Styled.FlagWrapper>
+            <Styled.FlagWrapper key={f.id}>
               <Styled.FlagMeta>
                 <FormattedDate format="MMM dd, yyyy" date={createdAt} />
                 <span>{creator.attributes.fullName}</span>

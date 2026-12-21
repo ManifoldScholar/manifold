@@ -52,9 +52,8 @@ export default function ProjectExports({ loaderData }) {
 
   const deleteExportation = useApiCallback(projectExportationsAPI.destroy);
 
-  const { listRef, rememberRemoval } = useFocusAfterRemoval(
-    projectExportations
-  );
+  const { listRef, rememberRemoval } =
+    useFocusAfterRemoval(projectExportations);
 
   const onDelete = async projectExportation => {
     rememberRemoval(projectExportation.id);

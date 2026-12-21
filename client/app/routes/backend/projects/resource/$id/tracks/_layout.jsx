@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useOutletContext } from "react-router";
+import { useOutletContext, useRevalidator } from "react-router";
 import textTracksAPI from "api/resources/textTracks";
 import EntitiesList, {
   Button,
@@ -7,7 +7,6 @@ import EntitiesList, {
 } from "components/backend/list/EntitiesList";
 import { useApiCallback, useNotifications, useFocusAfterRemoval } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
-import { useRevalidator } from "react-router";
 import PageHeader from "components/backend/layout/PageHeader";
 import OutletWithDrawers from "components/global/router/OutletWithDrawers";
 import Dialog from "components/global/dialog";

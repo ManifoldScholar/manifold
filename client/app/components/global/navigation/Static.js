@@ -80,11 +80,9 @@ export default function NavigationStatic({
 
   const isLibraryDisabled = settings.attributes.general.libraryDisabled;
 
-  const {
-    defaultIdentityProvider,
-    identityProviders
-  } = settings?.attributes?.authentication;
-  const defaultIdpUrl = identityProviders.find(
+  const { defaultIdentityProvider, identityProviders } =
+    settings.attributes.authentication ?? {};
+  const defaultIdpUrl = identityProviders?.find(
     idp => idp.name === defaultIdentityProvider
   )?.url;
 

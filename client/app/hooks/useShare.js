@@ -48,7 +48,6 @@ export default function useShare({
 
   const shareData = { title: appendedTitle, url: finalUrl };
 
-  /* eslint-disable */
   const onShare = async () => {
     try {
       await navigator.share(shareData);
@@ -61,7 +60,6 @@ export default function useShare({
   const onCopy = () => {
     navigator?.clipboard.writeText(url).then(() => setCopied(true));
   };
-  /* eslint-enable */
 
   const shareSupported =
     typeof navigator?.canShare === "function" && navigator.canShare(shareData);
@@ -78,22 +76,21 @@ export default function useShare({
 
   const canRender = !!(shareSupported || clipboardSupported);
 
-  /* eslint-disable no-nested-ternary */
   const icon = shareSupported
     ? shareIcon
     : copied
-    ? "checkmark16"
-    : "RTELink24";
+      ? "checkmark16"
+      : "RTELink24";
   const label = shareSupported
     ? t("actions.share")
     : copied
-    ? t("actions.copied")
-    : t("actions.copy");
+      ? t("actions.copied")
+      : t("actions.copy");
   const srLabel = shareSupported
     ? t("actions.share")
     : copied
-    ? t("actions.copy_link_to", { title })
-    : t("actions.share_title", { title });
+      ? t("actions.copy_link_to", { title })
+      : t("actions.share_title", { title });
 
   return {
     canRender,

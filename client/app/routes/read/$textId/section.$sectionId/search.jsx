@@ -59,7 +59,7 @@ export default function ReaderSearch({ loaderData }) {
     if (!query.scope && textId) {
       setQuery(scopeToPatch("text", scopes));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the scope or text changes
   }, [query.scope, textId]);
 
   const close = () => {

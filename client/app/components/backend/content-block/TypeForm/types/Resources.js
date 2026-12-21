@@ -11,9 +11,10 @@ function ProjectContentTypeFormResources({ project, getModelValue }) {
   const showResources = getModelValue("attributes[showResources]");
   const collections = project.relationships.resourceCollections;
 
-  const fetchResources = useCallback(() => projectsAPI.resources(project.id), [
-    project.id
-  ]);
+  const fetchResources = useCallback(
+    () => projectsAPI.resources(project.id),
+    [project.id]
+  );
 
   return (
     <>

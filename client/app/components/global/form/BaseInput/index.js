@@ -107,7 +107,7 @@ export default function BaseInput({
     <InputComponent
       ref={input => {
         inputRef.current = input;
-        /* eslint-disable-next-line no-param-reassign */
+        /* eslint-disable-next-line no-param-reassign -- shares the input with the color picker's ref */
         if (colorRef) colorRef.current = input;
       }}
       id={id}

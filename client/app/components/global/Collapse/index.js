@@ -38,7 +38,7 @@ function Collapse({ initialVisible, children, stubHeight, label }) {
       height,
       stubHeight
     }),
-    [visible, baseId, height, stubHeight] // eslint-disable-line react-hooks/exhaustive-deps
+    [visible, baseId, height, stubHeight] // eslint-disable-line react-hooks/exhaustive-deps -- toggleVisible only uses a state setter
   );
 
   useEffect(() => {

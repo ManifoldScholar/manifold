@@ -44,12 +44,11 @@ class ContentBlockTocBlockList extends PureComponent {
     let children = null;
 
     if (this.showChildren(node, depth)) {
-      depth++; // eslint-disable-line no-param-reassign
+      const childDepth = depth + 1;
 
       children = (
-        <Styled.List $depth={depth}>
-          {/* eslint-disable-next-line no-shadow */}
-          {node.children.map(node => this.renderNode(node, depth))}
+        <Styled.List $depth={childDepth}>
+          {node.children.map(child => this.renderNode(child, childDepth))}
         </Styled.List>
       );
     }

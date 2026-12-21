@@ -107,8 +107,8 @@ export const ResultsList = styled.ul`
   border-style: solid;
   border-width: 0 1px 1px;
   opacity: 0;
-  transition: opacity var(--transition-duration-fast)
-      var(--transition-timing-function),
+  transition:
+    opacity var(--transition-duration-fast) var(--transition-timing-function),
     visibility var(--transition-duration-fast) var(--transition-timing-function);
   z-index: 100;
 

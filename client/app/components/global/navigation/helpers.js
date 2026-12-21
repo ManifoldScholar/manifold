@@ -32,7 +32,8 @@ export const getAdminModeLabel = ({ currentUser, mode, t }) => {
 
 const FE_ROUTE_MAP = {
   resourceCollectionResource: {
-    regex: /^\/projects\/([A-Za-z0-9-]+)\/resource-collection\/([A-Za-z0-9-]+)\/resource/,
+    regex:
+      /^\/projects\/([A-Za-z0-9-]+)\/resource-collection\/([A-Za-z0-9-]+)\/resource/,
     link: `/backend/projects/resource`
   },
   resourceCollection: {
@@ -178,7 +179,6 @@ const getFrontendPath = (pathname, entities) => {
   )
     return handleRouteWithProjectId(identifier, entities, routeKey);
 
-  /* eslint-disable no-nested-ternary */
   if (!identifier)
     return route.hasList
       ? typeof route.hasList === "string"

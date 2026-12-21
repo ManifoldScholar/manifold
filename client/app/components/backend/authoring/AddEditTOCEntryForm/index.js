@@ -21,12 +21,10 @@ export default function AddEditTOCEntryForm({
 
   const { sectionId, title: label, anchor } = entry?.data ?? {};
 
-  const model = useMemo(() => ({ id: textId, sectionId, label, anchor }), [
-    textId,
-    sectionId,
-    label,
-    anchor
-  ]);
+  const model = useMemo(
+    () => ({ id: textId, sectionId, label, anchor }),
+    [textId, sectionId, label, anchor]
+  );
 
   return (
     <FormContainer.Form

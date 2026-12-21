@@ -35,20 +35,20 @@ export default function ThumbnailMobile({
     variantThumbnailAltText
   } = entity.attributes;
 
-  /* eslint-disable no-nested-ternary */
   const imgProps =
     kind === "image"
       ? { src: attachmentStyles?.smallLandscape, alt: attachmentAltText || "" }
       : variantThumbnailStyles?.smallLandscape
-      ? {
-          src: variantThumbnailStyles.smallLandscape,
-          alt: variantThumbnailAltText || ""
-        }
-      : {
-          src:
-            thumbnailStyles?.smallLandscape ?? attachmentStyles?.smallLandscape,
-          alt: ""
-        };
+        ? {
+            src: variantThumbnailStyles.smallLandscape,
+            alt: variantThumbnailAltText || ""
+          }
+        : {
+            src:
+              thumbnailStyles?.smallLandscape ??
+              attachmentStyles?.smallLandscape,
+            alt: ""
+          };
 
   return active ? (
     <Styled.Wrapper

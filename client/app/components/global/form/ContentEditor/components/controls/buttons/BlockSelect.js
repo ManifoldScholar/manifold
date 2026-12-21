@@ -1,5 +1,5 @@
 import React, { forwardRef } from "react";
-import { useSlate, ReactEditor } from "slate-react";
+import { useSlate } from "slate-react";
 import { useTranslation } from "react-i18next";
 import Tooltip from "components/global/atomic/Tooltip";
 import TooltipContent from "./TooltipContent";

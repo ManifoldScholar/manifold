@@ -20,7 +20,7 @@ export default function useFetch(fetchFn, deps = [], options = {}) {
   const fetchFnRef = useRef(fetchFn);
   fetchFnRef.current = fetchFn;
 
-  /* eslint-disable react-hooks/exhaustive-deps */
+  /* eslint-disable react-hooks/exhaustive-deps -- callers pass the dependencies */
   const triggerFetchData = useCallback(async () => {
     if (controllerRef.current) controllerRef.current.abort();
     const controller = new AbortController();

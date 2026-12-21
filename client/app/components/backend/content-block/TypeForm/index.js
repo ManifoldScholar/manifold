@@ -26,7 +26,7 @@ export default function ProjectContentTypeForm({ contentBlock, project }) {
     Object.keys(defaults).forEach(attr =>
       setValue(brackets2dots(`attributes[${attr}]`), defaults[attr])
     );
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- set the defaults once on mount
 
   if (!contentBlock) return null;
 

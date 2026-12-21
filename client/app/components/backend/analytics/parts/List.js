@@ -5,7 +5,7 @@ import ListItem from "./ListItem";
 function List({ items }) {
   return (
     <ul className="analytics-block__list">
-      {/* eslint-disable react/no-array-index-key */}
+      {/* eslint-disable react/no-array-index-key -- report rows are static and have no unique ID */}
       {items.map((item, index) => (
         <ListItem key={index} {...item} />
       ))}

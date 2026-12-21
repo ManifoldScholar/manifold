@@ -20,10 +20,8 @@ function MembershipActions({ readingGroup }) {
   const membership =
     readingGroup.relationships.currentUserReadingGroupMembership;
 
-  const {
-    onClick: onArchiveClick,
-    confirmation: archiveConfirmation
-  } = useArchiveOrActivateGroup({ membership });
+  const { onClick: onArchiveClick, confirmation: archiveConfirmation } =
+    useArchiveOrActivateGroup({ membership });
 
   const deleteMembership = useApiCallback(readingGroupMembershipsAPI.destroy);
 

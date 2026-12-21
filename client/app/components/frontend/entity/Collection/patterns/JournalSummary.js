@@ -15,8 +15,11 @@ function JournalSummaryEntityCollection({
 }) {
   if (!journal) return null;
 
-  const { title, descriptionFormatted: description, slug } =
-    journal.attributes ?? {};
+  const {
+    title,
+    descriptionFormatted: description,
+    slug
+  } = journal.attributes ?? {};
   const issues = journal.relationships?.recentJournalIssues ?? [];
   const headerLayout = getHeaderLayout(journal);
   const image = getHeroImage(headerLayout, journal);

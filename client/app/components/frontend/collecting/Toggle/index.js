@@ -85,7 +85,7 @@ function CollectingToggle({
   useEffect(() => {
     if (!popoverOpen || !onDialogOpen) return;
     onDialogOpen();
-  }, [popoverOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [popoverOpen]); // eslint-disable-line react-hooks/exhaustive-deps -- call onDialogOpen only on opening
 
   const { currentUser } = useAuthentication();
 
@@ -205,7 +205,7 @@ function CollectingToggle({
     };
     wrapperEl.addEventListener("focusout", handleFocusOut);
     return () => wrapperEl.removeEventListener("focusout", handleFocusOut);
-  }, [wrapperEl, popoverOpen, popoverEl]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [wrapperEl, popoverOpen, popoverEl]); // eslint-disable-line react-hooks/exhaustive-deps -- closePopover depends only on popoverEl
 
   useEffect(() => {
     if (popoverOpen && popoverEl) popoverEl.focus();

@@ -43,7 +43,7 @@ export default function Marker({ annotation }) {
     }
   }, []);
 
-  /* eslint-disable react-hooks/exhaustive-deps */
+  /* eslint-disable react-hooks/exhaustive-deps -- extra dependencies remeasure when the layout changes */
   useEffect(() => {
     if (markerEl) {
       const rect = markerEl.getBoundingClientRect();
@@ -67,12 +67,11 @@ export default function Marker({ annotation }) {
     c => c.id === resourceCollectionId
   );
 
-  /* eslint-disable no-nested-ternary */
   const kind = resource
     ? resource.attributes.kind
     : collection
-    ? "collection"
-    : "file";
+      ? "collection"
+      : "file";
 
   const icon = `resource${capitalize(kind)}64`;
 

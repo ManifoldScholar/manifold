@@ -53,9 +53,8 @@ class ResourceCollectionRow extends PureComponent {
   }
 
   get count() {
-    const {
-      collectionResourcesCount: count
-    } = this.resourceCollection.attributes;
+    const { collectionResourcesCount: count } =
+      this.resourceCollection.attributes;
     return this.props.t("glossary.resource_with_count", { count });
   }
 

@@ -30,7 +30,9 @@ export const Dropzone = styled(BaseDropzone)`
   max-width: var(--Dropzone-max-width, 350px);
   border: 1px solid var(--input-border-color);
   border-radius: var(--box-border-radius);
-  transition: border-color 0.2s, background-color 0.2s;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
 
   .reader & {
     background-color: var(--box-medium-bg-color);

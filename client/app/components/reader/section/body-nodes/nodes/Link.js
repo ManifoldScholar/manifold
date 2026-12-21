@@ -28,10 +28,8 @@ class LinkNode extends Component {
 
     try {
       // will only succeed if this.href is a full URL
-      // eslint-disable-next-line no-unused-vars
-      const url = new URL(this.href);
-      return true;
-    } catch (_) {
+      return Boolean(new URL(this.href));
+    } catch {
       // return false for relative links; otherwise treat malformed URLs as absolute
       return !(this.href.startsWith("/") || this.href.startsWith("#"));
     }

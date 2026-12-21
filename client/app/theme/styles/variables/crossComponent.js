@@ -48,9 +48,11 @@ export const entityFilterForm = {
     if (!Number.isInteger(inputCount) || !Number.isInteger(searchCount))
       return "auto";
     const gapCount = inputCount + searchCount - 1;
-    return `${this.selectMinWidth * inputCount +
+    return `${
+      this.selectMinWidth * inputCount +
       this.searchMinWidth * searchCount +
-      this.gap * gapCount}px`;
+      this.gap * gapCount
+    }px`;
   }
 };
 

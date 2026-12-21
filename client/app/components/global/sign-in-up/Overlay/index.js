@@ -2,7 +2,10 @@ import { useId, forwardRef } from "react";
 import TrapContent from "./Content";
 import * as Styled from "./styles";
 
-const Overlay = forwardRef(function Overlay({ active, onClose, hide }, ref) {
+const Overlay = forwardRef(function SignInUpOverlay(
+  { active, onClose, hide },
+  ref
+) {
   const uid = useId();
 
   return (

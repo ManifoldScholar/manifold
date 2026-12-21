@@ -12,7 +12,11 @@ export default function ResourceSlideshowFetcher({
 }) {
   const [page, setPage] = useState(initialResources ? null : 1);
 
-  const { data, meta: fetchedMeta, loaded } = useFetch(
+  const {
+    data,
+    meta: fetchedMeta,
+    loaded
+  } = useFetch(
     () =>
       resourceCollectionsAPI.collectionResources(
         resourceCollection.id,

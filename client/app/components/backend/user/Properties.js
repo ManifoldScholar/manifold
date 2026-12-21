@@ -30,7 +30,6 @@ export default function UserProperties({ user, fetcher, saveLabel }) {
 
     return (
       <>
-        {/* eslint-disable no-nested-ternary */}
         {attributes?.trusted ? (
           <li>
             <span>{t("records.users.trusted")}</span>

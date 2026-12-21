@@ -18,9 +18,10 @@ export default function CommentProvider({
 
   const [page, setPage] = useState(1);
   const [allComments, setAllComments] = useState([]);
-  const paginationParams = useMemo(() => ({ number: page, size: perPage }), [
-    page
-  ]);
+  const paginationParams = useMemo(
+    () => ({ number: page, size: perPage }),
+    [page]
+  );
 
   const activatedRef = useRef(condition);
   if (condition) activatedRef.current = true;

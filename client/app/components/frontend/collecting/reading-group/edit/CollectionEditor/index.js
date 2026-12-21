@@ -32,7 +32,7 @@ export default function CollectionEditor({
     if (fetcher.data?.errors) {
       notifyUpdateError();
     }
-  }, [fetcher.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [fetcher.data]); // eslint-disable-line react-hooks/exhaustive-deps -- respond once per response
 
   const collection = getEntityCollection(readingGroup);
 

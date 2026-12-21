@@ -32,7 +32,7 @@ export default class FatalErrorClientTrace extends PureComponent {
   }
 
   componentDidMount() {
-    console.error(this.props.trace); // eslint-disable-line no-console
+    console.error(this.props.trace);
   }
 
   static getDerivedStateFromProps(props) {

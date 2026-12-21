@@ -39,9 +39,10 @@ export default function useFormField(name, options = {}) {
   } = options;
   const context = useContext(FormContext);
   const path = useMemo(() => brackets2dots(name), [name]);
-  const readPath = useMemo(() => (readFrom ? brackets2dots(readFrom) : null), [
-    readFrom
-  ]);
+  const readPath = useMemo(
+    () => (readFrom ? brackets2dots(readFrom) : null),
+    [readFrom]
+  );
 
   const value = useMemo(() => {
     if (!context) return undefined;
@@ -75,7 +76,6 @@ export default function useFormField(name, options = {}) {
       const doChange = () => {
         // Mutate event.target.value with transformed value if needed
         if (transformValue) {
-          // eslint-disable-next-line no-param-reassign
           event.target.value = transformedValue;
         }
         set(transformedValue);

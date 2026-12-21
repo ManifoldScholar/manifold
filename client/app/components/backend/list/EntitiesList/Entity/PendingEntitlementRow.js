@@ -22,9 +22,7 @@ export default function PendingEntitlementRow({
 
   const figure = target ? (
     <EntityThumbnail.Project mode="responsive" entity={target} />
-  ) : (
-    undefined
-  );
+  ) : undefined;
 
   const meta = expiresOn && (
     <FormattedDate

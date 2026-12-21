@@ -1,6 +1,5 @@
-import { useOutletContext } from "react-router";
+import { useOutletContext, useRevalidator } from "react-router";
 import { useTranslation } from "react-i18next";
-import { useRevalidator } from "react-router";
 import { readingGroupsAPI } from "api";
 import { getEntityCollection } from "components/frontend/collecting/helpers";
 import loadParallelLists from "lib/react-router/loaders/loadParallelLists";

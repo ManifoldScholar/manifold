@@ -7,12 +7,11 @@ export const maybeHtml = item => {
   const isHtml = typeof item === "object" && has(item, "__html");
   const hasTags = typeof item === "string" && !!item.match(htmlRegex)?.length;
 
-  /* eslint-disable no-nested-ternary */
   return isHtml
     ? { dangerouslySetInnerHTML: { ...item } }
     : hasTags
-    ? { dangerouslySetInnerHTML: { __html: item } }
-    : {};
+      ? { dangerouslySetInnerHTML: { __html: item } }
+      : {};
 };
 
 export const maybeReactNode = item => {

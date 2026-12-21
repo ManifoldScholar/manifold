@@ -5,16 +5,10 @@ import EmptyRow from "./EmptyRow";
 import { useTranslation } from "react-i18next";
 
 function flatten(node, depth) {
-  /* eslint-disable no-param-reassign, func-names */
-  depth++;
-  return node.reduce(function(result, next) {
-    next.depth = depth;
-    result.push(next);
-    if (next.children) {
-      result = result.concat(flatten(next.children, depth));
-    }
-    return result;
-  }, []);
+  return node.flatMap(item => [
+    { ...item, depth: depth + 1 },
+    ...flatten(item.children ?? [], depth + 1)
+  ]);
 }
 
 function TextNodeTable({
@@ -31,7 +25,7 @@ function TextNodeTable({
     <table className="analytics-table">
       <thead className="analytics-table__header">
         <tr>
-          {/* eslint-disable react/no-array-index-key */}
+          {/* eslint-disable react/no-array-index-key -- report rows are static and have no unique ID */}
           {headers.map((header, index) => (
             <th key={index} scope="col">
               {header}
@@ -42,7 +36,7 @@ function TextNodeTable({
       </thead>
       <tbody>
         {!hasRows && <EmptyRow message={t(emptyMessageKey)} />}
-        {/* eslint-disable react/no-array-index-key */}
+        {/* eslint-disable react/no-array-index-key -- report rows are static and have no unique ID */}
         {flattenedRows.map((row, i) => (
           <TextNodeRow
             key={`${i}_${row.id}#${row.anchor}`}

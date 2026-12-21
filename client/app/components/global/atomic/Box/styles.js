@@ -4,12 +4,10 @@ import { containerPaddingInline } from "theme/styles/variables/layout";
 
 export const Container = styled.section`
   ${containerPrototype}
-  padding-inline: var(--Box-padding-inline, ${fluidScale(
-    containerPaddingInline.full,
-    "0px",
-    120,
-    35
-  )});
+  padding-inline: var(
+    --Box-padding-inline,
+    ${fluidScale(containerPaddingInline.full, "0px", 120, 35)}
+  );
   padding-block: var(--Box-padding-block, 0);
 `;
 

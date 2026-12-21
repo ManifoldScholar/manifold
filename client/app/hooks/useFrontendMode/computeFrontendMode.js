@@ -38,7 +38,7 @@ export default function computeFrontendMode({
     isLibrary: !isStandalone,
     isStandalone,
     isProject: !!project,
-    isProjectHomepage: isStandalone ? isProjectHomepage ?? false : false,
+    isProjectHomepage: isStandalone ? (isProjectHomepage ?? false) : false,
     project: project ? buildProjectState(project) : null
   };
 }

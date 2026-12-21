@@ -1,5 +1,4 @@
 import React, { Component } from "react";
-import PropTypes from "prop-types";
 import validatedNode from "../../higher-order/ValidatedNode";
 import H5p from "./H5p";
 import { get } from "lodash-es";
@@ -51,8 +50,11 @@ class IframeNode extends Component {
   // Inline styles to pass through to the iframe. Width and height are omitted
   // because the responsive wrapper controls the frame's dimensions.
   get style() {
-    const { width: widthIgnored, height: heightIgnored, ...filteredStyle } =
-      this.props.attributes.style || {};
+    const {
+      width: widthIgnored,
+      height: heightIgnored,
+      ...filteredStyle
+    } = this.props.attributes.style || {};
     return filteredStyle;
   }
 
@@ -79,7 +81,7 @@ class IframeNode extends Component {
       return <SupportedComponent {...attributes} />;
     }
 
-    /* eslint-disable jsx-a11y/iframe-has-title */
+    /* eslint-disable jsx-a11y/iframe-has-title -- titles come from the ingested text */
     /* We rely on the content to provide the accessibility here */
     return (
       <span style={this.wrapperStyle} className="responsive-iframe">

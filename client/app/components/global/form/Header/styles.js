@@ -26,7 +26,6 @@ export const Header = styled.header`
       padding-block-end: 14px;
     }
   `}
-
 `;
 
 export const HeaderPrimary = styled.header`

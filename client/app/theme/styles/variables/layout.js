@@ -17,10 +17,9 @@ export const containerPaddingInline = {
   responsiveGlobal: "4.5vw",
   min: "15px",
   get fluid() {
-    return `clamp(${this.narrow}, calc(${this.narrow} + ${parseInt(
-      this.full,
-      10
-    ) - parseInt(this.narrow, 10)} * (100vw - 620px) / 404), ${this.full})`;
+    return `clamp(${this.narrow}, calc(${this.narrow} + ${
+      parseInt(this.full, 10) - parseInt(this.narrow, 10)
+    } * (100vw - 620px) / 404), ${this.full})`;
   }
 };
 

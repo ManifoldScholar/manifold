@@ -76,7 +76,8 @@ const selectionMatchesAnnotation = (selectionState, annotation) => {
   return match;
 };
 
-const blockRegex = /^(address|fieldset|li|article|figcaption|main|aside|figure|nav|blockquote|footer|ol|details|form|p|dialog|h1|h2|h3|h4|h5|h6|pre|div|header|section|table|ul|hr|math)$/i;
+const blockRegex =
+  /^(address|fieldset|li|article|figcaption|main|aside|figure|nav|blockquote|footer|ol|details|form|p|dialog|h1|h2|h3|h4|h5|h6|pre|div|header|section|table|ul|hr|math)$/i;
 
 const getClosestBlock = el => {
   if (blockRegex.test(el.nodeName)) return el;

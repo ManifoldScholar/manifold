@@ -1,10 +1,9 @@
 import { useRouteError, isRouteErrorResponse, useLocation } from "react-router";
 import Layout from "components/backend/layout";
-import { useBodyClass } from "hooks";
+import { useBodyClass, useScrollToTop } from "hooks";
 import Footers from "components/global/Footers";
 import FatalError from "components/global/FatalError";
 import formatError from "lib/react-router/helpers/formatError";
-import { useScrollToTop } from "hooks";
 
 const STATUSES = [404, 401, 403, 500];
 

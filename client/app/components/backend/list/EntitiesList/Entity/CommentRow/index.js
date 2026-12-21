@@ -49,7 +49,6 @@ function CommentRow({
       t("records.comments.view_parent")
     );
 
-  /* eslint-disable no-nested-ternary */
   const subjectLink = subjectId
     ? subjectType === "Resource"
       ? `/backend/projects/resource/${subjectId}`
@@ -65,9 +64,7 @@ function CommentRow({
     >
       <Utility.IconComposer icon="delete32" size={26} />
     </button>
-  ) : (
-    undefined
-  );
+  ) : undefined;
 
   return (
     <Styled.Item className="entity-row entity-list__entity scheme-dark">

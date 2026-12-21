@@ -1,7 +1,6 @@
 import { useState, useRef, useCallback } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
-// eslint-disable-next-line import/no-cycle
 import CommentThread from "../Thread";
 import CommentEditor from "../Editor";
 import { useThread } from "../Thread/Context";

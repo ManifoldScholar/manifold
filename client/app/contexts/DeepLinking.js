@@ -43,7 +43,7 @@ function keyFor(item) {
 function storeToken(token) {
   try {
     window.sessionStorage.setItem(STORAGE_KEY, token);
-  } catch (e) {
+  } catch {
     // sessionStorage unavailable (private mode, etc.) — fall back to memory
   }
 }
@@ -51,7 +51,7 @@ function storeToken(token) {
 function readStoredToken() {
   try {
     return window.sessionStorage.getItem(STORAGE_KEY);
-  } catch (e) {
+  } catch {
     return null;
   }
 }
@@ -60,7 +60,7 @@ function clearStoredToken() {
   if (typeof window === "undefined") return;
   try {
     window.sessionStorage.removeItem(STORAGE_KEY);
-  } catch (e) {
+  } catch {
     // sessionStorage unavailable — nothing to clear
   }
 }
@@ -78,7 +78,7 @@ export function DeepLinkingProvider({ children }) {
     }
     const stored = readStoredToken();
     if (stored) setToken(stored);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read the stored token once on mount
   }, []);
 
   const { authToken: appAuthToken } = useAuthentication();
@@ -106,9 +106,10 @@ export function DeepLinkingProvider({ children }) {
     });
   }, []);
 
-  const has = useCallback(item => items.some(i => keyFor(i) === keyFor(item)), [
-    items
-  ]);
+  const has = useCallback(
+    item => items.some(i => keyFor(i) === keyFor(item)),
+    [items]
+  );
 
   // Session validation
   const [status, setStatus] = useState("loading");
@@ -230,12 +231,10 @@ export function useDeepLinking() {
 // Selection-only view, kept so existing consumers need no changes.
 export function useSelection() {
   const { items, add, remove, has } = useDeepLinking();
-  return useMemo(() => ({ items, add, remove, has }), [
-    items,
-    add,
-    remove,
-    has
-  ]);
+  return useMemo(
+    () => ({ items, add, remove, has }),
+    [items, add, remove, has]
+  );
 }
 
 export default DeepLinkingContext;

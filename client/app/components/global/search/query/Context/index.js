@@ -63,16 +63,11 @@ SearchQueryProvider.propTypes = {
 };
 
 export function SearchQueryControlledProvider({ query, setQuery, children }) {
-  const {
-    facetsCleared,
-    setFacets,
-    onSubmit,
-    keyword,
-    setKeyword
-  } = useControlled({
-    query,
-    setQuery
-  });
+  const { facetsCleared, setFacets, onSubmit, keyword, setKeyword } =
+    useControlled({
+      query,
+      setQuery
+    });
   const { scope, facets } = query ?? {};
 
   const value = useMemo(
@@ -135,8 +130,9 @@ export function useSearchQueryContext(componentName) {
   const ctx = useContext(SearchQueryContext);
   if (!ctx) {
     throw new Error(
-      `${componentName ??
-        "Component"} must be rendered inside <Search.Query.Provider> or <Search.Query.ControlledProvider>.`
+      `${
+        componentName ?? "Component"
+      } must be rendered inside <Search.Query.Provider> or <Search.Query.ControlledProvider>.`
     );
   }
   return ctx;

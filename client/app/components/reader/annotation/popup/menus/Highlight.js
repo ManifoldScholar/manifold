@@ -27,7 +27,6 @@ function Highlight({
     }
   }, [copied]);
 
-  /* eslint-disable */
   const onCopyClick = () => {
     if (!activeAnnotation?.attributes?.subject) return;
 
@@ -37,7 +36,6 @@ function Highlight({
         setCopied(true);
       });
   };
-  /* eslint-enable */
 
   return (
     <Menu

@@ -14,9 +14,9 @@ import useReattachStyleTag from "lib/styled-components/useReattachStyleTag";
 import { ErrorBoundary } from "./RootErrorBoundary";
 
 // Middleware and contexts
-// eslint-disable-next-line import/extensions
+
 import { clientIpMiddleware } from "lib/middleware/clientIp.server";
-// eslint-disable-next-line import/extensions
+
 import { bootstrapMiddleware } from "lib/middleware/bootstrap.server";
 import { routerContext, AppContext } from "contexts";
 import NotificationProvider from "contexts/NotificationProvider";

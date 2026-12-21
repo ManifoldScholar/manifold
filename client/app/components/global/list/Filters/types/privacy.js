@@ -1,7 +1,7 @@
 export const privacyFilter = (filters, updateFilters, params, t) => {
   const value = filters.formats?.every(f => f === "highlight")
     ? "highlight"
-    : filters.privacy ?? "";
+    : (filters.privacy ?? "");
   return {
     label: t("filters.labels.by_privacy"),
     value,

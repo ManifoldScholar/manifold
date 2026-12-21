@@ -26,14 +26,8 @@ function ReturnForm({ deepLinkReturnUrl, jwt }) {
 
 export default function Cart({ dialog }) {
   const { t } = useTranslation();
-  const {
-    items,
-    acceptMultiple,
-    submit,
-    submitting,
-    submitError,
-    returnData
-  } = useDeepLinking();
+  const { items, acceptMultiple, submit, submitting, submitError, returnData } =
+    useDeepLinking();
   const count = items.length;
   const prevCountRef = useRef(count);
 

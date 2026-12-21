@@ -19,15 +19,15 @@ export default function Body(props) {
     location.key
   ];
 
-  /* eslint-disable react-hooks/exhaustive-deps */
+  /* eslint-disable react-hooks/exhaustive-deps -- rebuild only when these values change */
   const iterator = useMemo(
     () => new BodyNodes.Helpers.NodeTreeIterator(props),
     [...deps]
   );
-  const elements = useMemo(() => iterator.visit(section.attributes.bodyJSON), [
-    iterator,
-    section.attributes.bodyJSON
-  ]);
+  const elements = useMemo(
+    () => iterator.visit(section.attributes.bodyJSON),
+    [iterator, section.attributes.bodyJSON]
+  );
 
   return (
     <ResourceMarkerContextProvider

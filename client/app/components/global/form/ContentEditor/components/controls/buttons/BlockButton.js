@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
 import { Editor } from "slate";
-import { useSlate, ReactEditor } from "slate-react";
+import { useSlate } from "slate-react";
 import { useTranslation } from "react-i18next";
 import Utility from "components/global/utility";
 import Tooltip from "components/global/atomic/Tooltip";

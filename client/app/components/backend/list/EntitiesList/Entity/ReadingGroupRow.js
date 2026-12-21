@@ -80,9 +80,7 @@ function ReadingGroupRow({
     >
       <Utility.IconComposer icon="delete32" size={26} />
     </button>
-  ) : (
-    undefined
-  );
+  ) : undefined;
 
   return <EntityRow utility={utility} {...props} {...additionalProps} />;
 }

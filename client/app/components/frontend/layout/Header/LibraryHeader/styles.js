@@ -29,6 +29,7 @@ export const Border = styled.div`
   visibility: hidden;
   border-bottom: 1px solid var(--color-base-neutral40);
   opacity: 0;
-  transition: opacity ${defaultTransitionProps},
+  transition:
+    opacity ${defaultTransitionProps},
     visibility ${defaultTransitionProps};
 `;

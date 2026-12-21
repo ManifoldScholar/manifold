@@ -105,8 +105,7 @@ export default function DialogWrapper({
       }}
     >
       <div className="dialog-wrapper">
-        {/* The <div> element's role is declared dynamically, confusing jsx-a11y */}
-        {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
+        {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events -- Escape also closes the dialog */}
         <div
           className="dialog-overlay"
           onClick={handleOverlayClick}

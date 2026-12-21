@@ -5,7 +5,6 @@ import { useAuthentication, useLogout, useSettings } from "hooks";
 import { useSignInUpOverlay } from "components/global/sign-in-up/Overlay/context";
 import Link from "./Link";
 
-/* eslint-disable jsx-a11y/anchor-is-valid */
 export default function UserLinks({ backendButton, closeNavigation }) {
   const { t } = useTranslation();
   const authentication = useAuthentication();
@@ -141,7 +140,6 @@ export default function UserLinks({ backendButton, closeNavigation }) {
     </ul>
   );
 }
-/* eslint-enable jsx-a11y/anchor-is-valid */
 
 UserLinks.displayName = "Navigation.Mobile.UserLinks";
 

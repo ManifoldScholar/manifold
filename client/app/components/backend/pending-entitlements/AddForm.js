@@ -6,12 +6,8 @@ import { useEntitlementSubjectTypeahead } from "hooks";
 
 export default function AddEntitlementForm({ fetcher }) {
   const { t } = useTranslation();
-  const {
-    options,
-    updateOptions,
-    optionToLabel,
-    optionToValue
-  } = useEntitlementSubjectTypeahead();
+  const { options, updateOptions, optionToLabel, optionToValue } =
+    useEntitlementSubjectTypeahead();
 
   const formatData = data => {
     const { expiresOn, ...rest } = data.attributes;

@@ -13,9 +13,7 @@ const OTHER_COLOR_VARS = {
 };
 
 function lighten(hexValue) {
-  return colorHelper(hexValue)
-    .lighten(5)
-    .toHexString();
+  return colorHelper(hexValue).lighten(5).toHexString();
 }
 
 export default function useColorScheme() {

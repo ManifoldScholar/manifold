@@ -85,7 +85,7 @@ export default class UserAvatarUpload extends Component {
 
   previewUrl = () => {
     const preview = this.currentPreview();
-    return typeof preview === "string" ? preview : preview?.data ?? "";
+    return typeof preview === "string" ? preview : (preview?.data ?? "");
   };
 
   render() {

@@ -1,6 +1,5 @@
-import { Navigate } from "react-router";
+import { Navigate, useOutletContext } from "react-router";
 import { useTranslation } from "react-i18next";
-import { useOutletContext } from "react-router";
 import { projectsAPI } from "api";
 import { RegisterBreadcrumbs } from "components/global/atomic/Breadcrumbs";
 import EntityCollection from "components/frontend/entity/Collection";

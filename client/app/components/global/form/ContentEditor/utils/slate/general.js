@@ -1,5 +1,4 @@
 import { Transforms } from "slate";
-import { ReactEditor } from "slate-react";
 
 export const clearSlate = editor => {
   const count = Array(editor.children.length).keys();

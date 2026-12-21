@@ -127,12 +127,11 @@ export const getAnnotationStyles = (
         }
       : {};
 
-  /* eslint-disable-next-line no-nested-ternary */
   const tag = interactiveAttributes.href
     ? "a"
     : removableHighlightId && removableHighlightId !== "selection"
-    ? "button"
-    : null;
+      ? "button"
+      : null;
 
   return {
     classes,

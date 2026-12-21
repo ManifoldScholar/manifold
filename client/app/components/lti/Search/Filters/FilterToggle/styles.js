@@ -1,5 +1,4 @@
-import styled from "styled-components";
-import { css } from "styled-components";
+import styled, { css } from "styled-components";
 import { utilityPrimary, defaultTransitionProps } from "theme/styles/mixins";
 
 export const Circle = styled.div`
@@ -30,7 +29,8 @@ const pillBase = css`
   gap: 8px;
   width: max-content;
   cursor: pointer;
-  transition: color ${defaultTransitionProps},
+  transition:
+    color ${defaultTransitionProps},
     background-color ${defaultTransitionProps},
     border-color ${defaultTransitionProps};
 `;

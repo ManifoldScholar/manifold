@@ -14,12 +14,11 @@ export default function StaticMarker({ annotation }) {
     c => c.id === resourceCollectionId
   );
 
-  /* eslint-disable no-nested-ternary */
   const kind = resource
     ? resource.attributes.kind
     : collection
-    ? "collection"
-    : "file";
+      ? "collection"
+      : "file";
 
   return (
     <Styled.Marker as="span" $static>

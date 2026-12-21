@@ -1,7 +1,6 @@
 import { redirect, useOutletContext, useFetcher } from "react-router";
-import { sectionsAPI } from "api";
+import { sectionsAPI, queryApi } from "api";
 import loadEntity from "lib/react-router/loaders/loadEntity";
-import { queryApi } from "api";
 import handleActionError from "lib/react-router/helpers/handleActionError";
 import EditSectionForm from "components/backend/authoring/EditSectionForm";
 

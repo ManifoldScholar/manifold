@@ -69,7 +69,6 @@ export default function useFetchIngestionMessages(id, setLog) {
           }
         }
       } catch (error) {
-        /* eslint-disable-next-line no-console */
         console.debug(error);
       }
     }, 3000);
@@ -94,7 +93,6 @@ export default function useFetchIngestionMessages(id, setLog) {
           data.forEach(m => processMessage(m.attributes));
         }
       } catch (error) {
-        /* eslint-disable-next-line no-console */
         console.debug(error);
       }
     }, 1000);
@@ -104,7 +102,7 @@ export default function useFetchIngestionMessages(id, setLog) {
     return () => {
       endPolling();
     };
-    /* eslint-disable-next-line react-hooks/exhaustive-deps */
+    /* eslint-disable-next-line react-hooks/exhaustive-deps -- stop polling only on unmount */
   }, []);
 
   return { startPolling, loading };

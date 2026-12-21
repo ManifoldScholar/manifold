@@ -56,7 +56,6 @@ export default function SignInUpInterface({
     }
   }, [authenticated, hideOverlay, view, showLogout, willRedirect, isLinking]);
 
-  /* eslint-disable no-nested-ternary */
   const viewProps = {
     handleViewChange: updateView,
     redirectToHomeOnSignup: defaultView === "terms",
@@ -66,8 +65,8 @@ export default function SignInUpInterface({
       view === "update"
         ? "existing"
         : view === "create-update"
-        ? "new"
-        : undefined
+          ? "new"
+          : undefined
   };
 
   const View = VIEW_COMPONENT[view];

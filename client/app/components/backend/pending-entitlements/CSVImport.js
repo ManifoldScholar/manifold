@@ -19,7 +19,7 @@ export default function CSVImportForm({ fetcher }) {
         scope: "drawer"
       });
     }
-  }, [fetcher.data]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [fetcher.data]); // eslint-disable-line react-hooks/exhaustive-deps -- respond once per response
 
   return (
     <FormContainer.Form

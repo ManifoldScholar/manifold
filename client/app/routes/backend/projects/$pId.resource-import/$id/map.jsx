@@ -48,7 +48,7 @@ export default function ResourceImportMap() {
         replace: true
       });
     }
-  }, [resourceImport.attributes.state]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [resourceImport.attributes.state]); // eslint-disable-line react-hooks/exhaustive-deps -- only when the import's state changes
 
   const backLinkUrl = `/backend/projects/${pId}/resource-import/${id}`;
 

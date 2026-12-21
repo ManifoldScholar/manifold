@@ -10,7 +10,6 @@ export const parseQueryFromUrl = search => {
   const query = {
     keyword: params.keyword || "",
     scope: params.scope || null,
-    /* eslint-disable no-nested-ternary */
     facets: params.facets
       ? Array.isArray(params.facets)
         ? params.facets

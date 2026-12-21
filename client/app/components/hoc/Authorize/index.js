@@ -88,8 +88,7 @@ export default function Authorize(props) {
     failureNotificationParam => {
       let error = {
         heading: "Access Denied.",
-        body:
-          "Please login to proceed. After logging in, you will be automatically redirected.",
+        body: "Please login to proceed. After logging in, you will be automatically redirected.",
         level: 2,
         scope: "authentication"
       };

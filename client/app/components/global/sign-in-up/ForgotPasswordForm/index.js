@@ -15,10 +15,10 @@ export default function ForgotPasswordForm({ handleViewChange, hideOverlay }) {
   const { addNotification } = useNotifications();
   const submittedEmailRef = useRef("");
   // The form session reopens when the model identity changes, so memoize it.
-  const model = useMemo(() => (isLinking ? { email: linkEmail } : undefined), [
-    isLinking,
-    linkEmail
-  ]);
+  const model = useMemo(
+    () => (isLinking ? { email: linkEmail } : undefined),
+    [isLinking, linkEmail]
+  );
 
   const formatData = useCallback(
     data => {

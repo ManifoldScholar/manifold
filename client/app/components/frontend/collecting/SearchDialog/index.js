@@ -16,6 +16,7 @@ function CollectingSearchDialog({ heading, onClose }) {
           <Trans
             i18nKey="modals.collecting_search"
             components={[
+              // eslint-disable-next-line jsx-a11y/heading-has-content -- Trans supplies the content
               <h2 id={`${baseId}-label`} className="search-dialog__heading" />,
               <p className="search-dialog__subheading" />,
               <p

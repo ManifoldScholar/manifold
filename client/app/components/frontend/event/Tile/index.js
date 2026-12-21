@@ -32,9 +32,7 @@ export default function EventTile({
 
   return (
     <TileTag className={className}>
-      {/* eslint-disable jsx-a11y/no-static-element-interactions,jsx-a11y/no-noninteractive-tabindex */}
       <Styled.Tile $linked={hasLink}>
-        {/* eslint-enable jsx-a11y/no-static-element-interactions,jsx-a11y/no-noninteractive-tabindex */}
         <Styled.Inner>
           {icon && <Styled.Icon icon={icon} size={48} />}
           {header && <Styled.Header>{header}</Styled.Header>}

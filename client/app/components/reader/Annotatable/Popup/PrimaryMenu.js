@@ -20,18 +20,13 @@ function PrimaryMenu({
     setAnnotatingReadingGroup
   } = useReadingGroups();
 
-  const {
-    menus,
-    activeMenu,
-    lastActiveMenu,
-    setActiveMenu,
-    handleKeyDown
-  } = useAnnotationMenu({
-    menuArray: ["main", "share", "readingGroup"],
-    defaultMenu: "main",
-    visible,
-    clearSelection
-  });
+  const { menus, activeMenu, lastActiveMenu, setActiveMenu, handleKeyDown } =
+    useAnnotationMenu({
+      menuArray: ["main", "share", "readingGroup"],
+      defaultMenu: "main",
+      visible,
+      clearSelection
+    });
 
   function handleReadingGroupSelect(id) {
     if (id === currentAnnotatingReadingGroup) return;

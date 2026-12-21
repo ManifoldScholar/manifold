@@ -50,7 +50,6 @@ export default function OutletWithDrawers({
             ? drawer.context === currentDrawer
             : !!currentDrawer;
         const open = drawerCondition && match;
-        /* eslint-disable no-nested-ternary */
         const renderOutlet = drawerCondition
           ? currentDrawer
             ? open

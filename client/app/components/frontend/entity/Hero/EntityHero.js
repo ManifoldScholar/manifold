@@ -40,14 +40,12 @@ export default function EntityHero({
     }
   }, [isStandalone]);
 
-  /* eslint-disable no-nested-ternary */
   const WrapperComponent =
     theme === "journal"
       ? Styled.JournalWrapper
       : theme === "issue"
-      ? Styled.IssueWrapper
-      : Styled.Wrapper;
-  /* eslint-enable no-nested-ternary */
+        ? Styled.IssueWrapper
+        : Styled.Wrapper;
 
   return (
     <WrapperComponent
