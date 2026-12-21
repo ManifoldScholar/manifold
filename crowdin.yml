@@ -1,0 +1,3 @@
+files:
+  - source: /client/src/config/app/locale/en-US/json/**/*.json
+    translation: /client/src/config/app/locale/%locale%/json/**/%original_file_name%
