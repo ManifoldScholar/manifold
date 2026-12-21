@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import withConfirmation from "components/hoc/withConfirmation";
 import * as Styled from "./styles";

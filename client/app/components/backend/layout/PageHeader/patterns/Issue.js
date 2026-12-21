@@ -1,4 +1,3 @@
-import React from "react";
 import Journal from "./Journal";
 import ChildSelector from "../utility/ChildSelector";
 import { useLocation, NavLink } from "react-router";

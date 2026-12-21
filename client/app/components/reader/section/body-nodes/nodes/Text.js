@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import PropTypes from "prop-types";
 import { isEmpty, union, values } from "lodash-es";
 import ResourceAnnotationFactory from "components/reader/resource-annotation";

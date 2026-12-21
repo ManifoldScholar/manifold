@@ -1,4 +1,4 @@
-import React, { PureComponent } from "react";
+import { PureComponent } from "react";
 import { Trans } from "react-i18next";
 import PropTypes from "prop-types";
 import { Prompt } from "../Base/styles";

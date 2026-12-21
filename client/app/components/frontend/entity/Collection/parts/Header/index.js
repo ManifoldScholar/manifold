@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import Collecting from "components/frontend/collecting";
 import { containerWidth } from "theme/styles/variables/layout";

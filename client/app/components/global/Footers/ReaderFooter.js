@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import FooterParts from "./Parts";
 import { withTranslation } from "react-i18next";
 import * as Styled from "./styles";

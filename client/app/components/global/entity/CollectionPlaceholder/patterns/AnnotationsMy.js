@@ -1,4 +1,3 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
 import { Actions, Body, Title, Wrapper } from "../parts";
 

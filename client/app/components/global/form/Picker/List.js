@@ -1,4 +1,4 @@
-import React, { PureComponent } from "react";
+import { PureComponent } from "react";
 import List, * as EntitiesList from "components/backend/list/EntitiesList";
 import Utility from "components/global/utility";
 import { has, isFunction } from "lodash-es";

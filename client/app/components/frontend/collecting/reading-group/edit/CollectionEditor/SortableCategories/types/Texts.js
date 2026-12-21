@@ -1,4 +1,3 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
 import TypeHeader from "../parts/TypeHeader";
 import SortableCollectables from "../../SortableCollectables";

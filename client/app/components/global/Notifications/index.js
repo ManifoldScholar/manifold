@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback, useState } from "react";
+import { useEffect, useRef, useCallback, useState } from "react";
 import PropTypes from "prop-types";
 import Notification from "./Notification";
 import classNames from "classnames";

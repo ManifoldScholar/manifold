@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router";
 import { Trans } from "react-i18next";
 import { has } from "lodash-es";

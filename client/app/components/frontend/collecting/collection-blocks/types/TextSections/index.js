@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import Template from "../../Template";
 import TOC from "components/frontend/toc";

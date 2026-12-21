@@ -1,4 +1,3 @@
-import React from "react";
 import DisclosureNavigationMenu from "components/global/atomic/DisclosureNavigationMenu";
 import MenuBody from "./MenuBody";
 import Button from "./Button";

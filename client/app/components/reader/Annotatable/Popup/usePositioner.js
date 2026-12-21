@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { throttle } from "lodash-es";
 
 function combineBoundingRects(firstEl, secondEl) {

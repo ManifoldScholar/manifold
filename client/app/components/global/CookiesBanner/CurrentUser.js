@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { Link } from "react-router";
 import { useAuthentication, useSettings, useApiCallback } from "hooks";
 import { meAPI } from "api";

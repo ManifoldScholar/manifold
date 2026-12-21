@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import classNames from "classnames";
 import { useTranslation } from "react-i18next";
 import { usersAPI } from "api";

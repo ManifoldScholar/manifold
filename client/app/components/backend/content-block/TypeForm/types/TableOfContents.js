@@ -1,4 +1,4 @@
-import React, { PureComponent } from "react";
+import { PureComponent } from "react";
 import Form from "components/global/form";
 import PropTypes from "prop-types";
 import { withTranslation } from "react-i18next";

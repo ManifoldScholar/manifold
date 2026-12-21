@@ -1,4 +1,4 @@
-import React, { PureComponent } from "react";
+import { PureComponent } from "react";
 import * as Styled from "./styles";
 
 export default class Copyright extends PureComponent {

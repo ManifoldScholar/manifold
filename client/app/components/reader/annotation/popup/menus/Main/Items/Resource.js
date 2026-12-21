@@ -1,4 +1,3 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
 import PropTypes from "prop-types";
 import MenuItem from "components/reader/annotation/popup/parts/MenuItem";

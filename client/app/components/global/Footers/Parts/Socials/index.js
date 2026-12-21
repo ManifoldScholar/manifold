@@ -1,4 +1,3 @@
-import React from "react";
 import * as Styled from "../Navigation/styles";
 
 export default function FooterPartsSocials({ links }) {

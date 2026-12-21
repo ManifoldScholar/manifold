@@ -1,4 +1,3 @@
-import * as React from "react";
 import { createPortal } from "react-dom";
 import * as Styled from "./styles";
 import { MD_TITLE_REGEX } from "../../helpers/constants";

@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import PropTypes from "prop-types";
 import selectionHelpers from "../helpers/selectionHelpers";
 import { isMathMLNode } from "../helpers/mathHelpers";

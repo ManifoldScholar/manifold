@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import Block from "../Block";
 import Figure from "../parts/Figure";

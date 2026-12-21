@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import { isEqual } from "lodash-es";
 import useSortableCategories from "./useSortableCategories";

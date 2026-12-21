@@ -1,4 +1,4 @@
-import React, { PureComponent } from "react";
+import { PureComponent } from "react";
 import PropTypes from "prop-types";
 import Layout from "components/backend/layout";
 import resolver from "./helpers/resolver";

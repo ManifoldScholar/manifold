@@ -1,4 +1,3 @@
-import React from "react";
 import Skeleton from "components/frontend/collecting/ContentSkeleton";
 import { useTranslation } from "react-i18next";
 import * as Styled from "components/global/atomic/EntityThumbnail/styles";

@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import IconComposer from "components/global/utility/IconComposer";
 

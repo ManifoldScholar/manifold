@@ -1,4 +1,3 @@
-import * as React from "react";
 import Content from "./Content";
 import Preview from "./Preview";
 import Empty from "./Empty";

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo, useEffect } from "react";
+import { useState, useRef, useMemo, useEffect } from "react";
 import PropTypes from "prop-types";
 import Form from "components/global/form";
 import ContentEditor from "components/global/form/ContentEditor";

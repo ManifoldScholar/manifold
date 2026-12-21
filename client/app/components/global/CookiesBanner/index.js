@@ -1,4 +1,3 @@
-import React from "react";
 import { useSettings, useAuthentication } from "hooks";
 import CurrentUserBanner from "./CurrentUser";
 import AnonymousUserBanner from "./AnonymousUser";

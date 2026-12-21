@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import TextNodeRow from "./TextNodeRow";
 import EmptyRow from "./EmptyRow";

@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import { forwardRef } from "react";
 import PropTypes from "prop-types";
 import { useAuthentication } from "hooks";
 import { useSignInUpOverlay } from "components/global/sign-in-up/Overlay/context";

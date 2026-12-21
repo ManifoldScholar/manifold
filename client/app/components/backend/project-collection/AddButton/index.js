@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import PropTypes from "prop-types";
 import { startsWith } from "lodash-es";
 import { withTranslation } from "react-i18next";

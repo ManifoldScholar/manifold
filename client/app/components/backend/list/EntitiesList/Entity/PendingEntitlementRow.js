@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import EntityThumbnail from "components/global/entity-thumbnail";
 import Utility from "components/global/utility";

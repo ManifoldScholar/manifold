@@ -1,4 +1,3 @@
-import React from "react";
 import IssueCount from "../IssueCount";
 import { useTranslation } from "react-i18next";
 import Utility from "components/global/utility";

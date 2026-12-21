@@ -1,4 +1,3 @@
-import * as React from "react";
 import { createPortal } from "react-dom";
 import { getCollectableIcon } from "./helpers";
 import { Title } from "../parts";

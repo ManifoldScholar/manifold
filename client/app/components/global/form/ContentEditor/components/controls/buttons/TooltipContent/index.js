@@ -1,4 +1,4 @@
-import React, { Fragment } from "react";
+import { Fragment } from "react";
 import * as Styled from "./styles";
 
 export default function TooltipContent({ label, description, hotkeys = [] }) {

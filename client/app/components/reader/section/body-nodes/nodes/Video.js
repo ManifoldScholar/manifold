@@ -1,4 +1,3 @@
-import React from "react";
 import validatedNode from "../higher-order/ValidatedNode";
 
 function Video({ attributes, children }) {

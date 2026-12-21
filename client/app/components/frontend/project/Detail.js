@@ -1,4 +1,3 @@
-import React from "react";
 import PropTypes from "prop-types";
 import EntityHero from "components/frontend/entity/Hero";
 import EntityCollection from "components/frontend/entity/Collection/EntityCollection";

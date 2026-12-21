@@ -1,4 +1,3 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
 import Body from "../Confirm/ConfirmModalBody";
 import { passwordsAPI } from "api";

@@ -1,4 +1,3 @@
-import React from "react";
 import { useLocation } from "react-router";
 import Project from "./Project";
 import Utility from "../utility";

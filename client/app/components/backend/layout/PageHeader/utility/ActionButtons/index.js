@@ -1,4 +1,3 @@
-import React from "react";
 import Button from "./Button";
 
 export default function ActionButtons({ actions, entity, iconSize }) {

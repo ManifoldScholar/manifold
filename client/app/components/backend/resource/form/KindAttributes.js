@@ -1,4 +1,4 @@
-import React, { PureComponent } from "react";
+import { PureComponent } from "react";
 import { FormContext } from "contexts";
 import Kind from "./kind";
 

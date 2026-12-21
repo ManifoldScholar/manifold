@@ -1,4 +1,3 @@
-import React from "react";
 import Image from "./Image";
 import Void from "./Void";
 import HtmlLabel from "./HtmlLabel";

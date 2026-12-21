@@ -1,4 +1,4 @@
-import React, { PureComponent } from "react";
+import { PureComponent } from "react";
 import PropTypes from "prop-types";
 import SectionLabel from "components/global/form/SectionLabel";
 import * as Styled from "./styles";

@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, PureComponent, createElement } from "react";
+import { lazy, Suspense, PureComponent, createElement } from "react";
 import PropTypes from "prop-types";
 import he from "he";
 import { nl2br } from "utils/string";

@@ -85,8 +85,7 @@ const coreRules = {
       args: "after-used",
       argsIgnorePattern: "^_|[iI]gnored",
       ignoreRestSiblings: true,
-      // JSX no longer needs React in scope, but most files still import it.
-      varsIgnorePattern: "^(_.*|React)$"
+      varsIgnorePattern: "^_"
     }
   ],
   "no-use-before-define": "error",
