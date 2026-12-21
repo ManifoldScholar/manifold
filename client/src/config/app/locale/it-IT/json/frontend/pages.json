@@ -1,43 +1,43 @@
 {
   "pages": {
-    "events": "Events",
-    "events_all": "All Activity",
-    "journals": "Journals",
-    "issues": "Journal Issues",
-    "issues_all": "All Journal Issues",
-    "projects": "Projects",
-    "projects_all": "All Projects",
-    "project_collections": "Project Collections",
-    "project_collections_all": "All Project Collections",
-    "resource_collections_all": "All Project Resource Collections",
-    "resources_all": "All Project Resources",
-    "my_notes": "My Notes + Comments",
-    "my_notes_truncated": "My Notes",
-    "my_starred": "My Starred",
-    "my_groups": "My Reading Groups",
-    "public_groups": "Public Reading Groups",
+    "events": "",
+    "events_all": "",
+    "journals": "",
+    "issues": "",
+    "issues_all": "",
+    "projects": "",
+    "projects_all": "",
+    "project_collections": "",
+    "project_collections_all": "",
+    "resource_collections_all": "",
+    "resources_all": "",
+    "my_notes": "",
+    "my_notes_truncated": "",
+    "my_starred": "",
+    "my_groups": "",
+    "public_groups": "",
     "reading_group": {
-      "homepage_edit_header": "Edit Home Page",
-      "homepage_edit_instructions": "Organize and edit the contents of your Reading Group’s home page. Search for new content to add. Create your own categories or markdown blocks. Move content between categories and within content types by dragging with the handle.",
-      "search_title": "Search + add content:",
-      "search_instructions": "Search for and star the content you want to add to the home page.",
-      "search_button_label": "$t(actions.add) $t(common.content)"
+      "homepage_edit_header": "",
+      "homepage_edit_instructions": "",
+      "search_title": "",
+      "search_instructions": "",
+      "search_button_label": ""
     },
     "data_use": {
-      "header": "What data does Manifold store about me?",
-      "internal_analytics": "Internal Analytics",
-      "annotations": "Annotations and Comments",
-      "reading_groups": "Reading Groups"
+      "header": "",
+      "internal_analytics": "",
+      "annotations": "",
+      "reading_groups": ""
     },
     "subheaders": {
-      "journal_info": "Journal info",
-      "full_description": "Full description",
-      "tags_list": "Tags list",
-      "variants": "Downloadable variants",
-      "resource_slideshow": "Resource slideshow",
-      "resource_list": "Resources",
-      "group_details": "Group details",
-      "group_summary": "Group summary"
+      "journal_info": "",
+      "full_description": "",
+      "tags_list": "",
+      "variants": "",
+      "resource_slideshow": "",
+      "resource_list": "",
+      "group_details": "",
+      "group_summary": ""
     }
   }
 }
