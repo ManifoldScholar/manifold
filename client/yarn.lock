@@ -9589,9 +9589,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mammoth@npm:^1.11.0":
-  version: 1.12.0
-  resolution: "mammoth@npm:1.12.0"
+"mammoth@npm:^1.12.3":
+  version: 1.12.3
+  resolution: "mammoth@npm:1.12.3"
   dependencies:
     "@xmldom/xmldom": "npm:^0.8.6"
     argparse: "npm:~1.0.3"
@@ -9605,7 +9605,7 @@ __metadata:
     xmlbuilder: "npm:^10.0.0"
   bin:
     mammoth: bin/mammoth
-  checksum: 10c0/166af9c2b277ac3c509081c03db164e0eb7942d432e9c14299c1e7b4d73c57337f2fb4c4a1dd193ba093954a40ef6fbaa30f6ead95613963e385a19af454f1f6
+  checksum: 10c0/22e6f58d238e78e389067fcd55ae0c9a025551183bd698ae2ad5d22ce30073bb5fbc0c1d6740b82238b744dc47b62daa07b0cae8395a16f0d25af100b184e7e5
   languageName: node
   linkType: hard
 
@@ -9677,7 +9677,7 @@ __metadata:
     js-cookie: "npm:^3.0.7"
     lint-staged: "npm:^16.1.2"
     lodash: "npm:^4.18.0"
-    mammoth: "npm:^1.11.0"
+    mammoth: "npm:^1.12.3"
     mini-css-extract-plugin: "npm:^2.9.2"
     minimist: "npm:^1.2.8"
     mkdirp: "npm:^3.0.1"
