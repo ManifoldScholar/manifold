@@ -1,0 +1,108 @@
+{
+  "layout": {
+    "add_block": "",
+    "delete_block": "",
+    "edit_block": "",
+    "hide_block": "",
+    "show_block": "",
+    "authorized": "",
+    "unauthorized": "",
+    "markdown_block_title": "",
+    "recent_activity_block_title": "",
+    "metadata_block_title": "",
+    "table_of_contents_block_title": "",
+    "resources_block_title": "",
+    "resources_block_resources_subtitle": "",
+    "texts_block_title": "",
+    "blocks": "",
+    "layout": "",
+    "normal": "",
+    "shaded": "",
+    "customize_blocks_message": "",
+    "left_side": "",
+    "right_side": "",
+    "buttons": "",
+    "links": "",
+    "description_and_images": "",
+    "description_and_images_description": "",
+    "hero_block": "",
+    "hero_block_instructions": "",
+    "calls_to_action": "",
+    "calls_to_action_description": "",
+    "visibility_options": {
+      "always": "",
+      "authorized": "",
+      "unauthorized": ""
+    }
+  },
+  "hero": {
+    "dark_mode": "",
+    "description_placeholder": "",
+    "description_instructions": "",
+    "image_label": "",
+    "image_alt_label": "",
+    "image_instructions": "",
+    "layout": "",
+    "square_inset": "",
+    "wide_inset": "",
+    "full_bleed": "",
+    "background_color": "",
+    "background_color_instructions": "",
+    "image_credits": "",
+    "image_credits_placeholder": "",
+    "image_credits_instructions": "",
+    "cover_image": "",
+    "cover_image_alt_label": "",
+    "cover_image_instructions": "",
+    "hashtag": "",
+    "hashtag_placeholder": ""
+  },
+  "call_to_action": {
+    "edit_drawer_title": "",
+    "create_drawer_title": "",
+    "text_select_placeholder": "",
+    "input_labels": {
+      "title": "",
+      "type": "",
+      "visibility": "",
+      "text": "",
+      "url": "",
+      "download": "",
+      "save": ""
+    }
+  },
+  "content_blocks": {
+    "texts": {
+      "show_author_names": "",
+      "show_descriptions": "",
+      "show_subtitles": "",
+      "show_cover_images": "",
+      "show_dates": "",
+      "show_category_labels": "",
+      "show_uncategorized_texts": "",
+      "add_text_category": "",
+      "include_texts_in_category": ""
+    },
+    "resources": {
+      "default_title_message": "",
+      "collections_switch": "",
+      "collections_switch_info": "",
+      "select_collection_placeholder": "",
+      "select_collection": "",
+      "resources_switch": "",
+      "resources_switch_info": "",
+      "select_resource_placeholder": "",
+      "select_resources": "",
+      "select_resources_info": ""
+    },
+    "markdown": {
+      "body": "",
+      "style": ""
+    },
+    "toc": {
+      "depth": "",
+      "select_text": "",
+      "show_text_title": ""
+    }
+  }
+}
