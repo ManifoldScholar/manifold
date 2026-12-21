@@ -37,6 +37,45 @@ jobs:
         working-directory: "./client"
         run: pnpm knip
 
+  client-tests:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: "Checkout code"
+        uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+
+      - name: "Run client tests"
+        working-directory: "./client"
+        run: pnpm test
+
+  client-e2e:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: "Checkout code"
+        uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+
+      - name: "Install browser"
+        working-directory: "./client"
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: "Run browser tests"
+        run: client/bin/e2e
+
+      - name: "Keep report"
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-report
+          path: client/playwright-report
+
   client-build:
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest

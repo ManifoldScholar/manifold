@@ -4,6 +4,7 @@ import { defineConfig, loadEnv, transformWithEsbuild } from "vite";
 import path from "path";
 import fs from "node:fs/promises";
 import { fileURLToPath } from "url";
+import aliases from "./aliases.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -93,17 +94,7 @@ export default defineConfig(({ command, mode }) => {
       })
     ],
     resolve: {
-      alias: {
-        app: path.resolve(__dirname, "app"),
-        lib: path.resolve(__dirname, "app/lib"),
-        contexts: path.resolve(__dirname, "app/contexts"),
-        components: path.resolve(__dirname, "app/components"),
-        helpers: path.resolve(__dirname, "app/lib/helpers"),
-        hooks: path.resolve(__dirname, "app/hooks"),
-        api: path.resolve(__dirname, "app/lib/api"),
-        utils: path.resolve(__dirname, "app/lib/utils"),
-        theme: path.resolve(__dirname, "app/theme")
-      }
+      alias: aliases
     },
     optimizeDeps: {
       include: [

@@ -6,3 +6,6 @@ tmp
 .env*.local
 *.log
 .eslintcache
+e2e
+playwright-report
+test-results

@@ -1,4 +1,3 @@
-import path from "node:path";
 import { fixupPluginRules } from "@eslint/compat";
 import js from "@eslint/js";
 import prettier from "eslint-config-prettier/flat";
@@ -8,21 +7,12 @@ import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
+import aliases from "./aliases.js";
 
-const app = path.resolve(import.meta.dirname, "app");
-
-// Keep in step with `resolve.alias` in vite.config.js.
-const alias = {
-  app: [app],
-  lib: [path.join(app, "lib")],
-  contexts: [path.join(app, "contexts")],
-  components: [path.join(app, "components")],
-  helpers: [path.join(app, "lib/helpers")],
-  hooks: [path.join(app, "hooks")],
-  api: [path.join(app, "lib/api")],
-  utils: [path.join(app, "lib/utils")],
-  theme: [path.join(app, "theme")]
-};
+// The resolver expects each alias to map to a list of paths.
+const alias = Object.fromEntries(
+  Object.entries(aliases).map(([name, target]) => [name, [target]])
+);
 
 const coreRules = {
   // Off: existing code relies on these, and the team has chosen to allow them.
@@ -160,6 +150,8 @@ export default defineConfig([
     ".react-router",
     "build",
     "tmp",
+    "playwright-report",
+    "test-results",
     "router-migration-guides",
     // Third-party code
     "app/components/reader/Annotatable/helpers/text-fragments-polyfill",
@@ -198,14 +190,23 @@ export default defineConfig([
     }
   },
   {
+    // Node runs these files directly, and it requires extensions.
+    files: ["*.js", "e2e/**/*.js"],
+    rules: { "import-x/extensions": "off" }
+  },
+  {
     // The server logs to the console, and its build doesn't exist until
     // `pnpm build`.
     files: ["server.js"],
     rules: {
-      "import-x/extensions": "off",
       "import-x/no-unresolved": "off",
       "no-console": "off"
     }
+  },
+  {
+    // Playwright awaits each step in turn.
+    files: ["e2e/**/*.js"],
+    rules: { "no-await-in-loop": "off" }
   },
   // Turns off rules that would conflict with oxfmt; keep this last.
   prettier
