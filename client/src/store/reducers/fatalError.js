@@ -1,3 +1,4 @@
+import { t } from "i18next";
 import { types } from "actions/fatalError";
 import endsWith from "lodash/endsWith";
 
@@ -12,8 +13,7 @@ const clearError = state => {
 
 const mapAPIError = ({ status, error, exception, traces }) => {
   let body = null;
-  if (status === 502)
-    body = "The Manifold client application can't communicate with the API.";
+  if (status === 502) body = t("errors.api.no_connection");
   try {
     if (exception) body = exception.match(/(?:^#<|^)(.*)(?:>$|$)/)[1];
     if (endsWith(body, ">")) body = body.substring(0, body.length - 1);
@@ -22,7 +22,8 @@ const mapAPIError = ({ status, error, exception, traces }) => {
   }
   return {
     status,
-    heading: `API ${error}`,
+    headingKey: "errors.api.heading",
+    headingOptions: { error },
     body,
     apiTrace: traces
   };

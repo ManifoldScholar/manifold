@@ -1,3 +1,4 @@
+import { t } from "i18next";
 import { createAction } from "redux-actions";
 
 export const types = {
@@ -16,8 +17,8 @@ export const trigger404 = createAction("SET_FATAL_ERROR", () => {
   return {
     error: {
       status: 404,
-      heading: "Page not found",
-      body: "The requested URL does not exist."
+      headingKey: "errors.page_not_found.heading",
+      body: t("errors.page_not_found.body")
     },
     type: types.page_not_found
   };

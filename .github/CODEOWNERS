@@ -1,0 +1,6 @@
+# Translations come from Crowdin, so changes to them need a maintainer's review.
+# The English source files have no owner. For each file, the last match applies.
+/client/src/config/app/locale/*/ @SteelWagstaff
+/client/src/config/app/locale/en-US/
+/api/config/locales/mailers/ @SteelWagstaff
+/api/config/locales/mailers/en.yml

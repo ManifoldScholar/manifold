@@ -38,6 +38,29 @@ jobs:
         working-directory: "./client"
         run: yarn depcheck
 
+  locales:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: "Checkout code"
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: "Check that only Crowdin changes translations"
+        if: github.event_name == 'pull_request' && !(github.head_ref == 'l10n_main' && github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: .github/scripts/check-translation-edits "$BASE_SHA"
+
+      - run: corepack enable
+      - uses: ./.github/actions/setup-node
+
+      - name: "Check locale files"
+        working-directory: "./client"
+        run: yarn check-locales
+
   client-build:
     if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest

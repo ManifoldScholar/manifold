@@ -1,5 +1,5 @@
 <% comment = event.subject.decorate %>
 
 <li>
-  "<em><%= comment.body %></em>" on <a href="<%= comment.subject_url %>"><%= comment.title %></a>
+  <%= t("notification_mailer.digest.daily.quote_html", quote: comment.body, url: comment.subject_url, title: comment.title) %>
 </li>

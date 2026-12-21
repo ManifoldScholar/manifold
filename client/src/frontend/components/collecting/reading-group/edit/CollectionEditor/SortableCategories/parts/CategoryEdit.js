@@ -69,7 +69,9 @@ function CategoryEdit({ category, groupId, onError, onClose, confirm, index }) {
     >
       <h2 id={dialogLabelId}>
         {t("forms.category.edit_dialog_title", {
-          title: isMarkdown ? "Markdown Block" : category.attributes.title
+          title: isMarkdown
+            ? t("forms.category.markdown_block")
+            : category.attributes.title
         })}
       </h2>
       <FormContainer.Form
@@ -98,7 +100,7 @@ function CategoryEdit({ category, groupId, onError, onClose, confirm, index }) {
             instructions={descriptionInstructions}
           />
         </Form.FieldGroup>
-        <Form.Save text="Save" theme="frontend" cancelCallback={confirmClose} />
+        <Form.Save theme="frontend" cancelCallback={confirmClose} />
       </FormContainer.Form>
     </Styled.EditDialog>
   );

@@ -1,3 +1,4 @@
+import { t } from "i18next";
 import PropTypes from "prop-types";
 import { useLocation } from "react-router-dom";
 import { ErrorBoundary } from "react-error-boundary";
@@ -9,8 +10,9 @@ export const formatError = error => {
       type: "HTTP_RESPONSE",
       error: {
         status: error.status || 500,
-        heading: error.status === 404 ? "Not Found" : "Error",
-        body: error.statusText || "An error occurred"
+        headingKey:
+          error.status === 404 ? "errors.not_found" : "errors.heading",
+        body: error.statusText || t("errors.generic")
       }
     };
   }
@@ -20,7 +22,7 @@ export const formatError = error => {
       type: "JS_EXCEPTION",
       error: {
         status: 500,
-        heading: "Client Javascript Exception",
+        headingKey: "errors.client_exception",
         body:
           error.name === "Error"
             ? `"${error.message}"`
@@ -35,7 +37,7 @@ export const formatError = error => {
     type: "UNKNOWN_ERROR",
     error: {
       status: 500,
-      heading: "Error",
+      headingKey: "errors.heading",
       body: String(error)
     }
   };

@@ -18,7 +18,7 @@ class ColorPicker extends Component {
 
   label() {
     if (this.props.label) return this.props.label;
-    return this.props.t("projects.thumbnail.color_picker");
+    return this.props.t("projects.thumbnail.color_instructions");
   }
 
   get idForPrefix() {

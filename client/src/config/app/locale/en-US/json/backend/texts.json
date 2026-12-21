@@ -76,7 +76,9 @@
         "sleeping": "Sleeping",
         "processing": "Processing",
         "finished": "Finished"
-      }
+      },
+      "ready": "Ready to ingest…",
+      "starting": "Starting ingestion…"
     },
     "create": {
       "drawer_instructions": "Create a new Manifold text in the current project. Once the text is created you can add content by managing the text's sections and assets.",

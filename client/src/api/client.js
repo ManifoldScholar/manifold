@@ -1,4 +1,5 @@
 /* eslint-disable no-console */
+import { t } from "i18next";
 import isPlainObject from "lodash/isPlainObject";
 import has from "lodash/has";
 import LowLevelApiClient from "./LowLevelApiClient";
@@ -25,10 +26,8 @@ export default class ApiClient {
             {
               id: "API_ERROR",
               status: 503,
-              title: "API Service Unavailable.",
-              detail:
-                "Manifold is experiencing problems communicating with its API " +
-                "backend. Please report this problem to the Manifold administrative team."
+              title: t("errors.api.unavailable"),
+              detail: t("errors.api.unavailable_body")
             }
           ]
         }),

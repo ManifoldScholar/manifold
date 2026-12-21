@@ -1,11 +1,13 @@
 import React from "react";
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 import classNames from "classnames";
 import lh from "helpers/linkHandler";
 import { Link } from "react-router-dom";
 import * as Styled from "./styles";
 
 export default function Splash(props) {
+  const { t } = useTranslation();
   const { preview, feature, authenticated, previewAttrs } = props;
   const {
     style: mode,
@@ -123,7 +125,7 @@ export default function Splash(props) {
                     "utility-button__text--dark-green": mode === "light"
                   })}
                 >
-                  Sign Up
+                  {t("navigation.user.sign_up")}
                 </Styled.Button>
               </Link>
             ) : null}

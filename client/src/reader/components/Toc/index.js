@@ -85,9 +85,7 @@ export default function Toc({ text, showMeta }) {
     if (toc.length <= 0) {
       return (
         <>
-          <Styled.Empty>
-            This text does not have a table of contents.
-          </Styled.Empty>
+          <Styled.Empty>{t("reader.toc.empty")}</Styled.Empty>
           <hr />
         </>
       );
@@ -118,7 +116,9 @@ export default function Toc({ text, showMeta }) {
           <Styled.Footer>
             <Styled.FooterButton onClick={showMeta}>
               <Styled.FooterIcon icon="info16" size={32} />
-              <Styled.FooterText>About This Text</Styled.FooterText>
+              <Styled.FooterText>
+                {t("reader.toc.about_text")}
+              </Styled.FooterText>
             </Styled.FooterButton>
           </Styled.Footer>
         ) : null}

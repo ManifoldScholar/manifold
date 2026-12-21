@@ -5,45 +5,51 @@ export default function readingGroupFilters({ snapshotState = false } = {}) {
     },
     params: [
       {
-        label: "Search...",
+        labelKey: "search.placeholder",
         name: "keyword",
         value: ""
       },
       {
-        label: "Privacy",
+        labelKey: "filters.labels.by_privacy",
         name: "privacy",
         value: "",
         options: [
-          { label: "All reading groups", value: "" },
-          { label: "Public groups", value: "public" },
-          { label: "Private groups", value: "private" },
-          { label: "Anonymous groups", value: "anonymous" }
+          { labelKey: "filters.options.all_reading_groups", value: "" },
+          { labelKey: "filters.options.public_groups", value: "public" },
+          { labelKey: "filters.options.private_groups", value: "private" },
+          { labelKey: "filters.options.anonymous_groups", value: "anonymous" }
         ]
       },
       {
-        label: "Flags",
+        labelKey: "filters.labels.with_flags",
         name: "flags",
         value: "",
         options: [
-          { label: "With and without flags", value: "" },
-          { label: "With flagged annotations", value: "true" }
+          { labelKey: "filters.options.with_and_without_flags", value: "" },
+          {
+            labelKey: "filters.options.with_flagged_annotations",
+            value: "true"
+          }
         ]
       },
       {
-        label: "Order",
+        labelKey: "filters.labels.sort_results",
         name: "sort_order",
         value: "created_at_desc",
         options: [
           {
-            label: "A-Z",
+            labelKey: "filters.sort_options.alphabetical",
             value: "name_asc"
           },
           {
-            label: "Z-A",
+            labelKey: "filters.sort_options.reverse_alpha",
             value: "name_desc"
           },
-          { label: "Newest first", value: "created_at_desc" },
-          { label: "Oldest first", value: "created_at_asc" }
+          {
+            labelKey: "filters.options.newest_first",
+            value: "created_at_desc"
+          },
+          { labelKey: "filters.options.oldest_first", value: "created_at_asc" }
         ]
       }
     ]

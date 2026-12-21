@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, Navigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
+import { useTranslation } from "react-i18next";
 import {
   handleAuthenticationSuccess,
   handleAuthenticationFailure
@@ -12,6 +13,7 @@ import BrowserCookieHelper from "helpers/cookie/Browser";
 import * as Styled from "./styles";
 
 export default function OAuth() {
+  const { t } = useTranslation();
   const { search } = useLocation();
   const dispatch = useDispatch();
   const [shouldRedirect, setShouldRedirect] = useState(false);
@@ -21,8 +23,7 @@ export default function OAuth() {
   const errorParam = params.get("error");
 
   useEffect(() => {
-    if (errorParam)
-      setError({ status: 401, heading: "Unable to Authenticate" });
+    if (errorParam) setError({ status: 401, headingKey: "errors.login.oauth" });
   }, [errorParam]);
 
   const cookieHelper = new BrowserCookieHelper();
@@ -49,7 +50,7 @@ export default function OAuth() {
         });
         setShouldRedirect(true);
       } catch (e) {
-        setError({ status: e.status, heading: "Unable to Authenticate" });
+        setError({ status: e.status, headingKey: "errors.login.oauth" });
       }
     };
 
@@ -64,7 +65,7 @@ export default function OAuth() {
         <FatalError fatalError={{ error }} contained />
       ) : (
         <Styled.Container className="container">
-          <Styled.Message>Logging you in...</Styled.Message>
+          <Styled.Message>{t("messages.logging_in")}</Styled.Message>
         </Styled.Container>
       )}
     </Styled.Section>

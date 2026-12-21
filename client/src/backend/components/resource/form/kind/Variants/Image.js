@@ -1,27 +1,27 @@
-import React, { PureComponent } from "react";
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 import Form from "global/components/form";
 
-export default class ResourceFormKindVariantsImage extends PureComponent {
-  static displayName = "Resource.Form.Kind.Variants.Image";
+export default function ResourceFormKindVariantsImage(props) {
+  const { t } = useTranslation();
 
-  static propTypes = {
-    kind: PropTypes.string
-  };
-
-  render() {
-    return (
-      <>
-        <Form.Upload
-          layout="square"
-          label="High Resolution Image"
-          accepts="images"
-          readFrom="attributes[highResUrl]"
-          name="attributes[highRes]"
-          remove="attributes[removeHighRes]"
-          {...this.props}
-        />
-      </>
-    );
-  }
+  return (
+    <>
+      <Form.Upload
+        layout="square"
+        label={t("resources.variants.high_resolution_image")}
+        accepts="images"
+        readFrom="attributes[highResUrl]"
+        name="attributes[highRes]"
+        remove="attributes[removeHighRes]"
+        {...props}
+      />
+    </>
+  );
 }
+
+ResourceFormKindVariantsImage.displayName = "Resource.Form.Kind.Variants.Image";
+
+ResourceFormKindVariantsImage.propTypes = {
+  kind: PropTypes.string
+};

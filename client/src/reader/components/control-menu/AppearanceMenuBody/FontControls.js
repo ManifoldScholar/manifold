@@ -5,11 +5,11 @@ import Section from "./Section";
 
 const FONT_STYLE_OPTIONS = [
   {
-    label: "Serif",
+    labelKey: "reader.menus.appearance.serif",
     value: "serif"
   },
   {
-    label: "Sans-serif",
+    labelKey: "reader.menus.appearance.sans_serif",
     value: "sans-serif"
   }
 ];
@@ -63,7 +63,7 @@ export default function FontControls({
                     className="appearance-menu__radio-input"
                   />
                   <span className="appearance-menu__radio-label">
-                    {option.label}
+                    {t(option.labelKey)}
                   </span>
                 </label>
               ))}

@@ -1,3 +1,7 @@
 files:
   - source: /client/src/config/app/locale/en-US/json/**/*.json
     translation: /client/src/config/app/locale/%locale%/json/**/%original_file_name%
+  # Of the API's strings, only emails are sent in the reader's language so far. The
+  # rest (validation errors, ingestion logs, API docs) always appear in English.
+  - source: /api/config/locales/mailers/en.yml
+    translation: /api/config/locales/mailers/%two_letters_code%.yml

@@ -1,5 +1,3 @@
-import capitalize from "lodash/capitalize";
-
 function defaultParams({ snapshotState = false } = {}) {
   return {
     config: {
@@ -7,33 +5,36 @@ function defaultParams({ snapshotState = false } = {}) {
     },
     params: [
       {
-        label: "Search...",
+        labelKey: "search.placeholder",
         name: "keyword",
         value: ""
       },
       {
-        label: "Tag",
+        labelKey: "filters.labels.by_tag",
         name: "tag",
         options: []
       },
       {
-        label: "Kind",
+        labelKey: "filters.labels.by_kind",
         name: "kind",
         options: []
       },
       {
         hidden: true,
-        label: "Resource Collection",
+        labelKey: "glossary.resource_collection_title_case_one",
         name: "resourceCollection",
         value: ""
       },
       {
-        label: "Order",
+        labelKey: "filters.labels.sort_results",
         name: "order",
         value: "",
         options: [
-          { label: "Alphabetical by title", value: "" },
-          { label: "Newest resources first", value: "created_at DESC" }
+          { labelKey: "filters.options.alphabetical_by_title", value: "" },
+          {
+            labelKey: "filters.options.newest_resources_first",
+            value: "created_at DESC"
+          }
         ]
       }
     ]
@@ -46,14 +47,17 @@ function dynamicParams(searchProps, project) {
   const tagFilterOptions = () => {
     const tags = project.attributes.resourceTags || [];
     const options = tags.map(t => ({ label: t, value: t }));
-    options.unshift({ label: "All", value: "" });
+    options.unshift({ labelKey: "filters.show_all", value: "" });
     return options;
   };
 
   const kindFilterOptions = () => {
     const tags = project.attributes.resourceKinds || [];
-    const options = tags.map(k => ({ label: capitalize(k), value: k }));
-    options.unshift({ label: "All", value: "" });
+    const options = tags.map(k => ({
+      labelKey: `resources.new.${k}`,
+      value: k
+    }));
+    options.unshift({ labelKey: "filters.show_all", value: "" });
     return options;
   };
 

@@ -78,7 +78,7 @@ module Types
         )
       ),
       locale: Types::Hash.schema(
-        language: Types::String.enum("en", "es", "nl")
+        language: Types::String.meta(example: "en-US")
       )
     )
 

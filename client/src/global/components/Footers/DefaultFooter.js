@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 import { commonActions } from "actions/helpers";
 import { requests } from "api";
@@ -6,11 +7,12 @@ import FooterParts from "./Parts";
 import { useFromStore } from "hooks";
 import withPluginReplacement from "hoc/withPluginReplacement";
 import links from "./Parts/helpers/links";
-// import LanguageSelect from "global/components/LanguageSelect";
+import LanguageSelect from "global/components/LanguageSelect";
 import * as Styled from "./styles";
 
 function DefaultFooter({ withVersion, ...props }) {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const authentication = useFromStore({ path: "authentication" });
   const settings = useFromStore({
     requestKey: "settings",
@@ -27,12 +29,13 @@ function DefaultFooter({ withVersion, ...props }) {
         <FooterParts.Column position="right">
           <Styled.Actions>
             <FooterParts.Search />
-            {/* <LanguageSelect /> */}
+            <LanguageSelect />
           </Styled.Actions>
         </FooterParts.Column>
         <FooterParts.Column position="left">
           <FooterParts.Navigation>
             {links({
+              t,
               authentication,
               settings,
               pages,

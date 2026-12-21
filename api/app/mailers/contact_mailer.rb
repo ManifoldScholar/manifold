@@ -9,7 +9,6 @@ class ContactMailer < ApplicationMailer
     @email = email
     @message = message
 
-    subject = "#{full_name} has a question about #{@installation_name}."
-    mail(to: installation_contact, subject: subject)
+    mail(to: installation_contact, subject: default_i18n_subject(name: full_name, installation: @installation_name))
   end
 end

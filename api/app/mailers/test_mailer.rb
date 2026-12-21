@@ -2,9 +2,11 @@
 
 class TestMailer < ApplicationMailer
   def test(user)
-    @user = user
-    message = mail(to: @user.email, subject: "All Manifold email systems are go!")
-    message.raise_delivery_errors = true
-    message
+    in_language_of(user) do
+      @user = user
+      message = mail(to: @user.email)
+      message.raise_delivery_errors = true
+      message
+    end
   end
 end

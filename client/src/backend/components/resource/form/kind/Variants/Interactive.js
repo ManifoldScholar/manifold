@@ -1,27 +1,28 @@
-import React, { PureComponent } from "react";
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 import Form from "global/components/form";
 
-export default class ResourceFormKindVariantsInteractive extends PureComponent {
-  static displayName = "Resource.Form.Kind.Variants.Interactive";
+export default function ResourceFormKindVariantsInteractive(props) {
+  const { t } = useTranslation();
 
-  static propTypes = {
-    kind: PropTypes.string
-  };
-
-  render() {
-    return (
-      <>
-        <Form.Upload
-          layout="landscape"
-          label="Poster Image"
-          accepts="images"
-          readFrom="attributes[variantPosterStyles][small]"
-          name="attributes[variantPoster]"
-          remove="attributes[removeVariantPoster]"
-          {...this.props}
-        />
-      </>
-    );
-  }
+  return (
+    <>
+      <Form.Upload
+        layout="landscape"
+        label={t("resources.variants.poster_image")}
+        accepts="images"
+        readFrom="attributes[variantPosterStyles][small]"
+        name="attributes[variantPoster]"
+        remove="attributes[removeVariantPoster]"
+        {...props}
+      />
+    </>
+  );
 }
+
+ResourceFormKindVariantsInteractive.displayName =
+  "Resource.Form.Kind.Variants.Interactive";
+
+ResourceFormKindVariantsInteractive.propTypes = {
+  kind: PropTypes.string
+};

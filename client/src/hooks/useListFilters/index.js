@@ -54,7 +54,8 @@ export default function useListFilters({
     [filters, setFilters]
   );
 
-  const featuredLabel = options.featuredLabel ?? "Featured";
+  const featuredLabel =
+    options.featuredLabel ?? t("glossary.featured_title_case");
 
   const activeTypes = options
     ? Object.keys(options)

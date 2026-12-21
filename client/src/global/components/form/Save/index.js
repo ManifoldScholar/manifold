@@ -18,7 +18,6 @@ class FormSave extends Component {
   };
 
   static defaultProps = {
-    text: "Save",
     theme: "backend"
   };
 
@@ -62,7 +61,7 @@ class FormSave extends Component {
             "button-secondary--outlined": this.props.theme === "backend"
           })}
           type="submit"
-          value={this.props.text}
+          value={this.props.text ?? t("actions.save")}
         />
       </Styled.FormButtonsWrapper>
     );

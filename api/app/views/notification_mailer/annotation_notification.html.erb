@@ -1,5 +1,5 @@
 <div>
-  <p><%= @annotation.creator_name %> annotated the text <em><%= @annotation.text_title %></em>:</p>
+  <p><%= t(".annotated_html", name: @annotation.creator_name, title: @annotation.text_title) %></p>
 
   <blockquote style="margin: 0; padding: 20px; background: #cccccc;">
     <%= @annotation.subject %>
@@ -8,5 +8,5 @@
     <em><%= @annotation.body %></em>
   </blockquote>
 
-  <p style="margin-top: 15px; margin-bottom: 40px;"><a href="<%= @annotation.reader_url %>">View Annotation</a></p>
+  <p style="margin-top: 15px; margin-bottom: 40px;"><a href="<%= @annotation.reader_url %>"><%= t(".view_annotation") %></a></p>
 </div>

@@ -5,6 +5,7 @@ import { StaticRouterProvider } from "react-router";
 import { Provider } from "react-redux";
 import { HelmetProvider } from "react-helmet-async";
 import { Global as GlobalStyles } from "@emotion/react";
+import LanguageSync from "global/components/LanguageSync";
 import styles from "theme/styles/globalStyles";
 import "utils/i18n";
 import { UIDReset } from "react-uid";
@@ -42,6 +43,7 @@ export default function App({
       <UIDReset prefix="uid_">
         <HelmetProvider context={helmetContext}>
           <GlobalStyles styles={styles} />
+          <LanguageSync />
           {routerProvider}
         </HelmetProvider>
       </UIDReset>

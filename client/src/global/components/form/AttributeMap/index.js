@@ -20,7 +20,9 @@ const sortHeaders = props => {
   const headers = props.getModelValue(props.headers);
   return Object.values(headers).map((header, index) => {
     if (header) return header;
-    return props.t("col_header_placeholder", { num: index + 1 });
+    return props.t("forms.attribute_map.col_header_placeholder", {
+      num: index + 1
+    });
   });
 };
 

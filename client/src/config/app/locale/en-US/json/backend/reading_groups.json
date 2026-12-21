@@ -1,5 +1,8 @@
 {
   "reading_groups": {
+    "settings": "Reading Group Settings",
+    "unauthorized": "You are not allowed to manage reading groups.",
+    "unauthorized_edit": "You are not allowed to edit this reading group.",
     "members_header": "Manage Members",
     "annotations_header": "Manage Annotations",
     "role_options": {
@@ -7,6 +10,11 @@
       "member": "Member"
     },
     "add_member": "Add to group",
-    "remove_member": "Remove from group"
+    "remove_member": "Remove from group",
+    "privacy": {
+      "public": "Public Group",
+      "private": "Private Group",
+      "anonymous": "Anonymous Group"
+    }
   }
 }

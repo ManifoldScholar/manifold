@@ -1,23 +1,21 @@
+import { t } from "i18next";
 import actions from "actions/currentUser";
 import { ApiClient, tokensAPI, meAPI } from "api";
 import BrowserCookieHelper from "helpers/cookie/Browser";
 
 function generateErrorPayload(status = 401) {
-  const heading = "Login Failed";
+  const heading = t("errors.login.heading");
   let level;
   let body;
   switch (status) {
     case 502:
     case 500:
       level = 2;
-      body =
-        "The server was unreachable, or unable to fulfill your request. If" +
-        " you are sure that you are online, perhaps there is a problem with the Manifold " +
-        "backend";
+      body = t("errors.login.unreachable");
       break;
     default:
       level = 1;
-      body = "The username or password you entered is incorrect";
+      body = t("errors.login.incorrect");
       break;
   }
   return { id: "LOGIN_NOTIFICATION", level, heading, body };

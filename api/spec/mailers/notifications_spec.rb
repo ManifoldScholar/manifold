@@ -32,6 +32,16 @@ RSpec.describe NotificationMailer, type: :mailer do
     end
   end
 
+  describe "daily digest with a new resource collection" do
+    let(:collection) { FactoryBot.create(:resource_collection, project: project_one) }
+    let(:event) { FactoryBot.build(:event, subject: collection, project: project_one) }
+    let(:mail) { described_class.digest(user, "daily", { projects: { project_one => [event] }, annotations_and_comments: {} }) }
+
+    it "lists the resource collection" do
+      expect(mail.body.encoded).to include("Resource Collections Added Today").and include(collection.title)
+    end
+  end
+
   describe "weekly digest" do
     let(:mail) { described_class.digest(user, "weekly", events) }
 

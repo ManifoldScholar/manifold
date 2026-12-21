@@ -1,5 +1,6 @@
 import React, { Component } from "react";
 import PropTypes from "prop-types";
+import { t } from "i18next";
 import GlobalForm from "global/components/form";
 import { brackets2dots } from "utils/string";
 
@@ -56,7 +57,7 @@ export default class FormHigherOrderValidation extends Component {
   validateRequired(value) {
     const key = "required";
     if (value === "" || value === null) {
-      this.addError(key, "is required");
+      this.addError(key, t("errors.required"));
     } else {
       this.removeError(key);
     }

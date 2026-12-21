@@ -1,18 +1,10 @@
-// To be localized in v8. Moving enum here, so we can remove localeOld from translation files. -LD
-
-const EVENT_TYPES = {
-  project_created: "Project Created",
-  text_added: "Text Added",
-  resource_added: "Resource Added"
-};
+const EVENT_TYPES = ["project_created", "text_added", "resource_added"];
 
 export default function eventFilters({ snapshotState = false } = {}) {
-  const eventOptions = Object.keys(EVENT_TYPES).map(key => {
-    return {
-      label: EVENT_TYPES[key],
-      value: key
-    };
-  });
+  const eventOptions = EVENT_TYPES.map(type => ({
+    labelKey: `events.${type}`,
+    value: type
+  }));
 
   return {
     config: {
@@ -20,12 +12,12 @@ export default function eventFilters({ snapshotState = false } = {}) {
     },
     params: [
       {
-        label: "Search…",
+        labelKey: "search.placeholder",
         name: "keyword",
         value: ""
       },
       {
-        label: "Type",
+        labelKey: "filters.labels.by_type",
         name: "type",
         options: eventOptions
       }

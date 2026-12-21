@@ -109,9 +109,9 @@ class Fields extends Component {
             name="attributes[heroLayout]"
             label={t("hero.layout")}
             options={[
-              { label: "Square Inset", value: "square_inset" },
-              { label: "Wide Inset", value: "wide_inset" },
-              { label: "Full Bleed", value: "full_bleed" }
+              { label: t("hero.square_inset"), value: "square_inset" },
+              { label: t("hero.wide_inset"), value: "wide_inset" },
+              { label: t("hero.full_bleed"), value: "full_bleed" }
             ]}
           />
         </Form.FieldGroup>

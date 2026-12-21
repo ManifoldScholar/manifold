@@ -64,6 +64,11 @@ module ManifoldApi
     config.i18n.load_path += Rails.root.glob('config/locales/**/*.{rb,yml}')
     # config.i18n.default_locale = :de
 
+    # Manifold is available in the languages that its emails are translated into.
+    # Strings that aren't translated yet appear in English.
+    config.i18n.available_locales = Rails.root.glob("config/locales/mailers/*.yml").map { |file| file.basename(".yml").to_s.to_sym }
+    config.i18n.fallbacks = [:en]
+
     # Only loads a smaller set of middleware suitable for API only apps.
     # Middleware like session, flash, cookies can be added back manually.
     # Skip views, helpers and assets when generating a new resource.

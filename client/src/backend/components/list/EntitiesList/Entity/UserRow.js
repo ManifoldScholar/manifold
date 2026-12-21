@@ -67,7 +67,7 @@ function UserRow({
       ...(isMember && !membersView
         ? [
             {
-              text: t("member"),
+              text: t("reading_groups.role_options.member"),
               level: "notice"
             }
           ]

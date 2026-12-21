@@ -1,5 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 import EntityCollection from "frontend/components/entity/Collection/EntityCollection";
 import AllLink from "frontend/components/event/AllLink";
 import Authorization from "helpers/authorization";
@@ -29,17 +30,17 @@ function showBlock(block, authorization) {
   return visible;
 }
 
-function getTitle(block, typeComponent, hideDefaultHeader) {
+function getTitle(block, typeComponent, hideDefaultHeader, t) {
   const {
     attributes: { title, renderable }
   } = block;
-  const defaultTitle =
+  const defaultTitleKey =
     block.type === "resourcesBlocks"
       ? ProjectContentBlockResourcesBlock.title
       : typeComponent.title;
-  if (!renderable) return typeComponent.placeholderTitle || defaultTitle;
+  if (!renderable) return t(typeComponent.placeholderTitle || defaultTitleKey);
   if (title) return title;
-  return hideDefaultHeader ? undefined : defaultTitle;
+  return hideDefaultHeader || !defaultTitleKey ? undefined : t(defaultTitleKey);
 }
 
 function getIcon(block, typeComponent, isJournalIssue) {
@@ -60,6 +61,7 @@ function ContentBlock({
   hideBottomBorder,
   ...passThroughProps
 }) {
+  const { t } = useTranslation();
   const authorization = new Authorization();
   const typeComponent = typeToBlockComponent(block.attributes.type);
   const entityIsJournalIssue =
@@ -74,7 +76,7 @@ function ContentBlock({
   const headerProps = hideHeader
     ? {}
     : {
-        title: getTitle(block, typeComponent, hideDefaultHeader),
+        title: getTitle(block, typeComponent, hideDefaultHeader, t),
         icon: getIcon(block, typeComponent, entityIsJournalIssue),
         description: descriptionFormatted
       };

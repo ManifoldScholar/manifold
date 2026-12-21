@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useFromStore } from "hooks";
 import * as Styled from "./styles";
 
@@ -7,6 +8,7 @@ export default function ThumbnailMobile({
   handleClick,
   hoverOverride
 }) {
+  const { t } = useTranslation();
   const annotation = useFromStore({
     path: `entityStore.entities.annotations["${id}"]`
   });
@@ -72,7 +74,7 @@ export default function ThumbnailMobile({
           <Styled.Title>{title}</Styled.Title>
         )}
         <Styled.ViewButton
-          label="View"
+          label={t("actions.view")}
           size="sm"
           shape="lozenge"
           background="neutral"

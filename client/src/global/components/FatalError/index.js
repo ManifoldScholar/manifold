@@ -21,6 +21,13 @@ export default function FatalError(props) {
 
   const { t } = useTranslation();
 
+  // An error that's set outside of a component has a key instead of a heading, so
+  // that it's translated when it's shown.
+  const heading = error.headingKey
+    ? t(error.headingKey, error.headingOptions)
+    : error.heading;
+  const title = t("errors.fatal.title", { status: error.status, heading });
+
   const defaultHeaders = {
     headerLineOne: t("errors.fatal.heading_line_one"),
     headerLineTwo: t("errors.fatal.heading_line_two")
@@ -28,7 +35,7 @@ export default function FatalError(props) {
 
   return (
     <HelmetProvider>
-      <Helmet title={`${error.status} Error: ${error.heading}`} />
+      <Helmet title={title} />
       {!contained && <GlobalStyles styles={styles} />}
       <Styled.Body className={!contained ? "browse" : undefined}>
         <Styled.Wrapper $contained={contained}>
@@ -50,15 +57,14 @@ export default function FatalError(props) {
               </header>
               <div role="alert" aria-live="assertive" aria-atomic="true">
                 {error && !hideStatus ? (
-                  <Styled.ErrorTitle>
-                    {error.status} Error: {error.heading}
-                  </Styled.ErrorTitle>
+                  <Styled.ErrorTitle>{title}</Styled.ErrorTitle>
                 ) : null}
                 {userMessage ? (
                   <Styled.ErrorBody>{t(userMessage)}</Styled.ErrorBody>
                 ) : null}
                 {config.environment.isDevelopment && (dismiss || error.body) ? (
                   <Styled.ErrorBody>
+                    {/* eslint-disable-line no-restricted-syntax */}
                     API Error Body (dev only): {error.body}
                     {dismiss ? (
                       <span>

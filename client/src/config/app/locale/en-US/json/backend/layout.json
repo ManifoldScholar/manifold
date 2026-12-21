@@ -33,7 +33,8 @@
       "always": "Always Visible",
       "authorized": "Visible Only When Authorized",
       "unauthorized": "Visible Only When Unauthorized"
-    }
+    },
+    "access_label": "Access"
   },
   "hero": {
     "dark_mode": "Dark Mode",

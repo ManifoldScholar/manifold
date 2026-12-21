@@ -68,7 +68,6 @@ export class FormContainer extends PureComponent {
     groupErrors: false,
     suppressModelErrors: false,
     flushOnUnmount: true,
-    modelName: "This model",
     options: {}
   };
 

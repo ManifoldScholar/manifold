@@ -1,36 +1,37 @@
-import React, { PureComponent } from "react";
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 import Form from "global/components/form";
 
-export default class ResourceFormKindVariantsDefault extends PureComponent {
-  static displayName = "Resource.Form.Kind.Variants.Default";
+export default function ResourceFormKindVariantsDefault(props) {
+  const { t } = useTranslation();
 
-  static propTypes = {
-    kind: PropTypes.string
-  };
-
-  render() {
-    return (
-      <>
-        <Form.Upload
-          layout="square"
-          label="Variant #1"
-          accepts={this.props.kind}
-          readFrom="attributes[variantFormatOneFileName]"
-          name="attributes[variantFormatOne]"
-          remove="attributes[removeVariantFormatOne]"
-          {...this.props}
-        />
-        <Form.Upload
-          layout="square"
-          label="Variant #2"
-          accepts={this.props.kind}
-          readFrom="attributes[variantFormatTwoFileName]"
-          name="attributes[variantFormatTwo]"
-          remove="attributes[removeVariantFormatTwo]"
-          {...this.props}
-        />
-      </>
-    );
-  }
+  return (
+    <>
+      <Form.Upload
+        layout="square"
+        label={t("resources.variants.variant", { number: 1 })}
+        accepts={props.kind}
+        readFrom="attributes[variantFormatOneFileName]"
+        name="attributes[variantFormatOne]"
+        remove="attributes[removeVariantFormatOne]"
+        {...props}
+      />
+      <Form.Upload
+        layout="square"
+        label={t("resources.variants.variant", { number: 2 })}
+        accepts={props.kind}
+        readFrom="attributes[variantFormatTwoFileName]"
+        name="attributes[variantFormatTwo]"
+        remove="attributes[removeVariantFormatTwo]"
+        {...props}
+      />
+    </>
+  );
 }
+
+ResourceFormKindVariantsDefault.displayName =
+  "Resource.Form.Kind.Variants.Default";
+
+ResourceFormKindVariantsDefault.propTypes = {
+  kind: PropTypes.string
+};

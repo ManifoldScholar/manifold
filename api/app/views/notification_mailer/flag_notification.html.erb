@@ -1,5 +1,5 @@
 <div>
-  The following <%= @kind %> in <a href="<%= @resource.subject_url %>"><%= sanitize @resource.project.title %></a> has been flagged <%= @resource.flags_count %> <%= "time".pluralize(@resource.flags_count) %>.
+  <%= t(".#{@kind}.flagged_html", count: @resource.flags_count, url: @resource.subject_url, project: sanitize(@resource.project.title)) %>
 
   <div>
     <p style="margin-top: 15px; margin-bottom: 0;">
@@ -10,7 +10,7 @@
   <% if @message %>
     <div style="margin-top: 30px; margin-bottom: 30px;">
       <span style="display: block; margin-top: 15px;">
-        With the latest flag, the user included this comment:
+        <%= t(".message_label") %>
       </span>
       <p><em><%= @message %></em></p>
     </div>

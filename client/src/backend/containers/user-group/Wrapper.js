@@ -71,7 +71,7 @@ function UserGroupWrapper({ confirm }) {
       <Authorize
         entity={userGroup}
         failureFatalError={{
-          detail: t("groups.unauthorized_edit")
+          detail: t("records.user_groups.unauthorized_edit")
         }}
         ability={["read"]}
       >

@@ -38,6 +38,8 @@ const SpanButton = ({ format, ...rest }, ref) => {
         }}
         tabIndex={-1}
       >
+        {/* The HTML tag, so not translated */}
+        {/* eslint-disable-line no-restricted-syntax */}
         Span
       </Styled.SpanButton>
     </Tooltip>

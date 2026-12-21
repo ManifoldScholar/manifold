@@ -27,11 +27,7 @@ export default function CreateResource({ projectId, onSuccess, handleClose }) {
   const defaultValue = useMemo(() => ({ attributes: { kind: null } }), []);
 
   const Kinds = setter(({ set, selected }) => (
-    <Styled.Kinds
-      label="kinds"
-      aria-describedby={`${id}_kind-picker`}
-      role="group"
-    >
+    <Styled.Kinds aria-labelledby={`${id}_kind-picker`} role="group">
       {RESOURCE_KINDS.map(kind => {
         const safeKind = kind.toLowerCase();
         const translatedKind = t(`resources.new.${safeKind}`);

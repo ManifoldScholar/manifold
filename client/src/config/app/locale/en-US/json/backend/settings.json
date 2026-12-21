@@ -82,7 +82,8 @@
       "typography_header": "Typography",
       "typekit_label": "Typekit ID",
       "typekit_placeholder": "Enter Typekit ID",
-      "colors_header": "Colors"
+      "colors_header": "Colors",
+      "header_preview_label": "Header Preview"
     },
     "content": {
       "header": "Content Settings",

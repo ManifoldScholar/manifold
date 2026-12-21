@@ -150,7 +150,8 @@ function ProjectTextsContainer({
     if (announce) {
       const announcement = t("actions.dnd.moved_to_category", {
         title: text.attributes.title,
-        category: `${category?.attributes.title || "Uncategorized"}`,
+        category:
+          category?.attributes.title || t("common.uncategorized_title_case"),
         position
       });
       setScreenReaderStatus(announcement);

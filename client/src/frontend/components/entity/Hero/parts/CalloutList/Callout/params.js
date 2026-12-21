@@ -43,13 +43,12 @@ export const getCalloutParams = (data, type, isLink, t) => {
         title: data.attributes.title || t("actions.view_contents"),
         as: Link
       };
-    // LD: Not translating placeholders for these cases because we aren't using them. Would only be added if we implement the new icons for journal callouts.
     case "WEBSITE":
       return {
         icon: "link24",
         iconSize: 24,
         url: data.attributes.url,
-        title: data.attributes.title || "Website",
+        title: data.attributes.title || t("placeholders.website"),
         as: "a"
       };
     case "SHARE":
@@ -57,7 +56,7 @@ export const getCalloutParams = (data, type, isLink, t) => {
         icon: "share24",
         iconSize: 24,
         url: data.attributes.url,
-        title: data.attributes.title || "Share",
+        title: data.attributes.title || t("actions.share"),
         as: "a",
         analyticsEvent: "share"
       };
@@ -66,7 +65,7 @@ export const getCalloutParams = (data, type, isLink, t) => {
         icon: "mail24",
         iconSize: 24,
         url: data.attributes.url,
-        title: data.attributes.title || "Email",
+        title: data.attributes.title || t("titles.email"),
         as: "a"
       };
     default:

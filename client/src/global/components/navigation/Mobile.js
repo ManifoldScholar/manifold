@@ -255,7 +255,7 @@ export default function NavigationMobile({ links, backendButton, mode }) {
         >
           <div className="nested-nav__content">
             <ul
-              aria-label="Page Links"
+              aria-label={t("navigation.mobile.page_links")}
               className="nested-nav__list nested-nav__list--primary-links"
             >
               {isStandalone && renderStandaloneHeading()}

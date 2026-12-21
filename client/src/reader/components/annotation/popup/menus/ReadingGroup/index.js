@@ -47,7 +47,9 @@ function ReadingGroupMenu({
       />
       <Styled.Header>
         <Styled.Heading>
-          {canAccessReadingGroups ? "Change Current Group:" : "Visibility"}
+          {canAccessReadingGroups
+            ? t("reader.menus.popup.change_group")
+            : t("common.visibility_title_case")}
         </Styled.Heading>
       </Styled.Header>
       <Styled.ButtonGroup role="group">

@@ -4,59 +4,58 @@ class NotificationMailer < ApplicationMailer
   before_action :hide_valediction
 
   def digest(user, frequency, digest_events)
-    user_assignment user
-    @frequency = frequency
-    @projects, @annotations_and_comments =
-      digest_events.values_at :projects, :annotations_and_comments
-    mail(to: @user.email, subject: "Your #{frequency.to_s.capitalize} Manifold Summary")
+    notify user do
+      @frequency = frequency
+      @projects, @annotations_and_comments =
+        digest_events.values_at :projects, :annotations_and_comments
+      mail(to: @user.email, subject: t(".#{frequency}.subject"))
+    end
   end
 
   def flag_notification(user, resource, message)
-    user_assignment user
-    @resource = resource.decorate
-    @kind = resource.class.name.downcase
-    @message = message
-    subject = "#{indefinite_article_for @kind} #{@kind} has been flagged"
-    mail(to: @user.email, subject: subject)
+    notify user do
+      @resource = resource.decorate
+      @kind = resource.model_name.i18n_key
+      @message = message
+      mail(to: @user.email, subject: t(".#{@kind}.subject"))
+    end
   end
 
   def comment_notification(user, comment)
-    user_assignment user
-    @comment = comment.decorate
-    mail(to: @user.email, subject: "A comment has been made on #{@comment.title}")
+    notify user do
+      @comment = comment.decorate
+      mail(to: @user.email, subject: default_i18n_subject(title: @comment.title))
+    end
   end
 
   def annotation_notification(user, annotation)
-    user_assignment user
-    @annotation = annotation.decorate
-    mail(to: @user.email, subject: "An annotation has been made on #{@annotation.text_title}")
+    notify user do
+      @annotation = annotation.decorate
+      mail(to: @user.email, subject: default_i18n_subject(title: @annotation.text_title))
+    end
   end
 
   def reply_notification(user, comment)
-    user_assignment user
-    @comment = comment.decorate
-    subject = "Someone replied to your comment on #{@comment.title}"
-    mail(to: @user.email, subject: subject)
+    notify user do
+      @comment = comment.decorate
+      @replier = @comment.creator&.full_name || t("notification_mailer.deleted_user")
+      mail(to: @user.email, subject: default_i18n_subject(title: @comment.title))
+    end
   end
 
   def reading_group_join_notification(user, reading_group_membership)
-    user_assignment user
-    @reading_group_membership = reading_group_membership.decorate
-    subject = "Someone joined your reading group \"#{@reading_group_membership.reading_group_name}\""
-    mail(to: @user.email, subject: subject)
+    notify user do
+      @reading_group_membership = reading_group_membership.decorate
+      mail(to: @user.email, subject: default_i18n_subject(group: @reading_group_membership.reading_group_name))
+    end
   end
 
   private
 
-  def user_assignment(user)
+  def notify(user, &)
     @user = user
     @unsubscribe_token = UnsubscribeToken.generate user
-  end
 
-  # Roughly...
-  def indefinite_article_for(name)
-    return "A " unless %w(a e i o u).include? name.first
-
-    "An "
+    in_language_of(user, &)
   end
 end

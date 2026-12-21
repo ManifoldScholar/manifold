@@ -52,7 +52,7 @@ export class ProjectContentTypeForm extends PureComponent {
     return (
       <>
         <Form.Select
-          label="Access"
+          label={this.props.t("layout.access_label")}
           options={[
             {
               label: this.props.t("layout.visibility_options.always"),

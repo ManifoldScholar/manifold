@@ -1,3 +1,4 @@
 <p>
-  <%= @reading_group_membership.member_full_name %> joined your reading group "<%= @reading_group_membership.reading_group_name %>" on <%= @reading_group_membership.created_at %>. There are now <%= @reading_group_membership.count %> members in your group.
+  <%= t(".joined", name: @reading_group_membership.member_full_name, group: @reading_group_membership.reading_group_name, date: @reading_group_membership.created_at) %>
+  <%= t(".member_count", count: @reading_group_membership.count) %>
 </p>

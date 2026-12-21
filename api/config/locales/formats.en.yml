@@ -1,0 +1,5 @@
+# Other languages get their date formats from the rails-i18n gem.
+en:
+  date:
+    formats:
+      long: "%B %-d, %Y"

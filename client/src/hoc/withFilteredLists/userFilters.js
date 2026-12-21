@@ -1,23 +1,11 @@
-// To be localized in v8. Moving enum here, so we can remove localeOld from translation files. -LD
-
-const ROLES = {
-  admin: "Admin",
-  editor: "Editor",
-  project_creator: "Project Creator",
-  marketeer: "Marketeer",
-  reader: "Reader"
-};
+const ROLES = ["admin", "editor", "project_creator", "marketeer", "reader"];
 
 export default function userFilters({ snapshotState = false } = {}) {
-  const roles = Object.keys(ROLES);
-  const labels = ROLES;
-  const roleOptions = roles.map(role => {
-    return {
-      label: `Role: ${labels[role]}`,
-      value: role
-    };
-  });
-  roleOptions.unshift({ label: "All roles", value: "" });
+  const roleOptions = ROLES.map(role => ({
+    labelKey: `filters.options.role_${role}`,
+    value: role
+  }));
+  roleOptions.unshift({ labelKey: "filters.options.all_roles", value: "" });
 
   return {
     config: {
@@ -25,22 +13,28 @@ export default function userFilters({ snapshotState = false } = {}) {
     },
     params: [
       {
-        label: "Search...",
+        labelKey: "search.placeholder",
         name: "keyword",
         value: ""
       },
       {
-        label: "Role",
+        labelKey: "filters.labels.by_role",
         name: "role_name",
         options: roleOptions
       },
       {
-        label: "Order",
+        labelKey: "filters.labels.sort_results",
         name: "order",
         value: "last_name",
         options: [
-          { label: "Alphabetical by first name", value: "first_name" },
-          { label: "Alphabetical by last name", value: "last_name" }
+          {
+            labelKey: "filters.options.alphabetical_by_first_name",
+            value: "first_name"
+          },
+          {
+            labelKey: "filters.options.alphabetical_by_last_name",
+            value: "last_name"
+          }
         ]
       }
     ]

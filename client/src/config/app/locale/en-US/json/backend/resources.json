@@ -124,6 +124,11 @@
       "import_complete": "This import is complete. You may go back, edit the mapping, and rerun the import. Or, if the source is a google sheet, you can reset the import, which will allow you to make changes to mapping or source data, and then rerun the import.",
       "import_in_progress": "The import is in progress. Each resource is updated in the background. This list below will refresh every 5 seconds, or you can press the refresh button to manually update the results.",
       "import_ready": "The import is ready to begin. The list below is a preview of what will happen. Press the \"start import\" button below to begin."
+    },
+    "variants": {
+      "variant": "Variant #{{number}}",
+      "high_resolution_image": "High Resolution Image",
+      "poster_image": "Poster Image"
     }
   }
 }

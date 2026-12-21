@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { useParams, useNavigate, useOutletContext } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Issue from "backend/components/issue";
 import Layout from "backend/components/layout";
 import { journalIssuesAPI } from "api";
@@ -7,9 +8,8 @@ import { useFetch, useApiCallback, useNotification } from "hooks";
 import withConfirmation from "hoc/withConfirmation";
 import lh from "helpers/linkHandler";
 
-// Not localized for v7, since we are no longer using. -LD
-
 function JournalIssueEdit({ confirm }) {
+  const { t } = useTranslation();
   const { issueId } = useParams();
   const navigate = useNavigate();
   const { refreshIssues, closeUrl, journal } = useOutletContext() || {};
@@ -26,8 +26,10 @@ function JournalIssueEdit({ confirm }) {
   const notifyDestroy = useNotification(i => ({
     level: 0,
     id: `JOURNAL_ISSUE_DESTROYED_${i.id}`,
-    heading: "The issue has been destroyed.",
-    body: `Issue #${i?.attributes?.number} has passed into the endless night.`,
+    heading: t("notifications.issue_delete"),
+    body: t("notifications.issue_delete_body", {
+      number: i?.attributes?.number
+    }),
     expiration: 5000
   }));
 
@@ -49,19 +51,19 @@ function JournalIssueEdit({ confirm }) {
   }, [destroy, navigate, journal?.id, journalIssue, notifyDestroy]);
 
   const onDelete = useCallback(() => {
-    const heading = "Are you sure you want to delete this issue?";
-    const message = "This action cannot be undone.";
+    const heading = t("modals.delete_issue");
+    const message = t("modals.confirm_body");
     if (confirm) {
       confirm(heading, message, destroyAndRedirect);
     }
-  }, [destroyAndRedirect, confirm]);
+  }, [destroyAndRedirect, confirm, t]);
 
   if (!journalIssue || !journal) return null;
 
   const buttons = [
     {
       onClick: onDelete,
-      label: "delete",
+      label: t("actions.delete"),
       icon: "delete32",
       className: "utility-button__icon--notice"
     }
@@ -69,7 +71,7 @@ function JournalIssueEdit({ confirm }) {
 
   return (
     <div>
-      <Layout.DrawerHeader title="Edit Issue" buttons={buttons} />
+      <Layout.DrawerHeader title={t("issues.edit_header")} buttons={buttons} />
       <Issue.Form
         model={journalIssue}
         journalId={journal.id}

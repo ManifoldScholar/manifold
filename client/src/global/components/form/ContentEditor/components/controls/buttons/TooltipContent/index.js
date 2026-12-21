@@ -1,7 +1,10 @@
 import React, { Fragment } from "react";
+import { useTranslation } from "react-i18next";
 import * as Styled from "./styles";
 
 export default function TooltipContent({ label, description, hotkeys = [] }) {
+  const { t } = useTranslation();
+
   return (
     <Styled.Wrapper>
       <Styled.Header>
@@ -17,7 +20,9 @@ export default function TooltipContent({ label, description, hotkeys = [] }) {
               <Fragment key={`${k}_${i}`}>
                 <Styled.Key>{k}</Styled.Key>
                 {hk.inline && i === 0 && (
-                  <Styled.TextPlaceholder>[text]</Styled.TextPlaceholder>
+                  <Styled.TextPlaceholder>
+                    {t("editor.tooltips.text_placeholder")}
+                  </Styled.TextPlaceholder>
                 )}
               </Fragment>
             ))}

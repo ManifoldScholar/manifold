@@ -1,5 +1,6 @@
 import loadable from "@loadable/component";
 import { ErrorBoundary, useErrorHandler } from "react-error-boundary";
+import { useTranslation } from "react-i18next";
 import * as Styled from "./styles";
 
 const Loading = ({ timedOut, retry }) => {
@@ -11,10 +12,11 @@ const Loading = ({ timedOut, retry }) => {
 const TOCList = loadable(() => import("./List"));
 
 const Fallback = ({ error }) => {
+  const { t } = useTranslation();
+
   return (
     <Styled.Error>
-      There was a problem loading your TOC: {error.message}. Refresh the page to
-      try again.
+      {t("errors.toc_load", { message: error.message })}
     </Styled.Error>
   );
 };

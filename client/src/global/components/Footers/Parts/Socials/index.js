@@ -1,9 +1,12 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import * as Styled from "../Navigation/styles";
 
 export default function FooterPartsSocials({ links }) {
+  const { t } = useTranslation();
+
   return (
-    <Styled.Nav aria-label="Site & Social Links">
+    <Styled.Nav aria-label={t("navigation.footer_label")}>
       <Styled.List>
         <li>
           <Styled.Group>

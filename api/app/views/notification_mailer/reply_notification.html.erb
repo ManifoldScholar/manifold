@@ -1,5 +1,5 @@
 <div>
-  <%= @comment.creator&.full_name || "A deleted user" %> replied to your comment on <a href="<%= @comment.subject_url %>"><%= @comment.title %></a>.
+  <%= t(".replied_html", name: @replier, url: @comment.subject_url, title: @comment.title) %>
 
   <p style="margin-top: 15px; margin-bottom: 0;">
     <em><%= @comment.body %></em>

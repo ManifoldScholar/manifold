@@ -38,7 +38,7 @@ export default function FatalErrorAppWrapper(props) {
     const title =
       error.body
         ?.replace("You are not authorized to read ", "")
-        .replace(".", "") ?? "this content";
+        .replace(".", "") ?? t("errors.access_denied.this_content");
     const isRG = location.pathname.includes("groups");
     const isAdmin = location.pathname.includes("backend");
     const isPost = error.method === "POST";

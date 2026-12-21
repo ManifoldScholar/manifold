@@ -27,7 +27,8 @@
     "fatal": {
       "heading_line_one": "We’re at a bit of a loose end.",
       "heading_line_two": "Frightfully sorry.",
-      "dismiss_link": "Try again."
+      "dismiss_link": "Try again.",
+      "title": "{{status}} Error: {{heading}}"
     },
     "logo_styles": "Error: Invalid press logo styles",
     "upload_failed": "Upload failed. Please try again.",
@@ -45,7 +46,32 @@
       "no_admin_access": "Your account does not have admin access.",
       "authorization_admin": "You are not authorized to manage the requested resource.",
       "authorization_admin_type": "You are not authorized to manage {{type}}.",
-      "authorization_admin_reading_group": "You are not authorized to manage reading groups."
+      "authorization_admin_reading_group": "You are not authorized to manage reading groups.",
+      "this_content": "this content",
+      "restricted_page": "The page you were trying to view is restricted to users who have been granted access."
+    },
+    "heading": "Error",
+    "generic": "An error occurred",
+    "not_found": "Not Found",
+    "required": "is required",
+    "page_not_found": {
+      "heading": "Page not found",
+      "body": "The requested URL does not exist."
+    },
+    "client_exception": "Client Javascript Exception",
+    "math": "MathML error",
+    "toc_load": "There was a problem loading your TOC: {{message}}. Refresh the page to try again.",
+    "api": {
+      "heading": "API {{error}}",
+      "unavailable": "API Service Unavailable.",
+      "unavailable_body": "Manifold is experiencing problems communicating with its API backend. Please report this problem to the Manifold administrative team.",
+      "no_connection": "The Manifold client application can't communicate with the API."
+    },
+    "login": {
+      "heading": "Login Failed",
+      "incorrect": "The username or password you entered is incorrect",
+      "unreachable": "The server was unreachable, or unable to fulfill your request. If you are sure that you are online, perhaps there is a problem with the Manifold backend",
+      "oauth": "Unable to Authenticate"
     }
   }
 }

@@ -17,7 +17,8 @@
     "comments": {
       "detail_header": "Comment Detail",
       "view_parent": "View Parent Annotation",
-      "view_unavailable": "View Unavailable"
+      "view_unavailable": "View Unavailable",
+      "on_resource": "On Resource:"
     },
     "makers": {
       "header": "Manage Makers",
@@ -59,12 +60,14 @@
       "trusted": "Trusted account",
       "no_public_engagement": "Public engagement disabled",
       "admin_verified": "Admin verified",
+      "unauthorized_edit": "You are not allowed to edit this user.",
       "settings": "User settings"
     },
     "user_groups": {
       "header": "Manage User Groups",
       "button_label": "Add New User Group",
       "settings": "User Group settings",
+      "unauthorized_edit": "You are not allowed to edit this user group.",
       "properties": {
         "header": "Properties",
         "name_label": "Name",
@@ -77,7 +80,9 @@
         "new_header": "New User Group"
       },
       "users": {
-        "header": "Manage Users"
+        "header": "Manage Users",
+        "add_members": "Add Members",
+        "show_members_only": "Show Members Only"
       },
       "entitlements": {
         "header": "Manage Entitlements",
@@ -109,7 +114,6 @@
       "body_label": "Body",
       "body_placeholder": "Enter Body Content",
       "body_instructions": "You may use basic markdown in this field to format your content.",
-      "submit_label": "Save Page",
       "new_tab_label": "Open page in new tab?",
       "properties_label": "Properties",
       "navigation_label": "Navigation Title",

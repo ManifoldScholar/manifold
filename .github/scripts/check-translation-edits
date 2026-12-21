@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Fails if the current branch changes translated files. Crowdin overwrites those files,
+# so translations have to be edited there. Moving a file without changing it is fine.
+#
+# Usage: check-translation-edits <base commit>
+set -euo pipefail
+
+# Listing files without limiting git to these paths lets it recognize moved files.
+changed=$(git diff --name-only -M100% --diff-filter=r "$1...HEAD")
+
+edited=$(
+  grep -E '^(client/src/config/app/locale/[^/]+/|api/config/locales/mailers/)' <<<"$changed" |
+    grep -vE '^(client/src/config/app/locale/en-US/|api/config/locales/mailers/en\.yml$)' || true
+)
+
+if [ -n "$edited" ]; then
+  echo "::error::Translations are managed in Crowdin. Please make these changes there instead:"
+  echo "$edited"
+  exit 1
+fi

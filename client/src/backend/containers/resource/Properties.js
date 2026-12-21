@@ -152,7 +152,6 @@ function ResourcePropertiesContainer() {
             label={t("resources.properties.sort_order_label")}
             name="attributes[sortOrder]"
             value={sortOrderBool}
-            placeholder={t("resources.properties.sort_order_placeholder")}
             instructions={t("resources.properties.sort_order_instructions")}
           />
         </Form.FieldGroup>
