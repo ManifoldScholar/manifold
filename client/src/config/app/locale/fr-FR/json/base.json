@@ -1,11 +1,11 @@
 {
   "locales": {
-    "en-US": "English - United States"
+    "en-US": ""
   },
   "app": {
-    "manifold": "Manifold",
-    "manifold_logo": "$t(app.manifold) Logo",
-    "manifold_directory": "$t(app.manifold) Directory",
-    "manifold_docs": "Documentation"
+    "manifold": "",
+    "manifold_logo": "",
+    "manifold_directory": "",
+    "manifold_docs": ""
   }
 }
