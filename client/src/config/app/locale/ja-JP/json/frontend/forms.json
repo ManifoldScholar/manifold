@@ -1,0 +1,278 @@
+{
+  "forms": {
+    "add_to": "",
+    "my_starred_label": "",
+    "category": {
+      "create": "",
+      "edit": "",
+      "name": "",
+      "delete": "",
+      "name_placeholder": "",
+      "title": "",
+      "title_placeholder": "",
+      "description": "",
+      "description_placeholder": "",
+      "description_instructions": "",
+      "block_content": "",
+      "empty_placeholder": "",
+      "markdown_body_placeholder": "",
+      "add_block": "",
+      "add_markdown": "",
+      "add_category": "",
+      "organize": "",
+      "expand_category": "",
+      "collapse_category": "",
+      "expand_block": "",
+      "collapse_block": "",
+      "edit_dialog_title": "",
+      "create_dialog_title": "",
+      "create_dialog_title_markdown": ""
+    },
+    "reading_group": {
+      "drawer_title": "",
+      "name": "",
+      "name_placeholder": "",
+      "privacy": "",
+      "privacy_instructions": "",
+      "privacy_options": {
+        "public": "",
+        "private": "",
+        "anonymous": ""
+      },
+      "invitation_code": "",
+      "invitation_code_buttons": {
+        "regenerate": "",
+        "copy": ""
+      },
+      "invitation_code_instructions": "",
+      "invitation_url": "",
+      "invitation_url_instructions": "",
+      "invitation_url_button_label": "",
+      "course": "",
+      "course_instructions": "",
+      "course_options": {
+        "yes": "",
+        "no": ""
+      },
+      "course_start_date": "",
+      "course_end_date": "",
+      "notifications": "",
+      "notifications_instructions": ""
+    },
+    "reading_group_member": {
+      "title": "",
+      "name": "",
+      "role": "",
+      "role_instructions": "",
+      "role_options": {
+        "member": "",
+        "moderator": ""
+      },
+      "label": "",
+      "label_placeholder": "",
+      "label_instructions": "",
+      "annotation_style": "",
+      "annotation_style_instructions": "",
+      "annotation_style_options": {
+        "dashed": "",
+        "dotted": "",
+        "solid": "",
+        "wavy": ""
+      },
+      "style_preview": ""
+    },
+    "manage_group": {
+      "title": "",
+      "instructions": "",
+      "edit_homepage": "",
+      "edit_homepage_sr": "",
+      "view_homepage": "",
+      "edit_settings": ""
+    },
+    "manage_membership": {
+      "title": ""
+    },
+    "join_group": {
+      "title": "",
+      "instructions": "",
+      "join_code": "",
+      "code_placeholder": "",
+      "button_label": "",
+      "confirm_button_label": ""
+    },
+    "edit_group": {
+      "title": "",
+      "duplicate": {
+        "label": "",
+        "heading": "",
+        "instructions": "",
+        "group_name": "",
+        "copy_annotations": "",
+        "archive": "",
+        "open_after": ""
+      }
+    },
+    "contact": {
+      "title": "",
+      "email": "",
+      "email_placeholder": "",
+      "name": "",
+      "name_placeholder": "",
+      "message": "",
+      "message_placeholder": "",
+      "button_label": ""
+    },
+    "password_reset": {
+      "password": "",
+      "title": "",
+      "new": "",
+      "new_placeholder": "",
+      "confirm": "",
+      "confirm_placeholder": "",
+      "submit_reset": "",
+      "generate_password": "",
+      "set_password": "",
+      "show": "",
+      "hide": "",
+      "enter_password": ""
+    },
+    "notifications": {
+      "title": "",
+      "instructions": "",
+      "submit_label": "",
+      "project_activity": "",
+      "project_activity_instructions": "",
+      "other_activity": "",
+      "unsubscribe": "",
+      "project_preferences": {
+        "frequency_label": "",
+        "never": "",
+        "daily": "",
+        "weekly": "",
+        "digest_projects_label": "",
+        "all_projects": "",
+        "only_starred": "",
+        "digest_comments_label": ""
+      },
+      "activity_preferences": {
+        "replies_to_me_label": "",
+        "replies_to_me_instructions": "",
+        "project_comments_and_annotations_label": "",
+        "project_comments_and_annotations_instructions": "",
+        "flagged_resources_label": "",
+        "flagged_resources_instructions": ""
+      }
+    },
+    "signin_overlay": {
+      "terms_and_conditions": "",
+      "create_account": "",
+      "email": "",
+      "name": "",
+      "password": "",
+      "confirm_password": "",
+      "confirm_new_password": "",
+      "reset_password": "",
+      "new_password": "",
+      "forgot_password": "",
+      "remember_password": "",
+      "send_password_reset": "",
+      "send_reset_success": "",
+      "oauth_instructions": "",
+      "have_account": "",
+      "need_account": "",
+      "account_link_instructions": "",
+      "account_link_error": "",
+      "log_in": "",
+      "log_in_with_provider": "",
+      "log_out": "",
+      "current_user": "",
+      "sr_title": "",
+      "update_nickname": "",
+      "nickname": "",
+      "familiar_name": "",
+      "registered_email": "",
+      "profile_img": "",
+      "profile_img_instructions": "",
+      "remove_avatar": "",
+      "upload_avatar_instructions": "",
+      "edit_account": "",
+      "first_name": "",
+      "last_name": "",
+      "update_sr_title": "",
+      "submit_update_label": "",
+      "notification_settings": "",
+      "subscriptions__label": "",
+      "create_success_message": "",
+      "greeting": "",
+      "update_notification_header": "",
+      "terms_header": "",
+      "accept_checkbox_label": "",
+      "accept_checkbox_label_truncated": "",
+      "not_verified_warning": "",
+      "trusted_not_verified_warning": "",
+      "resend_verification": "",
+      "email_success_notification": "",
+      "email_failure_notiication": ""
+    },
+    "attribute_map": {
+      "cancel": "",
+      "placeholder": "",
+      "auto_map": "",
+      "spreadsheet_cols": "",
+      "col_header_placeholder": "",
+      "available": "",
+      "instructions": ""
+    },
+    "picker": {
+      "remove_all": "",
+      "add_all": "",
+      "no_options": "",
+      "clear_selection": "",
+      "reset": ""
+    },
+    "upload": {
+      "instructions": "",
+      "instructions_with_existing": "",
+      "progress": "",
+      "image_preview": "",
+      "image_preview_alt": ""
+    },
+    "date_picker": {
+      "date_change_sr_status": "",
+      "date_clear_sr_status": ""
+    },
+    "privacy": {
+      "title": "",
+      "instructions": "",
+      "cookies": "",
+      "no_analytics_message": "",
+      "internal_analytics": {
+        "label": "",
+        "description": ""
+      },
+      "google_analytics": {
+        "label": "",
+        "description": ""
+      },
+      "submit_button": "",
+      "account_data": "",
+      "download": {
+        "header": "",
+        "description": "",
+        "button_label": ""
+      },
+      "delete": {
+        "header": "",
+        "description": "",
+        "button_label": "",
+        "confirm_header": "",
+        "confirm_instructions": "",
+        "email_placeholder": "",
+        "email_mismatch_error": "",
+        "confirm_button_label": "",
+        "confirmation_body": "",
+        "confirmation_header": ""
+      }
+    }
+  }
+}
