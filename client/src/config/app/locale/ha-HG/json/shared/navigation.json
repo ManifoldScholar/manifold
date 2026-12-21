@@ -1,0 +1,80 @@
+{
+  "navigation": {
+    "user": {
+      "sign_in": "",
+      "sign_out": "",
+      "log_in": "",
+      "login": "",
+      "log_in_to_manifold": "",
+      "log_out": "",
+      "logout": "",
+      "my_starred": "",
+      "my_notes_comments": "",
+      "back": "",
+      "notifications": "",
+      "notifications_sr_title": "",
+      "edit_profile": "",
+      "edit_profile_sr_title": "",
+      "settings": "",
+      "privacy": ""
+    },
+    "reading_group": {
+      "label": "",
+      "annotations": "",
+      "home": "",
+      "members": "",
+      "details": "",
+      "my_groups": "",
+      "public_groups": "",
+      "create": "",
+      "my_private_annotations": "",
+      "my_public_annotations": ""
+    },
+    "breadcrumbs": {
+      "aria_label": "",
+      "all_journals": "",
+      "issues": "",
+      "all_project_collections": "",
+      "all_projects": ""
+    },
+    "mobile": {
+      "aria_label": "",
+      "submenu_label": ""
+    },
+    "backend": {
+      "enter_admin": "",
+      "exit_admin": "",
+      "enter_editor": "",
+      "exit_editor": "",
+      "exit_author": ""
+    },
+    "library_links": "",
+    "browse_library": "",
+    "browse_projects": "",
+    "see_full_collection": "",
+    "see_all_projects": "",
+    "search_by_keyword": "",
+    "see_all_activity": "",
+    "return_home": "",
+    "visit_page": "",
+    "view_interactive_resource": "",
+    "see_all_issues": "",
+    "see_all_volumes": "",
+    "back": "",
+    "menu": "",
+    "next_entity": "",
+    "primary": "",
+    "secondary": "",
+    "page_links": "",
+    "user_links": "",
+    "skip_to_main": "",
+    "return_to_reader": "",
+    "visit_collection": "",
+    "go_to_page": ""
+  },
+  "external_links": {
+    "view_on_social": "",
+    "share_on_social": "",
+    "opens_in_new": ""
+  }
+}
