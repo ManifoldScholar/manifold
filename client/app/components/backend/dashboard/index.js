@@ -5,7 +5,11 @@ import PageHeader from "components/backend/layout/PageHeader";
 import Authorization from "helpers/authorization";
 import { useTranslation } from "react-i18next";
 
-export default function AdminDashboard() {
+export default function AdminDashboard({
+  projects,
+  journals,
+  analytics: analyticsReport
+}) {
   const authentication = useAuthentication();
   const { t } = useTranslation();
 
@@ -28,25 +32,37 @@ export default function AdminDashboard() {
         title={t("analytics.global_header")}
       />
 
-      <DashboardComponents.Analytics />
+      <DashboardComponents.Analytics report={analyticsReport} />
     </Authorize>
   );
 
   const guts = canSeeAnalytics ? (
     <>
       <div className="left">
-        <DashboardComponents.ProjectsList />
-        <DashboardComponents.JournalsList />
+        <DashboardComponents.ProjectsList
+          projects={projects?.data}
+          projectsMeta={projects?.meta}
+        />
+        <DashboardComponents.JournalsList
+          journals={journals?.data}
+          journalsMeta={journals?.meta}
+        />
       </div>
       <div className="right">{analytics}</div>
     </>
   ) : (
     <>
       <div className="left">
-        <DashboardComponents.ProjectsList />
+        <DashboardComponents.ProjectsList
+          projects={projects?.data}
+          projectsMeta={projects?.meta}
+        />
       </div>
       <div className="right">
-        <DashboardComponents.JournalsList />
+        <DashboardComponents.JournalsList
+          journals={journals?.data}
+          journalsMeta={journals?.meta}
+        />
       </div>
     </>
   );

@@ -1,4 +1,4 @@
-import { Outlet, useLocation, useNavigate } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { projectsAPI } from "api";
 import authorize from "lib/react-router/loaders/authorize";
@@ -10,8 +10,10 @@ import { RegisterBreadcrumbs } from "components/global/atomic/Breadcrumbs";
 import { getProjectBreadcrumbs } from "helpers/breadcrumbs";
 import Dialog from "components/global/dialog";
 import navigation from "helpers/navigation";
-import { useApiCallback, useNotifications } from "hooks";
+import { useNotifications } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, context, url }) => {
   const project = await loadEntity({
@@ -36,14 +38,20 @@ export const loader = async ({ params, context, url }) => {
   return project;
 };
 
+export const action = intentAction({
+  destroy: {
+    mutation: ({ params }) => projectsAPI.destroy(params.id),
+    redirectTo: () => "/backend/projects/all"
+  }
+});
+
 export default function ProjectDetailLayout({ loaderData: project }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const location = useLocation();
   const { confirm, confirmation } = useConfirmation();
   const { addNotification } = useNotifications();
 
-  const destroy = useApiCallback(projectsAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const handleDelete = () => {
     confirm({
@@ -51,7 +59,7 @@ export default function ProjectDetailLayout({ loaderData: project }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await destroy(project.id);
+          await submit("destroy");
           addNotification({
             level: 0,
             id: `PROJECT_DESTROYED_${project.id}`,
@@ -61,7 +69,6 @@ export default function ProjectDetailLayout({ loaderData: project }) {
             }),
             expiration: 5000
           });
-          navigate("/backend/projects/all");
         } catch {
           closeDialog();
           addNotification({

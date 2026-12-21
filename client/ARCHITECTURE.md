@@ -16,7 +16,7 @@ The migration is complete — every route lives under `app/routes/` and follows 
 
 ### Active reference
 
-[`backend_data_patterns.md`](./router-migration-guides/backend_data_patterns.md) — in-depth notes on using the loader and form helpers (`loadEntity`, `loadList`, `loadParallelLists`, `authorize`, `formAction`, `useApiCallback`) along with the drawer, bulk-action, confirmation, and delete patterns. The detailed companion to this guide.
+[`backend_data_patterns.md`](./router-migration-guides/backend_data_patterns.md) — in-depth notes on using the loader and form helpers (`loadEntity`, `loadList`, `loadParallelLists`, `authorize`, `formAction`, `intentAction`) along with the drawer, bulk-action, confirmation, and delete patterns. The detailed companion to this guide.
 
 ### Historical (migration plans & logs)
 
@@ -45,7 +45,9 @@ Loader / Action                          ← reads context.get(routerContext), c
   ↓
 Component                                ← receives loaderData prop, or useOutletContext()
   ↓
-Mutation                                 ← route action OR useApiCallback + revalidate()
+Mutation                                 ← route action (<Form>, FormContainer, or useActionSubmit)
+  ↓
+Revalidation                             ← React Router reruns the page's loaders
 ```
 
 Four layers, each with a single responsibility:
@@ -53,7 +55,10 @@ Four layers, each with a single responsibility:
 - **Middleware** sets up per-request state. Only place that touches cookies directly.
 - **Loaders/actions** are the data layer. They never render and never read URL state directly — `parseListParams` does that.
 - **Components** consume `loaderData` or outlet context. They don't fetch their own primary data.
-- **Mutations** either go through a route `action` (form submissions / CRUD that navigates) or `useApiCallback` (imperative calls). Both call `revalidate()` afterward to refresh loader data.
+- **Mutations** always go through a route `action`, submitted with a form or a fetcher. React Router reruns the page's loaders after every action, so nothing calls `refresh()` or `revalidate()` after a write.
+- **On-demand data** that can't belong to a URL (a modal's list, a drawer's "load more") comes from a resource route under `routes/data/`, loaded with a fetcher.
+
+Components never call the API themselves to read or write. See [§6](#6-forms--mutations) for worked examples of a read, a write and an on-demand load.
 
 The big shift from the old codebase: there is no global store. Per-request data lives on `routerContext`; per-route data lives in the loader's return value; UI state lives in components or context providers.
 
@@ -70,7 +75,8 @@ app/routes/
 ├── backend/                 # admin (auth-gated, server-only loaders)
 ├── read/$textId/            # reader (one text per URL, custom state model)
 ├── lti/deep_linking/        # LTI deep-linking picker (LMS-embedded mini-app)
-└── actions/                 # standalone action endpoints (no UI)
+├── actions/                 # shared action endpoints (no UI), e.g. /actions/comments
+└── data/                    # resource routes for on-demand reads (no UI), e.g. /data/search
 ```
 
 Inside each section, the conventions are:
@@ -241,13 +247,103 @@ deep nesting    → useLoaderEntity(type) / useLoaderCollection(type)
 global state    → useContext(AppContext)
 ```
 
-Outlet context is **minimal and predictable per section** — typically a single entity (`project`, `group`), occasionally a pair (`{ project, collection }`), or `{ entity, closeUrl }` for drawer routes. Don't pass callbacks through context; let children call `useRevalidator()` for refresh.
+Outlet context is **minimal and predictable per section** — typically a single entity (`project`, `group`), occasionally a pair (`{ project, collection }`), or `{ entity, closeUrl }` for drawer routes. Don't pass callbacks through context. Children don't need a refresh callback either: their writes go through actions, and React Router reloads the page's loaders afterward.
+
+Data that can't come from the page's loaders, such as a modal opened on demand, comes from a resource route. See [On-demand reads](#on-demand-reads-resource-routes--useresourceloader).
 
 ---
 
 ## 6. Forms & mutations
 
-### Preferred path: route action + `formAction` helper
+### The pattern in three examples
+
+Every piece of data a component shows comes from one of three places, and every write goes through one place.
+
+**1. A read: route loader + `useLoaderData`.** The route's loader fetches what the page needs. Components read it with `useLoaderData()`, `useRouteLoaderData(routeId)` for a parent's data, or `useOutletContext()` when the parent passes it down.
+
+```jsx
+// app/routes/backend/records/features/_index.jsx
+export const loader = async ({ url, context }) =>
+  loadList({ url, context, fetchFn: featuresAPI.index });
+
+export default function FeaturesList() {
+  const { data: features, meta } = useLoaderData();
+  // ...
+}
+```
+
+Filters and pagination belong in the URL (`usePageParam`, `useListSearchParams`), so changing them reruns the loader. There's no component-level fetching.
+
+**2. A write: route action + `useActionSubmit` (or a form).** A route's `action` performs the write. Forms submit to it through `FormContainer.Form`. For other writes (toggles, deletes, reorders), the action dispatches on an `intent` built with [`intentAction`](./app/lib/react-router/helpers/intentAction.js), and components submit to it with [`useActionSubmit`](./app/hooks/useActionSubmit/index.js):
+
+```jsx
+// same route file
+export const action = intentAction({
+  togglePublished: ({ data }) =>
+    featuresAPI.update(data.id, { attributes: { live: data.live } })
+});
+
+export default function FeaturesList() {
+  const { submit } = useActionSubmit();
+  const togglePublished = feature =>
+    submit("togglePublished", { id: feature.id, live: !feature.attributes.live });
+  // ...
+}
+```
+
+`submit(intent, payload)` returns a promise. It resolves with the action's result once React Router has reloaded the page's loaders, so the UI already shows the change. If the API returns errors, it rejects with an `ActionError` carrying `error.status` and `error.body.errors`. After the write, the loaders reload and the list updates without a manual `refresh()`.
+
+**3. An on-demand load: resource route + `useResourceLoader`.** Some data isn't part of any page: a search modal, a slideshow's next page, the annotations in a reader drawer. A file under `routes/data/` serves it as a resource route, which has a loader and no component:
+
+```js
+// app/routes/data/resource-collections/$id/resources.js
+export const loader = resourceLoader(({ query, params }) =>
+  resourceCollectionsAPI.collectionResources(params.id, query.filters, query.pagination)
+);
+```
+
+A component loads it when needed, using a fetcher:
+
+```jsx
+const { data, meta, loaded } = useResourceLoader(
+  resourcePath(`/data/resource-collections/${id}/resources`, {
+    pagination: { number: page, size: 20 }
+  }),
+  { enabled: open }
+);
+```
+
+`resourcePath` encodes each param as JSON in the query string, and `resourceLoader` decodes it into `query`. The fetcher reloads whenever the path changes. Because fetcher data is revalidated after every action, the result stays current after writes too. If the request fails, the loader returns `{ data: null, error }` instead of throwing, so a failed modal doesn't take down the page's error boundary.
+
+### Where a write's action lives
+
+- **The route that shows the data**, when the component that writes is only used on that route. Call `useActionSubmit()` with no argument to submit to the current route.
+- **A shared action under `routes/actions/`**, when the component appears on many routes (comments, annotations, collecting, reading-group membership). Pass the path, as in `useActionSubmit("/actions/comments")`. These actions use `intentAction` too, with `requireAuth: true`.
+
+### `intentAction` and `useActionSubmit` options
+
+```js
+export const action = intentAction(
+  {
+    // A function returns the API request (or an array, run in order).
+    destroy: ({ data }) => projectsAPI.destroy(data.id),
+    // An object can also redirect after success.
+    archive: {
+      mutation: ({ data }) => projectsAPI.update(data.id, { attributes: { archived: true } }),
+      redirectTo: ({ params }) => `/backend/projects/${params.id}`
+    }
+  },
+  { requireAuth: true, errorMessage: "Couldn't save" }
+);
+```
+
+- A submission without an `intent` runs `save`, so a `formAction` config can be reused as `save: { mutation, redirectTo }` next to other intents.
+- Unknown intents return an error instead of throwing.
+- The caller can pass `redirectTo` in the payload, for example `submit("destroy", { id, redirectTo: "/my/groups" })` to leave a page whose entity was just deleted. Only same-site paths are followed: `//host` and absolute URLs are ignored. The promise resolves with `{ redirected: true }` as the navigation starts, so a toast can still be shown.
+- `useActionSubmit(path, { revalidate: false })` skips reloading loaders. Use it for writes that don't change what's on screen, such as analytics events, creating a subject from a picker, a tree that updates itself optimistically, or deleting the account.
+- Submissions made in quick succession are queued and sent in order, so one doesn't cancel the next.
+
+### Preferred path for forms: route action + `formAction` helper
 
 For any single-mutation form, the action is a one-liner with [`formAction`](./app/lib/react-router/helpers/formAction.js):
 
@@ -328,22 +424,15 @@ The app exposes a global notification system through [`NotificationProvider`](./
 
 ### When to write a manual action
 
-Only when you need:
-- Multi-intent dispatch (`if (intent === "delete") ...`)
-- A return value other than `{ success: true }` or a redirect
+Only when you need a return value other than `{ success: true, result }`, `{ errors }` or a redirect. For several intents on one route, use `intentAction`. Use `unauthorizedError()` for auth gating, which keeps response shapes consistent with `formAction` and `intentAction`.
 
-Use `unauthorizedError()` for auth gating to keep response shapes consistent with `formAction`.
+### Opting out of revalidation
 
-### Imperative mutations: `useApiCallback`
-
-For mutations that don't navigate (inline edits, comments, deletes from a list):
+When an action shouldn't reload every loader on the page, export `shouldRevalidate` from the route. It receives the submitted `json`, so it can skip specific intents. For example, the content-block drawer skips the reload after a delete, because the drawer is about to close:
 
 ```js
-const destroyAnnotation = useApiCallback(annotationsAPI.destroy);
-const { revalidate } = useRevalidator();
-
-await destroyAnnotation(id);
-revalidate();
+export const shouldRevalidate = ({ json, defaultShouldRevalidate }) =>
+  json?.intent === "destroy" ? false : defaultShouldRevalidate;
 ```
 
 ### `throw redirect()`, never `return`
@@ -553,7 +642,9 @@ Before writing a new route, work through this:
   - Parent already authorizes the same ability → don't duplicate.
 - **Mutations?**
   - Form submission → route `action` + `formAction` helper.
-  - Imperative (no nav) → `useApiCallback` + `revalidate()`.
+  - Buttons, toggles, deletes → `intentAction` in the route + `useActionSubmit()` in the component. Don't call `revalidate()` afterward; React Router already reloads the loaders.
+  - A component used across many routes → a shared action under `routes/actions/` + `useActionSubmit("/actions/...")`.
+- **Data loaded on demand (modals, drawers, "load more")?** A resource route under `routes/data/` built with `resourceLoader`, read with `useResourceLoader`.
 - **SSR-incompatible component?** Wrap in `<ClientOnly>`.
 - **Co-located files?** `styles.js`, `filters.js`, `ErrorBoundary.jsx` are auto-excluded from route resolution; everything else under a route directory becomes a route.
 

@@ -1,14 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { useFetcher, useOutletContext, useRevalidator } from "react-router";
+import { useFetcher, useOutletContext } from "react-router";
 import { isArray } from "lodash-es";
 import { projectsAPI, exportTargetsAPI, projectExportationsAPI } from "api";
 import loadList from "lib/react-router/loaders/loadList";
-import formAction from "lib/react-router/helpers/formAction";
-import {
-  useListQueryParams,
-  useApiCallback,
-  useFocusAfterRemoval
-} from "hooks";
+import { useListQueryParams, useFocusAfterRemoval } from "hooks";
 import EntitiesList, {
   Button,
   ProjectExportationRow
@@ -16,6 +11,8 @@ import EntitiesList, {
 import Form from "components/global/form";
 import Authorize from "components/hoc/Authorize";
 import { StyledForm } from "./styles";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, url, context }) => {
   const [listData, targetsResult] = await Promise.all([
@@ -36,29 +33,30 @@ export const loader = async ({ params, url, context }) => {
   return { ...listData, exportTargets: targetsResult.data ?? [] };
 };
 
-export const action = formAction({
-  mutation: ({ data }) => projectExportationsAPI.create(data)
+export const action = intentAction({
+  save: {
+    mutation: ({ data }) => projectExportationsAPI.create(data)
+  },
+  destroy: ({ data }) => projectExportationsAPI.destroy(data.id)
 });
 
 export default function ProjectExports({ loaderData }) {
   const { t } = useTranslation();
   const project = useOutletContext();
   const fetcher = useFetcher();
-  const { revalidate } = useRevalidator();
 
   const { data: projectExportations, meta, exportTargets } = loaderData;
 
   useListQueryParams({ initSize: 20 });
 
-  const deleteExportation = useApiCallback(projectExportationsAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const { listRef, rememberRemoval } =
     useFocusAfterRemoval(projectExportations);
 
   const onDelete = async projectExportation => {
     rememberRemoval(projectExportation.id);
-    await deleteExportation(projectExportation.id);
-    revalidate();
+    await submit("destroy", { id: projectExportation.id });
   };
 
   const exportTargetSelectOptions = () => {

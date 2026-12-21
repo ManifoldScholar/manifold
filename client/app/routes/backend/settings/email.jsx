@@ -2,15 +2,19 @@ import { useCallback } from "react";
 import { useOutletContext, useFetcher } from "react-router";
 import { useTranslation } from "react-i18next";
 import { settingsAPI, testMailsAPI } from "api";
-import formAction from "lib/react-router/helpers/formAction";
-import { useApiCallback, useNotifications } from "hooks";
+import { useNotifications } from "hooks";
 import Layout from "components/backend/layout";
 import Form from "components/global/form";
 import FormContainer from "components/global/form/Container";
 import PageHeader from "components/backend/layout/PageHeader";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
-export const action = formAction({
-  mutation: ({ data }) => settingsAPI.update(null, data)
+export const action = intentAction({
+  save: {
+    mutation: ({ data }) => settingsAPI.update(null, data)
+  },
+  sendTestEmail: () => testMailsAPI.create()
 });
 
 export default function SettingsEmailRoute() {
@@ -18,7 +22,7 @@ export default function SettingsEmailRoute() {
   const settings = useOutletContext();
   const fetcher = useFetcher();
 
-  const sendTestEmail = useApiCallback(testMailsAPI.create);
+  const { submit } = useActionSubmit();
 
   const { addNotification } = useNotifications();
 
@@ -26,7 +30,7 @@ export default function SettingsEmailRoute() {
     async event => {
       event.preventDefault();
       try {
-        await sendTestEmail();
+        await submit("sendTestEmail");
         addNotification({
           level: 0,
           id: `TEST_EMAIL_SENT`,
@@ -44,7 +48,7 @@ export default function SettingsEmailRoute() {
         });
       }
     },
-    [sendTestEmail, addNotification, t]
+    [submit, addNotification, t]
   );
 
   return (

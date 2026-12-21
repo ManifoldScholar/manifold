@@ -1,86 +1,25 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useCallback } from "react";
 import EntitiesList, {
   Button,
   Search,
   JournalRow
 } from "components/backend/list/EntitiesList";
-import { useFetch, usePaginationState } from "hooks";
-import { journalsAPI } from "api";
-import { identity, pickBy } from "lodash-es";
 import { useTranslation } from "react-i18next";
+import { useDashboardList, JOURNAL_FILTER_PARAMS } from "./listParams";
 
-const FILTER_PARAMS = [
-  {
-    label: "Search...",
-    name: "keyword",
-    value: ""
-  },
-  {
-    label: "Draft",
-    name: "draft",
-    value: "",
-    options: [
-      { label: "All journals", value: "" },
-      { label: "Only draft journals", value: "true" },
-      { label: "Only published journals", value: "false" }
-    ]
-  },
-  {
-    label: "Order",
-    name: "order",
-    value: "updated_at DESC",
-    options: [
-      { label: "Most recently updated", value: "updated_at ASC" },
-      { label: "Alphabetical by title", value: "sort_title ASC" },
-      { label: "Newest journals first", value: "created_at DESC" },
-      { label: "Oldest journals first", value: "created_at ASC" }
-    ]
-  }
-];
-
-function buildInitialValues(params) {
-  const values = {};
-  params.forEach(p => {
-    values[p.name] = p.value || "";
-  });
-  return values;
-}
-
-const INITIAL_VALUES = buildInitialValues(FILTER_PARAMS);
-
-export default function JournalsList() {
-  const [pagination, setPageNumber] = usePaginationState(1, 5);
-  const [values, setValues] = useState(INITIAL_VALUES);
+export default function JournalsList({ journals, journalsMeta }) {
   const [message, setMessage] = useState(null);
+  const { values, setParam, reset, setPageNumber } = useDashboardList(
+    "journals",
+    JOURNAL_FILTER_PARAMS
+  );
   const { t } = useTranslation();
 
-  const setParam = useCallback((paramLike, value) => {
-    const name = typeof paramLike === "object" ? paramLike.name : paramLike;
-    const param = FILTER_PARAMS.find(p => p.name === name);
-    const key = param?.as || param?.name || name;
-    setValues(prev => ({ ...prev, [key]: value }));
-  }, []);
-
   const onReset = useCallback(() => {
-    setValues(INITIAL_VALUES);
+    reset();
     setMessage("Search and filters reset.");
     setTimeout(() => setMessage(null), 1000);
-  }, []);
-
-  const searchParams = useMemo(() => pickBy(values, identity), [values]);
-
-  const filtersWithDefaults = useMemo(
-    () => ({
-      withUpdateOrIssueUpdateAbility: true,
-      ...searchParams
-    }),
-    [searchParams]
-  );
-
-  const { data: journals, meta: journalsMeta } = useFetch(
-    () => journalsAPI.index(filtersWithDefaults, pagination),
-    [filtersWithDefaults, pagination]
-  );
+  }, [reset]);
 
   if (!journals) return null;
 
@@ -121,10 +60,9 @@ export default function JournalsList() {
           search={
             <Search
               searchStyle="vertical"
-              onFilterChange={() => setPageNumber(1)}
               onReset={onReset}
               setParam={setParam}
-              params={FILTER_PARAMS}
+              params={JOURNAL_FILTER_PARAMS}
               values={values}
             />
           }

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useOutletContext, useNavigate, useRevalidator } from "react-router";
+import { useOutletContext, useNavigate } from "react-router";
 import { collaboratorsAPI, textsAPI } from "api";
 import OutletWithDrawers from "components/global/router/OutletWithDrawers";
 import EntitiesList, {
@@ -8,19 +8,30 @@ import EntitiesList, {
 } from "components/backend/list/EntitiesList";
 import Authorization from "helpers/authorization";
 import Dialog from "components/global/dialog";
-import { useApiCallback, useFocusAfterRemoval } from "hooks";
+import { useFocusAfterRemoval } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 const authorization = new Authorization();
 
 /* Rows are keyed by maker, not the flattened-collaborator id that `entity.id` returns */
 const getMakerId = collaborator => collaborator.relationships?.maker?.id;
 
+export const action = intentAction({
+  removeMaker: ({ data, params }) =>
+    collaboratorsAPI.destroy("texts", params.id, { maker: data.makerId }),
+  reorder: ({ data, params }) =>
+    textsAPI.update(params.id, {
+      attributes: {},
+      relationships: { collaborators: { data: data.collaborators } }
+    })
+});
+
 export default function TextCollaboratorsLayout() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const text = useOutletContext();
-  const { revalidate } = useRevalidator();
   const { confirm, confirmation } = useConfirmation();
 
   const closeUrl = `/backend/projects/text/${text.id}/collaborators`;
@@ -30,8 +41,7 @@ export default function TextCollaboratorsLayout() {
     ability: "updateMakers"
   });
 
-  const destroyCollaborator = useApiCallback(collaboratorsAPI.destroy);
-  const updateText = useApiCallback(textsAPI.update);
+  const { submit } = useActionSubmit();
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(
     text?.relationships?.flattenedCollaborators,
@@ -43,9 +53,8 @@ export default function TextCollaboratorsLayout() {
       heading: t("modals.remove_contributor"),
       callback: async closeDialog => {
         rememberRemoval(makerId);
-        await destroyCollaborator("texts", text.id, { maker: makerId });
+        await submit("removeMaker", { makerId });
         closeDialog();
-        revalidate();
       }
     });
   };
@@ -60,14 +69,8 @@ export default function TextCollaboratorsLayout() {
       )
       .flat();
 
-    const { errors } = await updateText(text.id, {
-      attributes: {},
-      relationships: { collaborators: { data } }
-    });
-
-    if (errors) {
-      revalidate();
-    }
+    // The page reloads afterwards, so a failed reorder snaps back
+    await submit("reorder", { collaborators: data }).catch(() => {});
   };
 
   const onEdit = id => {

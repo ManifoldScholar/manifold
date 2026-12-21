@@ -1,11 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { useRevalidator } from "react-router";
 import { readingGroupsAPI, bulkDeleteAPI } from "api";
 import authorize from "lib/react-router/loaders/authorize";
 import loadList from "lib/react-router/loaders/loadList";
 import {
   useListQueryParams,
-  useApiCallback,
   useNotifications,
   useFocusAfterRemoval
 } from "hooks";
@@ -22,6 +20,8 @@ import {
   BulkActionButtons
 } from "components/backend/list/EntitiesList/List/bulkActions";
 import { INIT_FILTERS, INIT_SEARCH_PROPS } from "./filters";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ context, url }) => {
   await authorize({
@@ -41,9 +41,13 @@ export const loader = async ({ context, url }) => {
   });
 };
 
+export const action = intentAction({
+  destroy: ({ data }) => readingGroupsAPI.destroy(data.id),
+  bulkDelete: ({ data }) => bulkDeleteAPI.readingGroups(data.params)
+});
+
 export default function GroupsLayout({ loaderData }) {
   const { t } = useTranslation();
-  const { revalidate } = useRevalidator();
   const { confirm, confirmation } = useConfirmation();
   const { addNotification } = useNotifications();
 
@@ -74,8 +78,7 @@ export default function GroupsLayout({ loaderData }) {
     bulkSelectionEmpty
   );
 
-  const destroyRG = useApiCallback(readingGroupsAPI.destroy);
-  const bulkDelete = useApiCallback(bulkDeleteAPI.readingGroups);
+  const { submit } = useActionSubmit();
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(readingGroups);
 
@@ -85,9 +88,8 @@ export default function GroupsLayout({ loaderData }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         rememberRemoval(id);
-        await destroyRG(id);
+        await submit("destroy", { id });
         closeDialog();
-        revalidate();
       }
     });
   };
@@ -107,7 +109,7 @@ export default function GroupsLayout({ loaderData }) {
         const params = bulkSelection.filters
           ? { filters: bulkSelection.filters, ids: [] }
           : { filters: {}, ids: bulkSelection.ids };
-        const res = await bulkDelete(params);
+        const { result: res } = await submit("bulkDelete", { params });
         const total = res.bulk_deletions.total;
         addNotification({
           level: 0,
@@ -120,7 +122,6 @@ export default function GroupsLayout({ loaderData }) {
           expiration: 5000
         });
         closeDialog();
-        revalidate();
         resetBulkSelection();
       }
     });

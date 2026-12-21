@@ -44,7 +44,7 @@ describe("formAction", () => {
     const errors = [{ detail: "can't be blank" }];
     mockApi({ "PUT /api/v1/projects/1": { status: 422, errors } });
     const result = await formAction({ mutation })(actionArgs(data));
-    expect(result).toEqual({ errors });
+    expect(result).toEqual({ errors, status: 422 });
   });
 
   it("refuses anonymous requests when a login is required", async () => {

@@ -1,11 +1,10 @@
 import PropTypes from "prop-types";
-import { useNavigate, useRevalidator, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import ListItem from "./ListItem";
 import EntitiesList from "components/backend/list/EntitiesList";
 import withScreenReaderStatus from "components/hoc/withScreenReaderStatus";
-import { projectCollectionsAPI } from "api";
-import { useApiCallback } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 
 function ProjectCollectionList(props) {
   const { projectCollections, setScreenReaderStatus } = props ?? {};
@@ -14,13 +13,12 @@ function ProjectCollectionList(props) {
   const { t } = useTranslation();
 
   const navigate = useNavigate();
-  const { revalidate } = useRevalidator();
 
   const onCollectionSelect = collection => {
     navigate(`/backend/projects/project-collections/${collection.id}`);
   };
 
-  const updateProjectCollection = useApiCallback(projectCollectionsAPI.update);
+  const { submit } = useActionSubmit("/actions/project-collections");
 
   const onCollectionOrderChange = async result => {
     const { id: collectionId, title, position, announce, callback } = result;
@@ -30,8 +28,7 @@ function ProjectCollectionList(props) {
       position
     });
 
-    await updateProjectCollection(collectionId, changes);
-    revalidate();
+    await submit("update", { id: collectionId, ...changes });
 
     if (announce) {
       setScreenReaderStatus(announcement);
@@ -44,8 +41,7 @@ function ProjectCollectionList(props) {
 
   const onToggleVisibility = (pc, visible) => {
     const changes = { attributes: { visible } };
-    updateProjectCollection(pc.id, changes);
-    revalidate();
+    submit("update", { id: pc.id, ...changes });
   };
 
   return (

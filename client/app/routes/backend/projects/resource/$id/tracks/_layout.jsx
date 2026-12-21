@@ -1,16 +1,18 @@
 import { useTranslation } from "react-i18next";
-import { useOutletContext, useRevalidator } from "react-router";
+import { useOutletContext } from "react-router";
 import textTracksAPI from "api/resources/textTracks";
 import EntitiesList, {
   Button,
   TextTrackRow
 } from "components/backend/list/EntitiesList";
-import { useApiCallback, useNotifications, useFocusAfterRemoval } from "hooks";
+import { useNotifications, useFocusAfterRemoval } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
 import PageHeader from "components/backend/layout/PageHeader";
 import OutletWithDrawers from "components/global/router/OutletWithDrawers";
 import Dialog from "components/global/dialog";
 import loadList from "lib/react-router/loaders/loadList";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, url, context }) => {
   const result = await loadList({
@@ -22,16 +24,17 @@ export const loader = async ({ params, url, context }) => {
   return result?.data ?? [];
 };
 
+export const action = intentAction({
+  destroy: ({ data, params }) => textTracksAPI.destroy(params.id, data.id)
+});
+
 export default function TracksLayout({ loaderData: tracks }) {
   const { t } = useTranslation();
   const resource = useOutletContext();
   const { confirm, confirmation } = useConfirmation();
-  const { revalidate } = useRevalidator();
   const { addNotification } = useNotifications();
 
-  const destroyTrack = useApiCallback(id => {
-    return textTracksAPI.destroy(resource.id, id);
-  });
+  const { submit } = useActionSubmit();
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(tracks);
 
@@ -42,8 +45,7 @@ export default function TracksLayout({ loaderData: tracks }) {
       callback: async closeDialog => {
         try {
           rememberRemoval(id);
-          await destroyTrack(id);
-          revalidate();
+          await submit("destroy", { id });
           closeDialog();
         } catch {
           closeDialog();

@@ -2,19 +2,17 @@ import { useState } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { SearchResultsControlledProvider } from "hooks/search/useSearchResults";
-import { useFetch } from "hooks";
+import useResourceLoader, { resourcePath } from "hooks/useResourceLoader";
 import Dialog from "components/global/dialog";
 import SearchQuery from "components/global/search/query";
 import SearchResults from "components/global/search/results";
-import { searchResultsAPI } from "api";
 
 function SearchDialog({ onClose, header, labelledBy, describedBy }) {
   const [query, setQuery] = useState({ page: { number: 1, size: 5 } });
 
-  const { data: results, meta: resultsMeta } = useFetch(
-    () => searchResultsAPI.index(query),
-    [query],
-    { condition: !!query.keyword }
+  const { data: results, meta: resultsMeta } = useResourceLoader(
+    resourcePath("/data/search", { query }),
+    { enabled: !!query.keyword }
   );
 
   const { t } = useTranslation();

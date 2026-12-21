@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import PropTypes from "prop-types";
-import { projectsAPI } from "api";
-import { useFetch, usePaginationState, useListFilters } from "hooks";
+import { usePaginationState, useListFilters } from "hooks";
+import useResourceLoader, { resourcePath } from "hooks/useResourceLoader";
 import Utility from "components/global/utility";
 import ResourceList from "components/frontend/resource-list/List";
 import ButtonGroup from "./ButtonGroup";
@@ -31,9 +31,11 @@ export default function ResourcesList({
 
   const [pagination, setPage] = usePaginationState(1, 5);
 
-  const { data: resources, meta: resourcesMeta } = useFetch(
-    () => projectsAPI.resources(projectId, filters, pagination),
-    [projectId, filters, pagination]
+  const { data: resources, meta: resourcesMeta } = useResourceLoader(
+    resourcePath(`/data/projects/${projectId}/resources`, {
+      filters,
+      pagination
+    })
   );
 
   const onPageChange = page => e => {

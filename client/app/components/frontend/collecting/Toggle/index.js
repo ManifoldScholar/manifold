@@ -1,12 +1,11 @@
 import { useState, useEffect, useRef, useId } from "react";
 import PropTypes from "prop-types";
-import { useRevalidator } from "react-router";
-import { collectingAPI } from "api";
+import useActionSubmit from "hooks/useActionSubmit";
 import Popover from "components/frontend/collecting/Popover";
 import Text from "./Text";
 import Icons from "./Icons";
 import { inCollections } from "../helpers";
-import { useApiCallback, useAuthentication, useReadingGroups } from "hooks";
+import { useAuthentication, useReadingGroups } from "hooks";
 import * as Styled from "./styles";
 
 const COLLECTABLE_TYPE_RESTRICTED_LIST = ["journals"];
@@ -89,9 +88,23 @@ function CollectingToggle({
 
   const { currentUser } = useAuthentication();
 
-  const { revalidate } = useRevalidator();
-  const collect = useApiCallback(collectingAPI.collect);
-  const remove = useApiCallback(collectingAPI.remove);
+  const { submit } = useActionSubmit("/actions/collect");
+  // The action needs only what identifies each side
+  const sendCollecting = (intent, collection) =>
+    submit(intent, {
+      collectables: [
+        {
+          id: collectable.id,
+          type: collectable.type,
+          attributes: {
+            isJournalIssue: collectable.attributes?.isJournalIssue
+          },
+          groupingId: collectable.groupingId,
+          position: collectable.position
+        }
+      ],
+      collection: { id: collection.id, type: collection.type }
+    });
 
   const collected = inCollections(collectable, currentUser, ...myReadingGroups);
 
@@ -119,8 +132,7 @@ function CollectingToggle({
     setHovered(false);
     setIsCollecting(true);
     try {
-      await collect([collectable], collection);
-      await revalidate();
+      await sendCollecting("collect", collection);
     } finally {
       setIsCollecting(false);
     }
@@ -128,8 +140,7 @@ function CollectingToggle({
 
   async function doRemove(collection = currentUser) {
     setHovered(false);
-    await remove([collectable], collection);
-    await revalidate();
+    await sendCollecting("remove", collection);
     if (onUncollect) onUncollect(collection);
   }
 

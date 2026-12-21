@@ -1,20 +1,18 @@
 import { useCallback } from "react";
 import PropTypes from "prop-types";
-import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import Layout from "components/backend/layout";
 import useCollapseContext from "components/global/Collapse/useCollapseContext";
-import { readingGroupsAPI } from "api";
-import { useApiCallback, useConfirmation } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
+import { useConfirmation } from "hooks";
 import Dialog from "components/global/dialog";
 
 export default function DrawerHeader({ readingGroup }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { confirm: confirmDelete, confirmation: deleteConfirmation } =
     useConfirmation();
 
-  const destroyGroup = useApiCallback(readingGroupsAPI.destroy);
+  const { submit } = useActionSubmit("/actions/reading-groups");
 
   const handleDelete = useCallback(() => {
     const heading = t("messages.reading_group.destroy_heading");
@@ -24,15 +22,17 @@ export default function DrawerHeader({ readingGroup }) {
       message,
       callback: async closeDialog => {
         try {
-          await destroyGroup(readingGroup.id);
-          navigate("/my/groups");
+          await submit("destroy", {
+            id: readingGroup.id,
+            redirectTo: "/my/groups"
+          });
           closeDialog();
         } catch (err) {
           console.error(err);
         }
       }
     });
-  }, [confirmDelete, t, readingGroup.id, navigate, destroyGroup]);
+  }, [confirmDelete, t, readingGroup.id, submit]);
 
   const { toggleProps } = useCollapseContext();
 

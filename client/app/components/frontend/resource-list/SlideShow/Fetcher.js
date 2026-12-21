@@ -1,7 +1,6 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
-import { resourceCollectionsAPI } from "api";
-import { useFetch } from "hooks";
+import useResourceLoader, { resourcePath } from "hooks/useResourceLoader";
 import ResourceCollectionSlideshow from "components/frontend/resource-list/SlideShow";
 import ResourceCollectionEmpty from "components/frontend/resource-collection/Preview/Empty";
 
@@ -16,15 +15,14 @@ export default function ResourceSlideshowFetcher({
     data,
     meta: fetchedMeta,
     loaded
-  } = useFetch(
-    () =>
-      resourceCollectionsAPI.collectionResources(
-        resourceCollection.id,
-        {},
-        { number: page ?? 1, size: 20 }
-      ),
-    [resourceCollection.id, page],
-    { condition: page !== null }
+  } = useResourceLoader(
+    resourcePath(
+      `/data/resource-collections/${resourceCollection.id}/resources`,
+      {
+        pagination: { number: page ?? 1, size: 20 }
+      }
+    ),
+    { enabled: page !== null }
   );
 
   const resources = data ?? initialResources ?? [];

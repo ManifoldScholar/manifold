@@ -1,17 +1,33 @@
 import { useRef, useCallback, useEffect, useState } from "react";
-import { useRevalidator } from "react-router";
-import { useApiCallback } from "hooks";
-import { ingestionsAPI } from "api";
+import { useFetcher, useRevalidator } from "react-router";
+import { resourcePath } from "hooks/useResourceLoader";
 
+/*
+ * While an ingestion runs, polls its log messages every second and its state
+ * every three, through fetchers. Once it finishes, polling stops a few seconds
+ * later and the page reloads its data.
+ */
 export default function useFetchIngestionMessages(id, setLog) {
   const { revalidate } = useRevalidator();
+  const messagesFetcher = useFetcher();
+  const ingestionFetcher = useFetcher();
 
   const intervalRef = useRef(null);
   const ingestionIntervalRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const logIds = useRef([]);
-
   const startTime = useRef(null);
+
+  // Intervals outlive renders, so they call the latest load functions
+  const loadMessages = useRef(messagesFetcher.load);
+  loadMessages.current = messagesFetcher.load;
+  const loadIngestion = useRef(ingestionFetcher.load);
+  loadIngestion.current = ingestionFetcher.load;
+
+  const stopPollingIngestion = () => {
+    clearInterval(ingestionIntervalRef.current);
+    ingestionIntervalRef.current = null;
+  };
 
   const endPolling = useCallback(() => {
     if (intervalRef.current) {
@@ -21,63 +37,35 @@ export default function useFetchIngestionMessages(id, setLog) {
     setLoading(false);
     logIds.current = [];
     revalidate();
-  }, [setLoading, logIds, revalidate]);
+  }, [revalidate]);
 
-  const appendToLog = useCallback(
-    message => {
-      if (message[0] === "DEBUG") return;
-      setLog(log => log.concat("\n").concat(message[1]));
-    },
-    [setLog]
-  );
-
-  const processMessage = useCallback(
-    message => {
-      if (!message.id || !message.payload) return;
+  const messages = messagesFetcher.data?.data;
+  useEffect(() => {
+    if (!messages) return;
+    messages.forEach(({ attributes: message }) => {
+      if (!message?.id || !message.payload) return;
       if (logIds.current.includes(message.id)) return;
-
       logIds.current = [...logIds.current, message.id];
+      if (message.kind === "log" && message.payload[0] !== "DEBUG")
+        setLog(log => log.concat("\n").concat(message.payload[1]));
+    });
+  }, [messages, setLog]);
 
-      if (message.kind === "log") {
-        appendToLog(message.payload);
-      }
-    },
-    [appendToLog, logIds]
-  );
-
-  const fetchMessages = useApiCallback(ingestionsAPI.messages, {
-    silent: true
-  });
-
-  const fetchIngestion = useApiCallback(ingestionsAPI.show, { silent: true });
-
-  const startPollingIngestion = useCallback(() => {
-    if (ingestionIntervalRef.current) return;
-
-    ingestionIntervalRef.current = setInterval(async () => {
-      try {
-        const { data: ingestion, errors } = await fetchIngestion(id);
-
-        if (!errors) {
-          const { state } = ingestion.attributes ?? {};
-          if (state === "finished") {
-            clearInterval(ingestionIntervalRef.current);
-            ingestionIntervalRef.current = null;
-            setTimeout(() => {
-              endPolling();
-            }, 8000);
-          }
-        }
-      } catch (error) {
-        console.debug(error);
-      }
-    }, 3000);
-  }, [fetchIngestion, id, endPolling]);
+  const ingestionState = ingestionFetcher.data?.data?.attributes?.state;
+  useEffect(() => {
+    if (ingestionState !== "finished" || !ingestionIntervalRef.current) return;
+    stopPollingIngestion();
+    setTimeout(endPolling, 8000);
+  }, [ingestionState, endPolling]);
 
   const startPolling = useCallback(() => {
     if (intervalRef.current) return;
 
-    startPollingIngestion();
+    if (!ingestionIntervalRef.current)
+      ingestionIntervalRef.current = setInterval(
+        () => loadIngestion.current(`/data/ingestions/${id}/state`),
+        3000
+      );
 
     setLoading(true);
 
@@ -85,21 +73,20 @@ export default function useFetchIngestionMessages(id, setLog) {
     now.setSeconds(now.getSeconds() - 5);
     startTime.current = now.toISOString();
 
-    intervalRef.current = setInterval(async () => {
-      try {
-        const { data, errors } = await fetchMessages(id, startTime.current);
-
-        if (!errors) {
-          data.forEach(m => processMessage(m.attributes));
-        }
-      } catch (error) {
-        console.debug(error);
-      }
-    }, 1000);
-  }, [fetchMessages, processMessage, id, startPollingIngestion]);
+    intervalRef.current = setInterval(
+      () =>
+        loadMessages.current(
+          resourcePath(`/data/ingestions/${id}/messages`, {
+            since: startTime.current
+          })
+        ),
+      1000
+    );
+  }, [id]);
 
   useEffect(() => {
     return () => {
+      stopPollingIngestion();
       endPolling();
     };
     /* eslint-disable-next-line react-hooks/exhaustive-deps -- stop polling only on unmount */

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useOutletContext } from "react-router";
 import {
   AnalyticsFactory,
@@ -6,24 +5,25 @@ import {
   RangePicker
 } from "components/backend/analytics";
 import useAnalyticsReport from "hooks/useAnalyticsReport";
+import loadAnalytics from "lib/react-router/loaders/loadAnalytics";
 
-export default function TextAnalytics() {
+export const loader = ({ url, context, params }) =>
+  loadAnalytics({
+    url,
+    context,
+    report: "text",
+    params: { record_type: "Text", record_id: params.id }
+  });
+
+export default function TextAnalytics({ loaderData }) {
   const text = useOutletContext();
 
   const {
     analytics,
-    fetchAnalytics,
     updateAnalyticsRange,
     analyticsStartDate,
     analyticsEndDate
-  } = useAnalyticsReport();
-
-  useEffect(() => {
-    fetchAnalytics("text", {
-      record_type: "Text",
-      record_id: text.id
-    });
-  }, [text.id, fetchAnalytics]);
+  } = useAnalyticsReport(loaderData);
 
   return (
     <Grid columns={3}>

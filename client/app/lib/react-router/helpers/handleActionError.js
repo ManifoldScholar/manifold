@@ -15,9 +15,12 @@ export default function handleActionError(
     throw error;
   }
 
-  // ApiClient rejects with { body: { errors: [...] } } for JSON:API errors
+  // ApiClient rejects with { status, body: { errors: [...] } } for JSON:API
+  // errors. The status lets callers tell, say, a conflict from a failure.
   if (error?.body?.errors) {
-    return { errors: error.body.errors };
+    return error.status
+      ? { errors: error.body.errors, status: error.status }
+      : { errors: error.body.errors };
   }
 
   // Network errors, non-JSON responses

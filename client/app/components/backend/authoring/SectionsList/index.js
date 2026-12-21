@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { useRevalidator } from "react-router";
 import PropTypes from "prop-types";
 import EntitiesList from "components/backend/list/EntitiesList";
 import Section from "./SectionListItem";
-import { sectionsAPI } from "api";
-import { useApiCallback, useFocusAfterRemoval } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
+import { useFocusAfterRemoval } from "hooks";
 import { useTranslation } from "react-i18next";
 import * as Styled from "./styles";
 import withScreenReaderStatus from "components/hoc/withScreenReaderStatus";
@@ -18,8 +17,7 @@ function SectionsList({
   setScreenReaderStatus
 }) {
   const { t } = useTranslation();
-  const { revalidate } = useRevalidator();
-  const updateSection = useApiCallback(sectionsAPI.update);
+  const { submit } = useActionSubmit("/actions/text-sections");
   const [error, setError] = useState(null);
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(sections);
@@ -33,17 +31,16 @@ function SectionsList({
 
   const onReorder = async ({ id, title, position, ...rest }) => {
     setError(null);
-    const res = await updateSection(id, { attributes: { position } });
-    if (res?.errors) {
-      setError("reorder");
-    } else {
+    // Resolves once the page has reloaded: drag reorders update the list
+    // locally, keyboard reorders rely on the reloaded order to move the item.
+    try {
+      await submit("update", { id, attributes: { position } });
       setScreenReaderStatus(
         t("actions.dnd.moved_to_position", { title, position })
       );
+    } catch {
+      setError("reorder");
     }
-    // Drag reorders update the list locally; keyboard reorders rely on the
-    // refetched order to move the item.
-    await revalidate();
 
     if (typeof rest.callback === "function") rest.callback();
   };

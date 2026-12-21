@@ -1,4 +1,4 @@
-import { Outlet, useNavigate } from "react-router";
+import { Outlet } from "react-router";
 import { useTranslation } from "react-i18next";
 import { readingGroupsAPI } from "api";
 import loadEntity from "lib/react-router/loaders/loadEntity";
@@ -8,9 +8,11 @@ import HeadContent from "components/global/HeadContent";
 import { RegisterBreadcrumbs } from "components/global/atomic/Breadcrumbs";
 import Dialog from "components/global/dialog";
 import navigation from "helpers/navigation";
-import { useApiCallback, useNotifications } from "hooks";
+import { useNotifications } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
 import { capitalize } from "lodash-es";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, context, url }) => {
   return loadEntity({
@@ -20,15 +22,19 @@ export const loader = async ({ params, context, url }) => {
   });
 };
 
+export const action = intentAction({
+  destroy: {
+    mutation: ({ params }) => readingGroupsAPI.destroy(params.id),
+    redirectTo: () => "/backend/groups"
+  }
+});
+
 export default function GroupDetailLayout({ loaderData: readingGroup }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { confirm, confirmation } = useConfirmation();
   const { addNotification } = useNotifications();
 
-  const destroy = useApiCallback(readingGroupsAPI.destroy, {
-    removes: readingGroup
-  });
+  const { submit } = useActionSubmit();
 
   const handleDelete = () => {
     confirm({
@@ -36,7 +42,7 @@ export default function GroupDetailLayout({ loaderData: readingGroup }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await destroy(readingGroup.id);
+          await submit("destroy");
           addNotification({
             level: 0,
             id: `READING_GROUP_DESTROYED_${readingGroup.id}`,
@@ -46,7 +52,6 @@ export default function GroupDetailLayout({ loaderData: readingGroup }) {
             }),
             expiration: 5000
           });
-          navigate("/backend/groups");
         } catch {
           closeDialog();
           addNotification({

@@ -1,13 +1,15 @@
 import { useTranslation } from "react-i18next";
-import { useOutletContext, useRevalidator } from "react-router";
+import { useOutletContext } from "react-router";
 import { readingGroupsAPI, readingGroupMembershipsAPI } from "api";
 import loadList from "lib/react-router/loaders/loadList";
-import { useApiCallback, useFocusAfterRemoval } from "hooks";
+import { useFocusAfterRemoval } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
 import Dialog from "components/global/dialog";
 import EntitiesList, {
   ReadingGroupMemberRow
 } from "components/backend/list/EntitiesList";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, url, context }) => {
   return loadList({
@@ -22,15 +24,18 @@ export const loader = async ({ params, url, context }) => {
   });
 };
 
+export const action = intentAction({
+  destroy: ({ data }) => readingGroupMembershipsAPI.destroy(data.id)
+});
+
 export default function GroupMembers({ loaderData }) {
   const { t } = useTranslation();
   const { readingGroup } = useOutletContext() || {};
-  const { revalidate } = useRevalidator();
   const { confirm, confirmation } = useConfirmation();
 
   const { data, meta } = loaderData;
 
-  const deleteMembership = useApiCallback(readingGroupMembershipsAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(data);
 
@@ -40,9 +45,8 @@ export default function GroupMembers({ loaderData }) {
       message: t("modals.delete_membership_body"),
       callback: async closeDialog => {
         rememberRemoval(id);
-        await deleteMembership(id);
+        await submit("destroy", { id });
         closeDialog();
-        revalidate();
       }
     });
   };

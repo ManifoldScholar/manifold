@@ -14,13 +14,77 @@ type Pages = {
   "/": {
     params: {};
   };
+  "/data/resource-collections/:id/annotations": {
+    params: {
+      "id": string;
+    };
+  };
+  "/data/resource-collections/:id/resources": {
+    params: {
+      "id": string;
+    };
+  };
+  "/data/projects/:id/resource-collections": {
+    params: {
+      "id": string;
+    };
+  };
+  "/data/sections/:sectionId/annotations": {
+    params: {
+      "sectionId": string;
+    };
+  };
+  "/data/reading-groups/:id/annotations": {
+    params: {
+      "id": string;
+    };
+  };
   "/actions/reading-group-membership": {
     params: {};
+  };
+  "/data/texts/:id/ingestion-sources": {
+    params: {
+      "id": string;
+    };
+  };
+  "/data/reading-groups/:id/details": {
+    params: {
+      "id": string;
+    };
   };
   "/actions/reading-group-settings": {
     params: {};
   };
+  "/data/resources/:id/annotations": {
+    params: {
+      "id": string;
+    };
+  };
   "/actions/reading-group-status": {
+    params: {};
+  };
+  "/data/ingestions/:id/messages": {
+    params: {
+      "id": string;
+    };
+  };
+  "/actions/project-collections": {
+    params: {};
+  };
+  "/data/projects/:id/resources": {
+    params: {
+      "id": string;
+    };
+  };
+  "/data/ingestions/:id/state": {
+    params: {
+      "id": string;
+    };
+  };
+  "/actions/action-callouts": {
+    params: {};
+  };
+  "/actions/analytic-events": {
     params: {};
   };
   "/actions/forgot-password": {
@@ -29,10 +93,43 @@ type Pages = {
   "/actions/resource-create": {
     params: {};
   };
+  "/actions/text-categories": {
+    params: {};
+  };
+  "/data/collaborator-roles": {
+    params: {};
+  };
+  "/actions/content-blocks": {
+    params: {};
+  };
+  "/actions/reading-groups": {
+    params: {};
+  };
   "/actions/update-profile": {
     params: {};
   };
+  "/actions/text-sections": {
+    params: {};
+  };
+  "/actions/entitlements": {
+    params: {};
+  };
   "/actions/flag-content": {
+    params: {};
+  };
+  "/actions/annotations": {
+    params: {};
+  };
+  "/data/me/annotations": {
+    params: {};
+  };
+  "/actions/ingestions": {
+    params: {};
+  };
+  "/actions/comments": {
+    params: {};
+  };
+  "/actions/subjects": {
     params: {};
   };
   "/lti/deep_linking": {
@@ -65,6 +162,15 @@ type Pages = {
   "/actions/login": {
     params: {};
   };
+  "/actions/texts": {
+    params: {};
+  };
+  "/actions/users": {
+    params: {};
+  };
+  "/data/comments": {
+    params: {};
+  };
   "/read/:textId": {
     params: {
       "textId": string;
@@ -81,6 +187,15 @@ type Pages = {
       "textId": string;
       "sectionId": string;
     };
+  };
+  "/data/search": {
+    params: {};
+  };
+  "/actions/me": {
+    params: {};
+  };
+  "/data/users": {
+    params: {};
   };
   "/projects/project-collections/:slug": {
     params: {
@@ -1011,19 +1126,75 @@ type Pages = {
 type RouteFiles = {
   "root.jsx": {
     id: "root";
-    page: "/" | "/actions/reading-group-membership" | "/actions/reading-group-settings" | "/actions/reading-group-status" | "/actions/forgot-password" | "/actions/resource-create" | "/actions/update-profile" | "/actions/flag-content" | "/lti/deep_linking" | "/lti/deep_linking/resource-collections/:id" | "/lti/deep_linking/projects/:id" | "/lti/deep_linking/texts/:id" | "/lti/deep_linking/search" | "/actions/collect" | "/actions/signup" | "/actions/login" | "/read/:textId" | "/read/:textId/section/:sectionId" | "/read/:textId/section/:sectionId/search" | "/projects/project-collections/:slug" | "/projects/project-collection/:slug" | "/project-collections" | "/reset-password/:resetToken" | "/project-collections/:id" | "/unsubscribe/:token" | "/journals" | "/journals/issues" | "/projects" | "/subscriptions" | "/journals/:id" | "/journals/:id/volumes/:volumeId" | "/journals/:id/volumes" | "/journals/:id/issues" | "/projects/:id" | "/projects/:id/resource-collection/:resourceCollectionId" | "/projects/:id/resource-collection/:resourceCollectionId/resource/:resourceId" | "/projects/:id/resource-collections" | "/projects/:id/resource/:resourceId" | "/projects/:id/resources" | "/projects/:id/events" | "/projects/:id/search" | "/my/starred" | "/page/:slug" | "/my/groups" | "/my/groups/new" | "/data-use" | "/docs/api" | "/my/notes" | "/contact" | "/privacy" | "/groups" | "/groups/:id" | "/groups/:id/annotations" | "/groups/:id/annotations/settings" | "/groups/:id/settings" | "/groups/:id/members" | "/groups/:id/members/:membershipId" | "/groups/:id/members/settings" | "/groups/:id/edit" | "/groups/:id/edit/settings" | "/groups/:id/home" | "/groups/:id/home/settings" | "/search" | "/signup" | "/login" | "/oauth" | "/backend" | "/backend/groups" | "/backend/groups/:id" | "/backend/groups/:id/annotations" | "/backend/groups/:id/annotations/:annotationId" | "/backend/groups/:id/details" | "/backend/groups/:id/members" | "/backend/analytics" | "/backend/analytics/top-projects" | "/backend/analytics/top-searches" | "/backend/dashboard" | "/backend/journals" | "/backend/journals/:id" | "/backend/journals/:id/properties" | "/backend/journals/:id/metadata" | "/backend/journals/:id/volumes" | "/backend/journals/:id/volumes/:volumeId" | "/backend/journals/:id/volumes/new" | "/backend/journals/:id/access" | "/backend/journals/:id/access/entitlements/new" | "/backend/journals/:id/issues" | "/backend/journals/:id/issues/new" | "/backend/journals/:id/layout" | "/backend/journals/:id/layout/action-callout/:calloutId" | "/backend/journals/:id/layout/action-callout/new" | "/backend/journals/:id/layout/hero" | "/backend/journals/new" | "/backend/projects" | "/backend/projects/:pId/resource-import/:id" | "/backend/projects/:pId/resource-import/:id/results" | "/backend/projects/:pId/resource-import/:id/map" | "/backend/projects/resource-collection/:id" | "/backend/projects/resource-collection/:id/properties" | "/backend/projects/resource-collection/:id/resources" | "/backend/projects/project-collections" | "/backend/projects/project-collections/:id" | "/backend/projects/project-collections/:id/manage-projects" | "/backend/projects/project-collections/:id/settings" | "/backend/projects/project-collections/new" | "/backend/projects/resource/:id" | "/backend/projects/resource/:id/properties" | "/backend/projects/resource/:id/metadata" | "/backend/projects/resource/:id/variants" | "/backend/projects/resource/:id/tracks" | "/backend/projects/resource/:id/tracks/:trackId" | "/backend/projects/resource/:id/tracks/new" | "/backend/projects/text/:id" | "/backend/projects/text/:id/ingestions/:ingestionId/ingest" | "/backend/projects/text/:id/ingestions/:ingestionId/edit" | "/backend/projects/text/:id/ingestions/new" | "/backend/projects/text/:id/collaborators" | "/backend/projects/text/:id/collaborators/:collaboratorId" | "/backend/projects/text/:id/collaborators/new" | "/backend/projects/text/:id/properties" | "/backend/projects/text/:id/analytics" | "/backend/projects/text/:id/contents" | "/backend/projects/text/:id/contents/:entryId" | "/backend/projects/text/:id/contents/new" | "/backend/projects/text/:id/metadata" | "/backend/projects/text/:id/sections" | "/backend/projects/text/:id/sections/ingestions/:ingestionId/ingest" | "/backend/projects/text/:id/sections/ingestions/:ingestionId/edit" | "/backend/projects/text/:id/sections/:sectionId/properties" | "/backend/projects/text/:id/sections/:sectionId/ingestion" | "/backend/projects/text/:id/sections/:sectionId/edit" | "/backend/projects/text/:id/sections/ingestions/new" | "/backend/projects/text/:id/sections/new" | "/backend/projects/text/:id/assets" | "/backend/projects/text/:id/assets/:assetId" | "/backend/projects/text/:id/assets/new" | "/backend/projects/text/:id/styles" | "/backend/projects/text/:id/styles/:stylesheetId" | "/backend/projects/text/:id/styles/new" | "/backend/projects/:id" | "/backend/projects/:id/resource-collections" | "/backend/projects/:id/resource-collections/new" | "/backend/projects/:id/resources" | "/backend/projects/:id/resources/import" | "/backend/projects/:id/resources/new" | "/backend/projects/:id/collaborators" | "/backend/projects/:id/collaborators/:collaboratorId" | "/backend/projects/:id/collaborators/new" | "/backend/projects/:id/properties" | "/backend/projects/:id/analytics" | "/backend/projects/:id/metadata" | "/backend/projects/:id/exports" | "/backend/projects/:id/access" | "/backend/projects/:id/access/permissions/:permissionId" | "/backend/projects/:id/access/entitlements/new" | "/backend/projects/:id/access/permissions/new" | "/backend/projects/:id/events" | "/backend/projects/:id/layout" | "/backend/projects/:id/layout/action-callout/:calloutId" | "/backend/projects/:id/layout/content-blocks/:blockId" | "/backend/projects/:id/layout/action-callout/new" | "/backend/projects/:id/layout/content-blocks/new" | "/backend/projects/:id/layout/hero" | "/backend/projects/:id/log" | "/backend/projects/:id/texts" | "/backend/projects/:id/texts/ingestions/:ingestionId/ingest" | "/backend/projects/:id/texts/ingestions/:ingestionId/edit" | "/backend/projects/:id/texts/category/:catId" | "/backend/projects/:id/texts/ingestions/new" | "/backend/projects/:id/texts/category/new" | "/backend/projects/:id/texts/create" | "/backend/projects/all" | "/backend/projects/new" | "/backend/settings" | "/backend/settings/export-targets" | "/backend/settings/export-targets/:id" | "/backend/settings/export-targets/new" | "/backend/settings/integrations" | "/backend/settings/properties" | "/backend/settings/ingestion" | "/backend/settings/subjects" | "/backend/settings/subjects/:id" | "/backend/settings/subjects/new" | "/backend/settings/content" | "/backend/settings/email" | "/backend/settings/theme" | "/backend/records" | "/backend/records/features/:id/properties" | "/backend/records/entitlement-imports" | "/backend/records/features/:id" | "/backend/records/user-groups" | "/backend/records/features" | "/backend/records/user-groups/:id" | "/backend/records/user-groups/:id/entitlements" | "/backend/records/user-groups/:id/entitlements/:entitlementId" | "/backend/records/user-groups/:id/entitlements/new" | "/backend/records/user-groups/:id/properties" | "/backend/records/user-groups/:id/users" | "/backend/records/user-groups/new" | "/backend/records/entitlements" | "/backend/records/entitlements/import" | "/backend/records/entitlements/new" | "/backend/records/features/new" | "/backend/records/pages" | "/backend/records/users" | "/backend/records/annotations" | "/backend/records/annotations/:id" | "/backend/records/pages/:id" | "/backend/records/pages/:id/properties" | "/backend/records/pages/new" | "/backend/records/users/:id" | "/backend/records/users/:id/properties" | "/backend/records/users/:id/activity" | "/backend/records/users/new" | "/backend/records/comments" | "/backend/records/comments/:id" | "/backend/records/makers" | "/backend/records/makers/:id" | "/backend/records/makers/new" | "/backend/*" | "/*";
+    page: "/" | "/data/resource-collections/:id/annotations" | "/data/resource-collections/:id/resources" | "/data/projects/:id/resource-collections" | "/data/sections/:sectionId/annotations" | "/data/reading-groups/:id/annotations" | "/actions/reading-group-membership" | "/data/texts/:id/ingestion-sources" | "/data/reading-groups/:id/details" | "/actions/reading-group-settings" | "/data/resources/:id/annotations" | "/actions/reading-group-status" | "/data/ingestions/:id/messages" | "/actions/project-collections" | "/data/projects/:id/resources" | "/data/ingestions/:id/state" | "/actions/action-callouts" | "/actions/analytic-events" | "/actions/forgot-password" | "/actions/resource-create" | "/actions/text-categories" | "/data/collaborator-roles" | "/actions/content-blocks" | "/actions/reading-groups" | "/actions/update-profile" | "/actions/text-sections" | "/actions/entitlements" | "/actions/flag-content" | "/actions/annotations" | "/data/me/annotations" | "/actions/ingestions" | "/actions/comments" | "/actions/subjects" | "/lti/deep_linking" | "/lti/deep_linking/resource-collections/:id" | "/lti/deep_linking/projects/:id" | "/lti/deep_linking/texts/:id" | "/lti/deep_linking/search" | "/actions/collect" | "/actions/signup" | "/actions/login" | "/actions/texts" | "/actions/users" | "/data/comments" | "/read/:textId" | "/read/:textId/section/:sectionId" | "/read/:textId/section/:sectionId/search" | "/data/search" | "/actions/me" | "/data/users" | "/projects/project-collections/:slug" | "/projects/project-collection/:slug" | "/project-collections" | "/reset-password/:resetToken" | "/project-collections/:id" | "/unsubscribe/:token" | "/journals" | "/journals/issues" | "/projects" | "/subscriptions" | "/journals/:id" | "/journals/:id/volumes/:volumeId" | "/journals/:id/volumes" | "/journals/:id/issues" | "/projects/:id" | "/projects/:id/resource-collection/:resourceCollectionId" | "/projects/:id/resource-collection/:resourceCollectionId/resource/:resourceId" | "/projects/:id/resource-collections" | "/projects/:id/resource/:resourceId" | "/projects/:id/resources" | "/projects/:id/events" | "/projects/:id/search" | "/my/starred" | "/page/:slug" | "/my/groups" | "/my/groups/new" | "/data-use" | "/docs/api" | "/my/notes" | "/contact" | "/privacy" | "/groups" | "/groups/:id" | "/groups/:id/annotations" | "/groups/:id/annotations/settings" | "/groups/:id/settings" | "/groups/:id/members" | "/groups/:id/members/:membershipId" | "/groups/:id/members/settings" | "/groups/:id/edit" | "/groups/:id/edit/settings" | "/groups/:id/home" | "/groups/:id/home/settings" | "/search" | "/signup" | "/login" | "/oauth" | "/backend" | "/backend/groups" | "/backend/groups/:id" | "/backend/groups/:id/annotations" | "/backend/groups/:id/annotations/:annotationId" | "/backend/groups/:id/details" | "/backend/groups/:id/members" | "/backend/analytics" | "/backend/analytics/top-projects" | "/backend/analytics/top-searches" | "/backend/dashboard" | "/backend/journals" | "/backend/journals/:id" | "/backend/journals/:id/properties" | "/backend/journals/:id/metadata" | "/backend/journals/:id/volumes" | "/backend/journals/:id/volumes/:volumeId" | "/backend/journals/:id/volumes/new" | "/backend/journals/:id/access" | "/backend/journals/:id/access/entitlements/new" | "/backend/journals/:id/issues" | "/backend/journals/:id/issues/new" | "/backend/journals/:id/layout" | "/backend/journals/:id/layout/action-callout/:calloutId" | "/backend/journals/:id/layout/action-callout/new" | "/backend/journals/:id/layout/hero" | "/backend/journals/new" | "/backend/projects" | "/backend/projects/:pId/resource-import/:id" | "/backend/projects/:pId/resource-import/:id/results" | "/backend/projects/:pId/resource-import/:id/map" | "/backend/projects/resource-collection/:id" | "/backend/projects/resource-collection/:id/properties" | "/backend/projects/resource-collection/:id/resources" | "/backend/projects/project-collections" | "/backend/projects/project-collections/:id" | "/backend/projects/project-collections/:id/manage-projects" | "/backend/projects/project-collections/:id/settings" | "/backend/projects/project-collections/new" | "/backend/projects/resource/:id" | "/backend/projects/resource/:id/properties" | "/backend/projects/resource/:id/metadata" | "/backend/projects/resource/:id/variants" | "/backend/projects/resource/:id/tracks" | "/backend/projects/resource/:id/tracks/:trackId" | "/backend/projects/resource/:id/tracks/new" | "/backend/projects/text/:id" | "/backend/projects/text/:id/ingestions/:ingestionId/ingest" | "/backend/projects/text/:id/ingestions/:ingestionId/edit" | "/backend/projects/text/:id/ingestions/new" | "/backend/projects/text/:id/collaborators" | "/backend/projects/text/:id/collaborators/:collaboratorId" | "/backend/projects/text/:id/collaborators/new" | "/backend/projects/text/:id/properties" | "/backend/projects/text/:id/analytics" | "/backend/projects/text/:id/contents" | "/backend/projects/text/:id/contents/:entryId" | "/backend/projects/text/:id/contents/new" | "/backend/projects/text/:id/metadata" | "/backend/projects/text/:id/sections" | "/backend/projects/text/:id/sections/ingestions/:ingestionId/ingest" | "/backend/projects/text/:id/sections/ingestions/:ingestionId/edit" | "/backend/projects/text/:id/sections/:sectionId/properties" | "/backend/projects/text/:id/sections/:sectionId/ingestion" | "/backend/projects/text/:id/sections/:sectionId/edit" | "/backend/projects/text/:id/sections/ingestions/new" | "/backend/projects/text/:id/sections/new" | "/backend/projects/text/:id/assets" | "/backend/projects/text/:id/assets/:assetId" | "/backend/projects/text/:id/assets/new" | "/backend/projects/text/:id/styles" | "/backend/projects/text/:id/styles/:stylesheetId" | "/backend/projects/text/:id/styles/new" | "/backend/projects/:id" | "/backend/projects/:id/resource-collections" | "/backend/projects/:id/resource-collections/new" | "/backend/projects/:id/resources" | "/backend/projects/:id/resources/import" | "/backend/projects/:id/resources/new" | "/backend/projects/:id/collaborators" | "/backend/projects/:id/collaborators/:collaboratorId" | "/backend/projects/:id/collaborators/new" | "/backend/projects/:id/properties" | "/backend/projects/:id/analytics" | "/backend/projects/:id/metadata" | "/backend/projects/:id/exports" | "/backend/projects/:id/access" | "/backend/projects/:id/access/permissions/:permissionId" | "/backend/projects/:id/access/entitlements/new" | "/backend/projects/:id/access/permissions/new" | "/backend/projects/:id/events" | "/backend/projects/:id/layout" | "/backend/projects/:id/layout/action-callout/:calloutId" | "/backend/projects/:id/layout/content-blocks/:blockId" | "/backend/projects/:id/layout/action-callout/new" | "/backend/projects/:id/layout/content-blocks/new" | "/backend/projects/:id/layout/hero" | "/backend/projects/:id/log" | "/backend/projects/:id/texts" | "/backend/projects/:id/texts/ingestions/:ingestionId/ingest" | "/backend/projects/:id/texts/ingestions/:ingestionId/edit" | "/backend/projects/:id/texts/category/:catId" | "/backend/projects/:id/texts/ingestions/new" | "/backend/projects/:id/texts/category/new" | "/backend/projects/:id/texts/create" | "/backend/projects/all" | "/backend/projects/new" | "/backend/settings" | "/backend/settings/export-targets" | "/backend/settings/export-targets/:id" | "/backend/settings/export-targets/new" | "/backend/settings/integrations" | "/backend/settings/properties" | "/backend/settings/ingestion" | "/backend/settings/subjects" | "/backend/settings/subjects/:id" | "/backend/settings/subjects/new" | "/backend/settings/content" | "/backend/settings/email" | "/backend/settings/theme" | "/backend/records" | "/backend/records/features/:id/properties" | "/backend/records/entitlement-imports" | "/backend/records/features/:id" | "/backend/records/user-groups" | "/backend/records/features" | "/backend/records/user-groups/:id" | "/backend/records/user-groups/:id/entitlements" | "/backend/records/user-groups/:id/entitlements/:entitlementId" | "/backend/records/user-groups/:id/entitlements/new" | "/backend/records/user-groups/:id/properties" | "/backend/records/user-groups/:id/users" | "/backend/records/user-groups/new" | "/backend/records/entitlements" | "/backend/records/entitlements/import" | "/backend/records/entitlements/new" | "/backend/records/features/new" | "/backend/records/pages" | "/backend/records/users" | "/backend/records/annotations" | "/backend/records/annotations/:id" | "/backend/records/pages/:id" | "/backend/records/pages/:id/properties" | "/backend/records/pages/new" | "/backend/records/users/:id" | "/backend/records/users/:id/properties" | "/backend/records/users/:id/activity" | "/backend/records/users/new" | "/backend/records/comments" | "/backend/records/comments/:id" | "/backend/records/makers" | "/backend/records/makers/:id" | "/backend/records/makers/new" | "/backend/*" | "/*";
+  };
+  "routes/data/resource-collections/$id/annotations.js": {
+    id: "routes/data/resource-collections/$id/annotations";
+    page: "/data/resource-collections/:id/annotations";
+  };
+  "routes/data/resource-collections/$id/resources.js": {
+    id: "routes/data/resource-collections/$id/resources";
+    page: "/data/resource-collections/:id/resources";
+  };
+  "routes/data/projects/$id/resource-collections.js": {
+    id: "routes/data/projects/$id/resource-collections";
+    page: "/data/projects/:id/resource-collections";
+  };
+  "routes/data/sections/$sectionId/annotations.js": {
+    id: "routes/data/sections/$sectionId/annotations";
+    page: "/data/sections/:sectionId/annotations";
+  };
+  "routes/data/reading-groups/$id/annotations.js": {
+    id: "routes/data/reading-groups/$id/annotations";
+    page: "/data/reading-groups/:id/annotations";
   };
   "routes/actions/reading-group-membership.jsx": {
     id: "routes/actions/reading-group-membership";
     page: "/actions/reading-group-membership";
   };
+  "routes/data/texts/$id/ingestion-sources.js": {
+    id: "routes/data/texts/$id/ingestion-sources";
+    page: "/data/texts/:id/ingestion-sources";
+  };
+  "routes/data/reading-groups/$id/details.js": {
+    id: "routes/data/reading-groups/$id/details";
+    page: "/data/reading-groups/:id/details";
+  };
   "routes/actions/reading-group-settings.js": {
     id: "routes/actions/reading-group-settings";
     page: "/actions/reading-group-settings";
   };
+  "routes/data/resources/$id/annotations.js": {
+    id: "routes/data/resources/$id/annotations";
+    page: "/data/resources/:id/annotations";
+  };
   "routes/actions/reading-group-status.jsx": {
     id: "routes/actions/reading-group-status";
     page: "/actions/reading-group-status";
+  };
+  "routes/data/ingestions/$id/messages.js": {
+    id: "routes/data/ingestions/$id/messages";
+    page: "/data/ingestions/:id/messages";
+  };
+  "routes/actions/project-collections.js": {
+    id: "routes/actions/project-collections";
+    page: "/actions/project-collections";
+  };
+  "routes/data/projects/$id/resources.js": {
+    id: "routes/data/projects/$id/resources";
+    page: "/data/projects/:id/resources";
+  };
+  "routes/data/ingestions/$id/state.js": {
+    id: "routes/data/ingestions/$id/state";
+    page: "/data/ingestions/:id/state";
+  };
+  "routes/actions/action-callouts.js": {
+    id: "routes/actions/action-callouts";
+    page: "/actions/action-callouts";
+  };
+  "routes/actions/analytic-events.js": {
+    id: "routes/actions/analytic-events";
+    page: "/actions/analytic-events";
   };
   "routes/actions/forgot-password.jsx": {
     id: "routes/actions/forgot-password";
@@ -1033,13 +1204,57 @@ type RouteFiles = {
     id: "routes/actions/resource-create";
     page: "/actions/resource-create";
   };
+  "routes/actions/text-categories.js": {
+    id: "routes/actions/text-categories";
+    page: "/actions/text-categories";
+  };
+  "routes/data/collaborator-roles.js": {
+    id: "routes/data/collaborator-roles";
+    page: "/data/collaborator-roles";
+  };
+  "routes/actions/content-blocks.js": {
+    id: "routes/actions/content-blocks";
+    page: "/actions/content-blocks";
+  };
+  "routes/actions/reading-groups.js": {
+    id: "routes/actions/reading-groups";
+    page: "/actions/reading-groups";
+  };
   "routes/actions/update-profile.jsx": {
     id: "routes/actions/update-profile";
     page: "/actions/update-profile";
   };
+  "routes/actions/text-sections.js": {
+    id: "routes/actions/text-sections";
+    page: "/actions/text-sections";
+  };
+  "routes/actions/entitlements.js": {
+    id: "routes/actions/entitlements";
+    page: "/actions/entitlements";
+  };
   "routes/actions/flag-content.jsx": {
     id: "routes/actions/flag-content";
     page: "/actions/flag-content";
+  };
+  "routes/actions/annotations.js": {
+    id: "routes/actions/annotations";
+    page: "/actions/annotations";
+  };
+  "routes/data/me/annotations.js": {
+    id: "routes/data/me/annotations";
+    page: "/data/me/annotations";
+  };
+  "routes/actions/ingestions.js": {
+    id: "routes/actions/ingestions";
+    page: "/actions/ingestions";
+  };
+  "routes/actions/comments.js": {
+    id: "routes/actions/comments";
+    page: "/actions/comments";
+  };
+  "routes/actions/subjects.js": {
+    id: "routes/actions/subjects";
+    page: "/actions/subjects";
   };
   "routes/lti/deep_linking/_layout.jsx": {
     id: "routes/lti/deep_linking";
@@ -1077,6 +1292,18 @@ type RouteFiles = {
     id: "routes/actions/login";
     page: "/actions/login";
   };
+  "routes/actions/texts.js": {
+    id: "routes/actions/texts";
+    page: "/actions/texts";
+  };
+  "routes/actions/users.js": {
+    id: "routes/actions/users";
+    page: "/actions/users";
+  };
+  "routes/data/comments.js": {
+    id: "routes/data/comments";
+    page: "/data/comments";
+  };
   "routes/read/$textId/_layout.jsx": {
     id: "routes/read/$textId";
     page: "/read/:textId" | "/read/:textId/section/:sectionId" | "/read/:textId/section/:sectionId/search";
@@ -1092,6 +1319,18 @@ type RouteFiles = {
   "routes/read/$textId/section.$sectionId/search.jsx": {
     id: "routes/read/$textId/section.$sectionId/search";
     page: "/read/:textId/section/:sectionId/search";
+  };
+  "routes/data/search.js": {
+    id: "routes/data/search";
+    page: "/data/search";
+  };
+  "routes/actions/me.js": {
+    id: "routes/actions/me";
+    page: "/actions/me";
+  };
+  "routes/data/users.js": {
+    id: "routes/data/users";
+    page: "/data/users";
   };
   "routes/_frontend/_layout.jsx": {
     id: "routes/_frontend";
@@ -2013,13 +2252,38 @@ type RouteFiles = {
 
 type RouteModules = {
   "root": typeof import("./app/root.jsx");
+  "routes/data/resource-collections/$id/annotations": typeof import("./app/routes/data/resource-collections/$id/annotations.js");
+  "routes/data/resource-collections/$id/resources": typeof import("./app/routes/data/resource-collections/$id/resources.js");
+  "routes/data/projects/$id/resource-collections": typeof import("./app/routes/data/projects/$id/resource-collections.js");
+  "routes/data/sections/$sectionId/annotations": typeof import("./app/routes/data/sections/$sectionId/annotations.js");
+  "routes/data/reading-groups/$id/annotations": typeof import("./app/routes/data/reading-groups/$id/annotations.js");
   "routes/actions/reading-group-membership": typeof import("./app/routes/actions/reading-group-membership.jsx");
+  "routes/data/texts/$id/ingestion-sources": typeof import("./app/routes/data/texts/$id/ingestion-sources.js");
+  "routes/data/reading-groups/$id/details": typeof import("./app/routes/data/reading-groups/$id/details.js");
   "routes/actions/reading-group-settings": typeof import("./app/routes/actions/reading-group-settings.js");
+  "routes/data/resources/$id/annotations": typeof import("./app/routes/data/resources/$id/annotations.js");
   "routes/actions/reading-group-status": typeof import("./app/routes/actions/reading-group-status.jsx");
+  "routes/data/ingestions/$id/messages": typeof import("./app/routes/data/ingestions/$id/messages.js");
+  "routes/actions/project-collections": typeof import("./app/routes/actions/project-collections.js");
+  "routes/data/projects/$id/resources": typeof import("./app/routes/data/projects/$id/resources.js");
+  "routes/data/ingestions/$id/state": typeof import("./app/routes/data/ingestions/$id/state.js");
+  "routes/actions/action-callouts": typeof import("./app/routes/actions/action-callouts.js");
+  "routes/actions/analytic-events": typeof import("./app/routes/actions/analytic-events.js");
   "routes/actions/forgot-password": typeof import("./app/routes/actions/forgot-password.jsx");
   "routes/actions/resource-create": typeof import("./app/routes/actions/resource-create.jsx");
+  "routes/actions/text-categories": typeof import("./app/routes/actions/text-categories.js");
+  "routes/data/collaborator-roles": typeof import("./app/routes/data/collaborator-roles.js");
+  "routes/actions/content-blocks": typeof import("./app/routes/actions/content-blocks.js");
+  "routes/actions/reading-groups": typeof import("./app/routes/actions/reading-groups.js");
   "routes/actions/update-profile": typeof import("./app/routes/actions/update-profile.jsx");
+  "routes/actions/text-sections": typeof import("./app/routes/actions/text-sections.js");
+  "routes/actions/entitlements": typeof import("./app/routes/actions/entitlements.js");
   "routes/actions/flag-content": typeof import("./app/routes/actions/flag-content.jsx");
+  "routes/actions/annotations": typeof import("./app/routes/actions/annotations.js");
+  "routes/data/me/annotations": typeof import("./app/routes/data/me/annotations.js");
+  "routes/actions/ingestions": typeof import("./app/routes/actions/ingestions.js");
+  "routes/actions/comments": typeof import("./app/routes/actions/comments.js");
+  "routes/actions/subjects": typeof import("./app/routes/actions/subjects.js");
   "routes/lti/deep_linking": typeof import("./app/routes/lti/deep_linking/_layout.jsx");
   "routes/lti/deep_linking/resource-collections/$id": typeof import("./app/routes/lti/deep_linking/resource-collections/$id.jsx");
   "routes/lti/deep_linking/projects/$id": typeof import("./app/routes/lti/deep_linking/projects/$id.jsx");
@@ -2029,10 +2293,16 @@ type RouteModules = {
   "routes/actions/collect": typeof import("./app/routes/actions/collect.jsx");
   "routes/actions/signup": typeof import("./app/routes/actions/signup.jsx");
   "routes/actions/login": typeof import("./app/routes/actions/login.jsx");
+  "routes/actions/texts": typeof import("./app/routes/actions/texts.js");
+  "routes/actions/users": typeof import("./app/routes/actions/users.js");
+  "routes/data/comments": typeof import("./app/routes/data/comments.js");
   "routes/read/$textId": typeof import("./app/routes/read/$textId/_layout.jsx");
   "routes/read/$textId/section.$sectionId": typeof import("./app/routes/read/$textId/section.$sectionId/_layout.jsx");
   "routes/read/$textId/section.$sectionId/_index": typeof import("./app/routes/read/$textId/section.$sectionId/_index.jsx");
   "routes/read/$textId/section.$sectionId/search": typeof import("./app/routes/read/$textId/section.$sectionId/search.jsx");
+  "routes/data/search": typeof import("./app/routes/data/search.js");
+  "routes/actions/me": typeof import("./app/routes/actions/me.js");
+  "routes/data/users": typeof import("./app/routes/data/users.js");
   "routes/_frontend": typeof import("./app/routes/_frontend/_layout.jsx");
   "routes/_frontend/projects/project-collections.$slug": typeof import("./app/routes/_frontend/projects/project-collections.$slug.jsx");
   "routes/_frontend/projects/project-collection.$slug": typeof import("./app/routes/_frontend/projects/project-collection.$slug.jsx");

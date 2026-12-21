@@ -1,13 +1,18 @@
-import { useLocation, useNavigate, useRevalidator } from "react-router";
-import { annotationsAPI } from "api";
-import { useApiCallback, useReadingGroups } from "hooks";
+import { useLocation, useNavigate } from "react-router";
+import { useReadingGroups } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 import useDialog from "@castiron/hooks/useDialog";
 import AnnotatableBase from "./Annotatable";
 
 export default function AnnotatableWrapper({ text, section, ...rest }) {
-  const createAnnotationApi = useApiCallback(annotationsAPI.create);
-  const destroyAnnotationApi = useApiCallback(annotationsAPI.destroy);
-  const { revalidate } = useRevalidator();
+  // Each resolves once the page has reloaded, so the new or removed
+  // annotation is already in the section's data.
+  const { submit } = useActionSubmit("/actions/annotations");
+  const createAnnotationApi = (sectionId, attributes, notation) =>
+    submit("create", { sectionId, attributes, notation }).then(
+      ({ result }) => result
+    );
+  const destroyAnnotationApi = id => submit("destroy", { id });
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -32,7 +37,6 @@ export default function AnnotatableWrapper({ text, section, ...rest }) {
       resourceDisplayFormatDialog={resourceDisplayFormatDialog}
       createAnnotationApi={createAnnotationApi}
       destroyAnnotationApi={destroyAnnotationApi}
-      revalidate={revalidate}
     />
   );
 }

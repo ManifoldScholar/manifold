@@ -1,30 +1,32 @@
 import { useTranslation } from "react-i18next";
-import { useRevalidator } from "react-router";
 import { featuresAPI } from "api";
 import loadList from "lib/react-router/loaders/loadList";
-import { useApiCallback } from "hooks";
 import EntitiesList, {
   Button,
   FeatureRow
 } from "components/backend/list/EntitiesList";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ url, context }) => {
   return loadList({ url, context, fetchFn: featuresAPI.index });
 };
 
+export const action = intentAction({
+  togglePublished: ({ data }) =>
+    featuresAPI.update(data.id, { attributes: { live: data.live } })
+});
+
 export default function FeaturesListRoute({ loaderData }) {
   const { t } = useTranslation();
-  const { revalidate } = useRevalidator();
-  const updateFeature = useApiCallback(featuresAPI.update);
+  const { submit } = useActionSubmit();
 
   const togglePublished = async feature => {
     if (!feature) return;
-    await updateFeature(feature.id, {
-      attributes: {
-        live: !feature.attributes.live
-      }
+    await submit("togglePublished", {
+      id: feature.id,
+      live: !feature.attributes.live
     });
-    revalidate();
   };
 
   const { data: features } = loaderData;

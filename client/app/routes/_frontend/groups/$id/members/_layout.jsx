@@ -1,19 +1,16 @@
 import { useCallback } from "react";
-import {
-  useOutletContext,
-  useParams,
-  useRevalidator,
-  redirect
-} from "react-router";
+import { useOutletContext, useParams, redirect } from "react-router";
 import { readingGroupsAPI, readingGroupMembershipsAPI } from "api";
 import createListClientLoader from "lib/react-router/loaders/createListClientLoader";
 import loadList from "lib/react-router/loaders/loadList";
-import { useApiCallback, useConfirmation } from "hooks";
+import { useConfirmation } from "hooks";
 import { useTranslation } from "react-i18next";
 import Dialog from "components/global/dialog";
 import MembersTable from "components/frontend/reading-group/tables/Members";
 import OutletWithDrawers from "components/global/router/OutletWithDrawers";
 import * as Styled from "./styles";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 const DEFAULT_PAGINATION = { page: 1, perPage: 10 };
 
@@ -40,6 +37,10 @@ export const clientLoader = ({ params, serverLoader, url }) => {
   return clientLoaderFn({ url, serverLoader });
 };
 
+export const action = intentAction({
+  destroy: ({ data }) => readingGroupMembershipsAPI.destroy(data.id)
+});
+
 function ReadingGroupMembersRoute({ loaderData }) {
   const { data: members = [], meta } = loaderData;
   const readingGroup = useOutletContext();
@@ -48,10 +49,9 @@ function ReadingGroupMembersRoute({ loaderData }) {
   if (!userIsGroupMember) throw redirect(`/groups/${readingGroup.id}`);
 
   const { id } = useParams();
-  const { revalidate } = useRevalidator();
   const { t } = useTranslation();
   const { confirm, confirmation } = useConfirmation();
-  const destroyMembership = useApiCallback(readingGroupMembershipsAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const removeMember = useCallback(
     membership => {
@@ -62,8 +62,7 @@ function ReadingGroupMembersRoute({ loaderData }) {
         message,
         callback: async closeDialog => {
           try {
-            await destroyMembership(membership.id);
-            revalidate();
+            await submit("destroy", { id: membership.id });
             closeDialog();
           } catch (err) {
             console.error(err);
@@ -71,7 +70,7 @@ function ReadingGroupMembersRoute({ loaderData }) {
         }
       });
     },
-    [confirm, t, revalidate, destroyMembership]
+    [confirm, t, submit]
   );
 
   const closeUrl = `/groups/${id}/members`;

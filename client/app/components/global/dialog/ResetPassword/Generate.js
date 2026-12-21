@@ -1,16 +1,15 @@
 import { useTranslation } from "react-i18next";
 import Body from "../Confirm/ConfirmModalBody";
-import { passwordsAPI } from "api";
-import { useApiCallback } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 
 export default function GenerateNewPassword({ user, resolve, setConfirm }) {
   const { t } = useTranslation();
 
-  const reset = useApiCallback(passwordsAPI.admin_reset_password);
+  const { submit } = useActionSubmit("/actions/users");
 
   const handleReset = e => {
     e.preventDefault();
-    reset(user.id).then(() => {
+    submit("generatePassword", { id: user.id }).then(() => {
       resolve();
     });
   };

@@ -1,98 +1,33 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useCallback } from "react";
 import EntitiesList, {
   Button,
   Search,
   ProjectRow
 } from "components/backend/list/EntitiesList";
-import { useFetch, usePaginationState, useAuthentication } from "hooks";
-import { projectsAPI } from "api";
+import { useAuthentication } from "hooks";
 import Authorization from "helpers/authorization";
-import { identity, isEqual, pickBy } from "lodash-es";
+import { isEqual } from "lodash-es";
 import { useTranslation } from "react-i18next";
+import { useDashboardList, PROJECT_FILTER_PARAMS } from "./listParams";
 
-const FILTER_PARAMS = [
-  {
-    label: "Search…",
-    name: "keyword",
-    value: ""
-  },
-  {
-    label: "Draft",
-    name: "draft",
-    value: "",
-    options: [
-      { label: "All projects", value: "" },
-      { label: "Only draft projects", value: "true" },
-      { label: "Only published projects", value: "false" }
-    ]
-  },
-  {
-    label: "Creator",
-    name: "with_creator_role",
-    value: "",
-    options: [
-      { label: "Created by anyone", value: "" },
-      { label: "Created by me", value: "true" }
-    ]
-  },
-  {
-    label: "Order",
-    name: "order",
-    value: "updated_at DESC",
-    options: [
-      { label: "Most recently updated", value: "updated_at ASC" },
-      { label: "Alphabetical by title", value: "sort_title ASC" },
-      { label: "Newest projects first", value: "created_at DESC" },
-      { label: "Oldest projects first", value: "created_at ASC" },
-      { label: "Most recently published", value: "publication_date DESC" }
-    ]
-  }
-];
-
-function buildInitialValues(params) {
-  const values = {};
-  params.forEach(p => {
-    values[p.name] = p.value || "";
-  });
-  return values;
-}
-
-const INITIAL_VALUES = buildInitialValues(FILTER_PARAMS);
-
-export default function ProjectsList() {
-  const [pagination, setPageNumber] = usePaginationState(1, 5);
-  const [values, setValues] = useState(INITIAL_VALUES);
+export default function ProjectsList({ projects, projectsMeta }) {
   const [message, setMessage] = useState(null);
+  const {
+    values,
+    searchParams,
+    initialSearchParams,
+    setParam,
+    reset,
+    setPageNumber
+  } = useDashboardList("projects", PROJECT_FILTER_PARAMS);
   const authentication = useAuthentication();
   const { t } = useTranslation();
 
-  const setParam = useCallback((paramLike, value) => {
-    const name = typeof paramLike === "object" ? paramLike.name : paramLike;
-    const param = FILTER_PARAMS.find(p => p.name === name);
-    const key = param?.as || param?.name || name;
-    setValues(prev => ({ ...prev, [key]: value }));
-  }, []);
-
   const onReset = useCallback(() => {
-    setValues(INITIAL_VALUES);
+    reset();
     setMessage("Search and filters reset.");
     setTimeout(() => setMessage(null), 1000);
-  }, []);
-
-  const searchParams = useMemo(() => pickBy(values, identity), [values]);
-
-  const filtersWithDefaults = useMemo(
-    () => ({
-      withUpdateAbility: true,
-      ...searchParams
-    }),
-    [searchParams]
-  );
-
-  const { data: projects, meta: projectsMeta } = useFetch(
-    () => projectsAPI.index(filtersWithDefaults, pagination),
-    [filtersWithDefaults, pagination]
-  );
+  }, [reset]);
 
   const authorization = new Authorization();
   const canCreateProjects = authorization.authorizeAbility({
@@ -100,11 +35,6 @@ export default function ProjectsList() {
     entity: "project",
     ability: "create"
   });
-
-  const initialSearchParams = useMemo(
-    () => pickBy(INITIAL_VALUES, identity),
-    []
-  );
 
   const noProjects =
     isEqual(searchParams, initialSearchParams) && canCreateProjects
@@ -151,10 +81,9 @@ export default function ProjectsList() {
           search={
             <Search
               searchStyle="vertical"
-              onFilterChange={() => setPageNumber(1)}
               onReset={onReset}
               setParam={setParam}
-              params={FILTER_PARAMS}
+              params={PROJECT_FILTER_PARAMS}
               values={values}
             />
           }

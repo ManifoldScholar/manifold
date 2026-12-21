@@ -1,8 +1,8 @@
 import { useId, useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { ingestionSourcesAPI } from "api";
 import { useParams } from "react-router";
-import { useFetch, usePaginationState } from "hooks";
+import { usePaginationState } from "hooks";
+import useResourceLoader, { resourcePath } from "hooks/useResourceLoader";
 import Button from "components/global/atomic/Button";
 import BrowseList from "./BrowseList";
 import * as Styled from "./styles";
@@ -36,10 +36,12 @@ export default function BrowseModal(props) {
     data: assets,
     meta: assetsMeta,
     loaded
-  } = useFetch(
-    () => ingestionSourcesAPI.index(id, filters, pagination),
-    [id, filters, pagination],
-    { condition: !!id }
+  } = useResourceLoader(
+    resourcePath(`/data/texts/${id}/ingestion-sources`, {
+      filters,
+      pagination
+    }),
+    { enabled: !!id }
   );
 
   return loaded ? (

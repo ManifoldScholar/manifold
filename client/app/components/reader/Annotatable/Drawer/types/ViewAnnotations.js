@@ -1,6 +1,5 @@
 import PropTypes from "prop-types";
-import { useFetch } from "hooks";
-import { annotationsAPI } from "api";
+import useResourceLoader, { resourcePath } from "hooks/useResourceLoader";
 import Annotation from "components/global/Annotation";
 
 export default function ViewAnnotations({
@@ -10,9 +9,11 @@ export default function ViewAnnotations({
   annotationIds,
   close: closeDrawer
 }) {
-  const { data: annotations } = useFetch(
-    () => annotationsAPI.forSection(sectionId, textId, { ids: annotationIds }),
-    [sectionId, textId, annotationIds]
+  const { data: annotations } = useResourceLoader(
+    resourcePath(`/data/sections/${sectionId}/annotations`, {
+      textId,
+      filters: { ids: annotationIds }
+    })
   );
 
   const saveAnnotation = (model, group) => {

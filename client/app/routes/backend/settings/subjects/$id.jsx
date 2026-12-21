@@ -1,14 +1,14 @@
 import { useTranslation } from "react-i18next";
-import { useFetcher, useNavigate } from "react-router";
+import { useFetcher } from "react-router";
 import { subjectsAPI } from "api";
-import formAction from "lib/react-router/helpers/formAction";
 import loadEntity from "lib/react-router/loaders/loadEntity";
 import Form from "components/global/form";
 import FormContainer from "components/global/form/Container";
 import Layout from "components/backend/layout";
-import { useApiCallback } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
 import Dialog from "components/global/dialog";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const handle = { drawer: true };
 
@@ -20,17 +20,22 @@ export const loader = async ({ params, context, url }) => {
   });
 };
 
-export const action = formAction({
-  mutation: ({ data, params }) => subjectsAPI.update(params.id, data)
+export const action = intentAction({
+  save: {
+    mutation: ({ data, params }) => subjectsAPI.update(params.id, data)
+  },
+  destroy: {
+    mutation: ({ params }) => subjectsAPI.destroy(params.id),
+    redirectTo: () => "/backend/settings/subjects"
+  }
 });
 
 export default function SettingsSubjectsEdit({ loaderData: subject }) {
   const { t } = useTranslation();
   const fetcher = useFetcher();
-  const navigate = useNavigate();
   const { confirm, confirmation } = useConfirmation();
 
-  const destroySubject = useApiCallback(subjectsAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const handleSubjectDestroy = () => {
     confirm({
@@ -38,8 +43,7 @@ export default function SettingsSubjectsEdit({ loaderData: subject }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         try {
-          await destroySubject(subject?.id);
-          navigate("/backend/settings/subjects");
+          await submit("destroy");
         } catch {
           closeDialog();
         }

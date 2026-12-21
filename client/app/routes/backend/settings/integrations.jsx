@@ -1,18 +1,33 @@
 import { useOutletContext, useFetcher } from "react-router";
 import { useTranslation } from "react-i18next";
-import { settingsAPI } from "api";
-import formAction from "lib/react-router/helpers/formAction";
+import { settingsAPI, ltiRegistrationsAPI, queryApi } from "api";
+import intentAction from "lib/react-router/helpers/intentAction";
+import handleLoaderError from "lib/react-router/helpers/handleLoaderError";
 import Layout from "components/backend/layout";
 import Form from "components/global/form";
 import FormContainer from "components/global/form/Container";
 import LtiRegistrations from "components/backend/settings/lti/Registrations";
 import PageHeader from "components/backend/layout/PageHeader";
 
-export const action = formAction({
-  mutation: ({ data }) => settingsAPI.update(null, data)
+export const loader = async ({ context }) => {
+  try {
+    const result = await queryApi(ltiRegistrationsAPI.index(), context);
+    return { registrations: result?.data ?? [] };
+  } catch (error) {
+    handleLoaderError(error);
+  }
+};
+
+// LtiRegistrations submits the registration intents
+export const action = intentAction({
+  save: ({ data }) => settingsAPI.update(null, data),
+  approveRegistration: ({ data }) => ltiRegistrationsAPI.approve(data.id),
+  denyRegistration: ({ data }) => ltiRegistrationsAPI.deny(data.id),
+  blockRegistration: ({ data }) => ltiRegistrationsAPI.block(data.id),
+  destroyRegistration: ({ data }) => ltiRegistrationsAPI.destroy(data.id)
 });
 
-export default function SettingsIntegrationsRoute() {
+export default function SettingsIntegrationsRoute({ loaderData }) {
   const { t } = useTranslation();
   const settings = useOutletContext();
   const fetcher = useFetcher();
@@ -102,7 +117,7 @@ export default function SettingsIntegrationsRoute() {
               instructions={t("settings.lti.autoregistration_instructions")}
             />
           </Form.FieldGroup>
-          <LtiRegistrations />
+          <LtiRegistrations registrations={loaderData.registrations} />
           <Form.Save text={t("settings.save")} />
         </FormContainer.Form>
       </Layout.BackendPanel>

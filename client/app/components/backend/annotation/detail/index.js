@@ -1,7 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useNavigate, useRevalidator } from "react-router";
-import { annotationsAPI } from "api";
-import { useApiCallback } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 import useConfirmation from "hooks/useConfirmation";
 import Layout from "components/backend/layout";
 import Dialog from "components/global/dialog";
@@ -15,22 +13,18 @@ export default function AnnotationDetail({
   onDeleteSuccess
 }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const { revalidate } = useRevalidator();
   const { confirm, confirmation } = useConfirmation();
 
-  const deleteAnnotation = useApiCallback(annotationsAPI.destroy);
-  const resolveFlags = useApiCallback(annotationsAPI.resolveAllFlags);
+  const { submit } = useActionSubmit("/actions/annotations");
 
   const onDelete = () => {
     confirm({
       heading: t("modals.delete_annotation"),
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
-        await deleteAnnotation(annotation.id);
+        await submit("destroy", { id: annotation.id, redirectTo: closeUrl });
         closeDialog();
         if (onDeleteSuccess) onDeleteSuccess();
-        navigate(closeUrl);
       }
     });
   };
@@ -40,9 +34,8 @@ export default function AnnotationDetail({
       heading: t("modals.resolve_flags"),
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
-        await resolveFlags(annotation.id);
+        await submit("resolveFlags", { id: annotation.id });
         closeDialog();
-        revalidate();
       }
     });
   };

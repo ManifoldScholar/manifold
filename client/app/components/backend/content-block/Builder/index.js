@@ -1,12 +1,12 @@
 import { useState, useEffect, useRef, useId } from "react";
 import PropTypes from "prop-types";
-import { useNavigate, useRevalidator } from "react-router";
+import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import AvailableSection from "./sections/Available";
 import CurrentSection from "./sections/Current";
 import DraggableEventHelper from "../helpers/draggableEvent";
 import resolver from "../helpers/resolver";
-import { contentBlocksAPI } from "api";
+import useActionSubmit from "hooks/useActionSubmit";
 import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import { autoScrollWindowForElements } from "@atlaskit/pragmatic-drag-and-drop-auto-scroll/element";
@@ -15,7 +15,6 @@ import withConfirmation from "components/hoc/withConfirmation";
 import ClientOnly from "components/global/utility/ClientOnly";
 import configHelper from "../helpers/configurations";
 import { cloneDeep } from "lodash-es";
-import { useApiCallback } from "hooks";
 
 const cloneBlocks = contentBlocks => {
   const blocks = contentBlocks || [];
@@ -32,7 +31,6 @@ const zoneBlocks = (blocks, zoneType) =>
 function ProjectContent({ project, contentBlocks, confirm, children }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { revalidate } = useRevalidator();
 
   const [blocks, setBlocks] = useState(cloneBlocks(contentBlocks));
   const [activeDraggableType, setActiveDraggableType] = useState(null);
@@ -55,23 +53,15 @@ function ProjectContent({ project, contentBlocks, confirm, children }) {
 
   const pendingBlock = blocks.find(block => block.id === "pending");
 
-  const createContentBlock = useApiCallback(contentBlocksAPI.create);
-
-  const updateContentBlock = useApiCallback(contentBlocksAPI.update);
-
-  const deleteContentBlock = useApiCallback(contentBlocksAPI.destroy);
+  const { submit } = useActionSubmit("/actions/content-blocks");
 
   const createBlock = async blockToCreate => {
     const block = blockToCreate || pendingBlock;
-    await createContentBlock(project.id, block);
-    revalidate();
+    await submit("create", { projectId: project.id, block });
   };
 
   const updateBlock = async (block, callback) => {
-    await updateContentBlock(block.id, {
-      attributes: block.attributes
-    });
-    revalidate();
+    await submit("update", { id: block.id, attributes: block.attributes });
     if (callback && typeof callback === "function") {
       callback();
     }
@@ -196,8 +186,7 @@ function ProjectContent({ project, contentBlocks, confirm, children }) {
   };
 
   const deleteBlock = async block => {
-    await deleteContentBlock(block.id);
-    revalidate();
+    await submit("destroy", { id: block.id });
   };
 
   const toggleBlockVisibility = (block, visible) => {

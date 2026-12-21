@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Outlet, useLocation, useNavigate, useRevalidator } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { textsAPI } from "api";
 import authorize from "lib/react-router/loaders/authorize";
@@ -11,8 +11,10 @@ import { RegisterBreadcrumbs } from "components/global/atomic/Breadcrumbs";
 import { getTextBreadcrumbs } from "helpers/breadcrumbs";
 import Dialog from "components/global/dialog";
 import navigation from "helpers/navigation";
-import { useApiCallback, useNotifications } from "hooks";
+import { useNotifications } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ params, context, url }) => {
   const text = await loadEntity({
@@ -29,16 +31,20 @@ export const loader = async ({ params, context, url }) => {
   return text;
 };
 
+export const action = intentAction({
+  toggleEpubExport: ({ params }) => textsAPI.toggleEpubV3Export(params.id),
+  destroy: {
+    mutation: ({ params }) => textsAPI.destroy(params.id),
+    redirectTo: ({ data }) => `/backend/projects/${data.projectId}/texts`
+  }
+});
+
 export default function TextDetailLayout({ loaderData: text }) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const location = useLocation();
   const { confirm, confirmation } = useConfirmation();
   const { addNotification } = useNotifications();
-  const { revalidate } = useRevalidator();
-
-  const destroyText = useApiCallback(textsAPI.destroy);
-  const toggleEpubExport = useApiCallback(textsAPI.toggleEpubV3Export);
+  const { submit } = useActionSubmit();
 
   const utility = useMemo(() => {
     const handleTextDestroy = () => {
@@ -47,7 +53,9 @@ export default function TextDetailLayout({ loaderData: text }) {
         message: t("modals.delete_text_body"),
         callback: async closeDialog => {
           try {
-            await destroyText(text.id);
+            await submit("destroy", {
+              projectId: text.relationships.project.id
+            });
             addNotification({
               level: 0,
               id: `TEXT_DESTROYED_${text.id}`,
@@ -57,8 +65,6 @@ export default function TextDetailLayout({ loaderData: text }) {
               }),
               expiration: 5000
             });
-            const projectId = text.relationships.project.id;
-            navigate(`/backend/projects/${projectId}/texts`);
           } catch {
             closeDialog();
           }
@@ -66,10 +72,7 @@ export default function TextDetailLayout({ loaderData: text }) {
       });
     };
 
-    const handleToggleEpubExport = async () => {
-      await toggleEpubExport(text.id);
-      revalidate();
-    };
+    const handleToggleEpubExport = () => submit("toggleEpubExport");
 
     const {
       attributes: {
@@ -140,16 +143,7 @@ export default function TextDetailLayout({ loaderData: text }) {
       ...ingestionSourceDownload,
       ...externalLink
     ];
-  }, [
-    text,
-    t,
-    confirm,
-    destroyText,
-    addNotification,
-    navigate,
-    toggleEpubExport,
-    revalidate
-  ]);
+  }, [text, t, confirm, submit, addNotification]);
 
   const secondaryLinks = navigation.text(text);
   const subpage = location.pathname.split("/")[5]?.replace("-", "_");

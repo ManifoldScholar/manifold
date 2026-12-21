@@ -10,11 +10,9 @@ import BlockToggle from "./BlockToggle";
 import InlineToggle from "./InlineToggle";
 import FlagToggle from "./Flag/Toggle";
 import Comment from "components/global/comment";
-import { annotationsAPI } from "api";
 import Authorize from "components/hoc/Authorize";
-import { useRevalidator } from "react-router";
 import { useAuthentication } from "hooks";
-import useApiCallback from "hooks/api/useApiCallback";
+import useActionSubmit from "hooks/useActionSubmit";
 import * as Styled from "./styles";
 
 export default function AnnotationDetail({
@@ -29,7 +27,7 @@ export default function AnnotationDetail({
 }) {
   const { t } = useTranslation();
   const { currentUser } = useAuthentication();
-  const { revalidate } = useRevalidator();
+  const { submit } = useActionSubmit("/actions/annotations");
 
   const { readingGroupPrivacy, commentsCount } = annotation?.attributes ?? {};
   const isAnonymous = readingGroupPrivacy === "anonymous";
@@ -67,24 +65,21 @@ export default function AnnotationDetail({
     editDialog.onCloseClick();
   };
 
-  const updateAnnotation = useApiCallback(annotationsAPI.update);
-
   const saveAnnotation = useCallback(
     async data => {
-      const result = await updateAnnotation(data.id, data.attributes);
-      revalidate();
+      const { result } = await submit("update", {
+        id: data.id,
+        attributes: data.attributes
+      });
       return result;
     },
-    [updateAnnotation, revalidate]
+    [submit]
   );
 
-  const destroyAnnotation = useApiCallback(annotationsAPI.destroy);
-
   const deleteAnnotation = useCallback(async () => {
-    await destroyAnnotation(annotation.id);
-    revalidate();
+    await submit("destroy", { id: annotation.id });
     if (closeDrawer) closeDrawer();
-  }, [annotation.id, destroyAnnotation, closeDrawer, revalidate]);
+  }, [annotation.id, submit, closeDrawer]);
 
   const toggleComments = () => {
     setShowComments(!showComments);

@@ -1,12 +1,12 @@
 import { useCallback } from "react";
 import PropTypes from "prop-types";
-import { useApiCallback, useNotifications } from "hooks";
-import { emailConfirmationsAPI } from "api";
+import { useNotifications } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 import { useTranslation } from "react-i18next";
 
 export default function ResendEmailConfirmation({ id, hideOverlay }) {
   const { t } = useTranslation();
-  const triggerConfirm = useApiCallback(emailConfirmationsAPI?.update);
+  const { submit } = useActionSubmit("/actions/users");
 
   const { addNotification } = useNotifications();
 
@@ -15,7 +15,7 @@ export default function ResendEmailConfirmation({ id, hideOverlay }) {
       e.preventDefault();
 
       try {
-        await triggerConfirm(id);
+        await submit("resendEmailConfirmation", { id });
         addNotification({
           level: 0,
           id: `CURRENT_USER_VERIFICATION_EMAIL_SENT`,
@@ -27,7 +27,7 @@ export default function ResendEmailConfirmation({ id, hideOverlay }) {
         if (hideOverlay) hideOverlay();
       }
     },
-    [id, triggerConfirm, addNotification, t, hideOverlay]
+    [id, submit, addNotification, t, hideOverlay]
   );
 
   return (

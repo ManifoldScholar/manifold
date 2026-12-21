@@ -4,11 +4,7 @@ import { pendingEntitlementsAPI } from "api";
 import authorize from "lib/react-router/loaders/authorize";
 import loadList from "lib/react-router/loaders/loadList";
 import OutletWithDrawers from "components/global/router/OutletWithDrawers";
-import {
-  useListQueryParams,
-  useApiCallback,
-  useFocusAfterRemoval
-} from "hooks";
+import { useListQueryParams, useFocusAfterRemoval } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
 import Dialog from "components/global/dialog";
 import EntitiesList, {
@@ -18,6 +14,8 @@ import EntitiesList, {
 } from "components/backend/list/EntitiesList";
 import PageHeader from "components/backend/layout/PageHeader";
 import { INIT_FILTERS, INIT_SEARCH_PROPS } from "./filters";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const loader = async ({ context, url }) => {
   await authorize({
@@ -37,6 +35,10 @@ export const loader = async ({ context, url }) => {
   });
 };
 
+export const action = intentAction({
+  destroy: ({ data }) => pendingEntitlementsAPI.destroy(data.id)
+});
+
 export default function PendingEntitlementsLayout({ loaderData }) {
   const { t } = useTranslation();
   const location = useLocation();
@@ -51,7 +53,7 @@ export default function PendingEntitlementsLayout({ loaderData }) {
 
   const { data: entitlements, meta } = loaderData;
 
-  const deleteEntitlement = useApiCallback(pendingEntitlementsAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const { listRef, rememberRemoval } = useFocusAfterRemoval(entitlements);
 
@@ -61,9 +63,8 @@ export default function PendingEntitlementsLayout({ loaderData }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         rememberRemoval(id);
-        await deleteEntitlement(id);
+        await submit("destroy", { id });
         closeDialog();
-        revalidate();
       }
     });
   };

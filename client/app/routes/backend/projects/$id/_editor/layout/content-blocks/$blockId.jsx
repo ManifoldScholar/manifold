@@ -2,14 +2,14 @@ import { useCallback } from "react";
 import { useFetcher, useNavigate, useOutletContext } from "react-router";
 import { useTranslation } from "react-i18next";
 import { contentBlocksAPI } from "api";
-import { useApiCallback } from "hooks";
 import useConfirmation from "hooks/useConfirmation";
-import formAction from "lib/react-router/helpers/formAction";
 import loadEntity from "lib/react-router/loaders/loadEntity";
 import FormContainer from "components/global/form/Container";
 import Form from "components/global/form";
 import Dialog from "components/global/dialog";
 import ContentBlock from "components/backend/content-block";
+import useActionSubmit from "hooks/useActionSubmit";
+import intentAction from "lib/react-router/helpers/intentAction";
 
 export const handle = { drawer: true };
 
@@ -21,9 +21,23 @@ export const loader = async ({ params, context, url }) => {
   });
 };
 
-export const action = formAction({
-  mutation: ({ data, params }) => contentBlocksAPI.update(params.blockId, data),
-  redirectTo: ({ params }) => `/backend/projects/${params.id}/layout`
+// After a delete, the block is gone: don't reload it before the drawer closes
+export const shouldRevalidate = ({ json, defaultShouldRevalidate }) =>
+  json?.intent === "destroy" ? false : defaultShouldRevalidate;
+
+export const action = intentAction({
+  save: {
+    mutation: ({ data, params }) =>
+      contentBlocksAPI.update(params.blockId, data),
+    redirectTo: ({ params }) => `/backend/projects/${params.id}/layout`
+  },
+  toggleVisibility: ({ data, params }) =>
+    contentBlocksAPI.update(params.blockId, {
+      attributes: { visible: data.visible }
+    }),
+  // Not a redirect: the drawer closes with navigate() so the page keeps its
+  // scroll position, which a redirect can't ask for.
+  destroy: ({ params }) => contentBlocksAPI.destroy(params.blockId)
 });
 
 export default function ContentBlockEdit({ loaderData: contentBlock }) {
@@ -33,15 +47,14 @@ export default function ContentBlockEdit({ loaderData: contentBlock }) {
   const { project } = useOutletContext() ?? {};
   const { confirm, confirmation } = useConfirmation();
 
-  const updateContentBlock = useApiCallback(contentBlocksAPI.update);
-  const deleteContentBlock = useApiCallback(contentBlocksAPI.destroy);
+  const { submit } = useActionSubmit();
 
   const onVisibilityToggle = useCallback(() => {
     if (!contentBlock) return;
-    updateContentBlock(contentBlock.id, {
-      attributes: { visible: !contentBlock.attributes.visible }
-    });
-  }, [contentBlock, updateContentBlock]);
+    submit("toggleVisibility", {
+      visible: !contentBlock.attributes.visible
+    }).catch(() => {});
+  }, [contentBlock, submit]);
 
   const onDelete = useCallback(() => {
     confirm({
@@ -49,14 +62,14 @@ export default function ContentBlockEdit({ loaderData: contentBlock }) {
       message: t("modals.confirm_body"),
       callback: async closeDialog => {
         if (!contentBlock) return;
-        await deleteContentBlock(contentBlock.id);
+        await submit("destroy");
         closeDialog();
         navigate(`/backend/projects/${project.id}/layout`, {
           state: { noScroll: true }
         });
       }
     });
-  }, [confirm, t, contentBlock, deleteContentBlock, navigate, project]);
+  }, [confirm, t, contentBlock, submit, navigate, project]);
 
   return (
     <section>

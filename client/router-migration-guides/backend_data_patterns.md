@@ -10,7 +10,9 @@ Data flows through four layers:
 
 3. **Components** receive data via the `loaderData` prop (route components) or `useOutletContext()` (children of layout routes).
 
-4. **Mutations** use either route `action` exports (form submissions / CRUD that navigates after) or `useApiCallback` (imperative API calls). After mutating, call `useRevalidator().revalidate()` to refresh loader data.
+4. **Mutations** go through route `action` exports: forms via `FormContainer.Form`, everything else via `intentAction` + `useActionSubmit`. React Router reruns the page's loaders after every action, so no manual `revalidate()` is needed. See [ARCHITECTURE.md §6](../ARCHITECTURE.md#6-forms--mutations).
+
+5. **On-demand reads** (modals, drawers, "load more") use a resource route under `routes/data/` (`resourceLoader`) read with `useResourceLoader`.
 
 ---
 
@@ -398,43 +400,29 @@ function MyComponent({ actionData }) {
 }
 ```
 
-### Pattern B: `useApiCallback`
+### Pattern B: `intentAction` + `useActionSubmit`
 
-Use for imperative mutations that don't navigate.
+Use for writes that aren't a form: toggles, deletes, reorders, adding a row. The action lives in the route that shows the data, or under `routes/actions/` when the component is used on many routes.
 
 ```js
-import { useApiCallback } from "hooks";
-import { useRevalidator } from "react-router";
-import { annotationsAPI } from "api";
+import intentAction from "lib/react-router/helpers/intentAction";
+import useActionSubmit from "hooks/useActionSubmit";
+
+export const action = intentAction({
+  destroyAnnotation: ({ data }) => annotationsAPI.destroy(data.id)
+});
 
 function MyComponent() {
-  const destroyAnnotation = useApiCallback(annotationsAPI.destroy);
-  const { revalidate } = useRevalidator();
+  const { submit } = useActionSubmit();
 
-  const handleDelete = async id => {
-    await destroyAnnotation(id);
-    revalidate(); // refresh loader data
-  };
+  const handleDelete = id => submit("destroyAnnotation", { id });
+  // Loaders reload after the action; no revalidate() needed.
 }
 ```
 
-### Pattern C: Direct `queryApi` in callbacks
+`submit` rejects with an `ActionError` (`error.status`, `error.body.errors`) when the API refuses. Pass `{ revalidate: false }` to `useActionSubmit` for writes that don't change what's on screen.
 
-Use when you need the context object or don't want to use `useApiCallback`.
-
-```js
-import { queryApi } from "api";
-import { useRevalidator } from "react-router";
-
-function MyComponent() {
-  const { revalidate } = useRevalidator();
-
-  const handleRemove = async membershipId => {
-    await queryApi(membershipsAPI.destroy(membershipId));
-    revalidate();
-  };
-}
-```
+Don't call `queryApi` or an API client from components for writes. Route them through an action so React Router knows to reload.
 
 ---
 
@@ -471,16 +459,17 @@ const resources = useLoaderCollection("resources");
 | Legacy pattern | Replacement |
 |---|---|
 | `useFetch({ request: [api.index, ...args] })` in wrapper | Route `loader` with `loadEntity` or `loadList` |
+| `useFetch` for data loaded on demand (modals, drawers) | Resource route under `routes/data/` + `useResourceLoader` |
 | `useFromStore("entityStore.entities.X")` | `useLoaderEntity` / `useLoaderCollection` / `useOutletContext` |
 | `useDispatch` + `flush(requestKey)` cleanup | Remove — loaders handle caching |
-| `useApiCallback` for mutations | Keep as-is, add `revalidate()` after mutation |
+| `useApiCallback` for mutations | `intentAction` in the route (or `routes/actions/`) + `useActionSubmit` |
 | `Authorize` HOC wrapping route component | `authorize()` in loader, or `useAuthorizeRoute()` in component if entity comes from parent context |
 | `withConfirmation` HOC | `useConfirmation` hook + `<Dialog.Confirm />` |
 | `RedirectToFirstMatch` hook | Index route with `throw redirect("child")` in loader |
 | `connectAndFetch` / `connect` (Redux) | Route loader + hooks |
 | `FormContainer` with `create`/`update` API props | `FormContainer.Form` with `fetcher` prop; route `action` handles API call |
 | `FormContainer` with `name` prop | Remove `name` — it was for Redux store keying and is no longer accepted |
-| `FormContainer` with `refreshes` option | `FormContainer` can stay; replace redux refresh with `revalidate()` or route action |
+| `FormContainer` with `refreshes` option | `FormContainer.Form` submitting to a route action (loaders reload afterward) |
 | `FormContainer` with `onSuccess` callback + navigate | Route action with `throw redirect(...)` on success |
 | `lh.link("routeName")` | Direct string path (e.g. `"/backend/records/pages"`) |
 | `lh.link("routeName")` in PageHeader action objects | Use `path` key (e.g. `{ label, path: "/page/slug", icon }`) — not `route`/`slug` |
@@ -685,7 +674,7 @@ import {
 
 ### Bulk delete callback
 
-`bulkSelection` has two modes: when `bulkSelection.filters` is non-null, the entire filtered set is selected (pass `{ filters: bulkSelection.filters, ids: [] }` to the API); when null, `bulkSelection.ids` is the explicit list (pass `{ filters: {}, ids: bulkSelection.ids }`). After a successful delete, call `revalidate()` and `resetBulkSelection()`.
+`bulkSelection` has two modes: when `bulkSelection.filters` is non-null, the entire filtered set is selected (pass `{ filters: bulkSelection.filters, ids: [] }` to the API); when null, `bulkSelection.ids` is the explicit list (pass `{ filters: {}, ids: bulkSelection.ids }`). Submit the delete as a `bulkDelete` intent to the route's action; after it succeeds, call `resetBulkSelection()` (the list reloads on its own).
 
 ### Components
 
@@ -727,24 +716,22 @@ entityComponentProps={{
 
 ---
 
-## 12. Keeping `useFetch` for Sub-Lists
+## 12. Independently Paginated Sub-Lists
 
-Replace `useFetch` with route loaders for primary data, but keep `useFetch` when a route renders **multiple independently-paginated sub-lists** that would be awkward to encode in URL params. For example, a user activity tab with separate annotations and reading group membership lists, each with their own pagination.
+When a route renders several lists with their own pagination (a user's activity tab: annotations and reading group memberships), give each list its own URL param and read them all in the loader:
 
 ```js
-const [annotationsPagination, setAnnotationsPage] = usePaginationState(1, 5);
-const filters = useMemo(() => ({ formats: ["annotation"], order: "created_at DESC" }), []);
+export const loader = async ({ url, params, context }) => {
+  const annotationsPage = readPageParam(url.searchParams, "annotationsPage");
+  const groupsPage = readPageParam(url.searchParams, "groupsPage");
+  // fetch both lists with their own page numbers
+};
 
-const { data: annotations, meta: annotationsMeta, refresh } = useFetch({
-  request: [usersAPI.annotations, user.id, filters, annotationsPagination]
-});
-
-// After imperative delete, refresh the specific list (not revalidate):
-await deleteAnnotation(id);
-refresh();
+// in the component
+const [, setAnnotationsPage] = usePageParam("annotationsPage");
 ```
 
-Use `paginationTarget={false}` on `EntitiesList` to suppress URL-based pagination and wire `callbacks={{ onPageClick: page => () => setAnnotationsPage(page) }}` instead.
+Use `paginationTarget={false}` on `EntitiesList` to suppress the default URL pagination, and wire `callbacks={{ onPageClick: page => () => setAnnotationsPage(page) }}` instead. A delete submitted through the route's action reloads both lists.
 
 ---
 
@@ -815,7 +802,7 @@ links={[{ label: "titles.properties", path: "/backend/records/users/new", entity
 3. Move auth checks from `Authorize` HOC to `authorize()` in loader (skip if parent layout already checks the same ability — don't duplicate)
 4. Component receives data via `loaderData` prop or `useOutletContext()`
 5. Replace `useDispatch` / `flush` cleanup with nothing (loaders handle it)
-6. For mutations: use route `action` (if form-based) or keep `useApiCallback` + `revalidate()`
+6. For mutations: use a route `action`: `formAction` for forms, `intentAction` + `useActionSubmit` for everything else
 7. Export `shouldRevalidate` if the route's data shouldn't refetch on every navigation
 
 **Note on `createClientListLoader`:** Frontend/reader list routes use `createClientListLoader` to fetch client-side after the initial SSR hydration — this avoids full server round-trips on filter/pagination changes, which matters for public pages where responsiveness and SEO are both important (SSR for the first paint, client-side for subsequent interactions). Backend routes don't use it because they're behind authentication, SEO is irrelevant, and always fetching through the server loader keeps things simpler with consistent revalidation behavior.
@@ -875,21 +862,27 @@ function MyInput({ name }) {
 
 ## 17. Delete Handler Patterns
 
-Delete handlers use `useConfirmation` + `useApiCallback`. The correct post-delete behavior depends on the route context:
+Delete handlers use `useConfirmation` + `useActionSubmit`, with a `destroy` intent in the route's `intentAction`. The correct post-delete behavior depends on the route context.
 
 ### Pattern A: Routed Drawer (`handle: { drawer: true }`)
 
-Navigation unmounts the drawer component, which cleans up dialog state automatically. No `closeDialog()` or `revalidate()` needed on success — the parent list's loader reruns on navigation.
+The intent redirects back to the list. Navigation unmounts the drawer, which cleans up dialog state, and the list's loader runs on arrival.
 
 ```js
+export const action = intentAction({
+  destroy: {
+    mutation: ({ params }) => subjectsAPI.destroy(params.id),
+    redirectTo: () => "/backend/settings/subjects"
+  }
+});
+
 const handleDestroy = () => {
   confirm({
     heading: t("modals.delete_subject"),
     message: t("modals.confirm_body"),
     callback: async closeDialog => {
       try {
-        await destroySubject(subject.id);
-        navigate("/backend/settings/subjects");
+        await submit("destroy");
       } catch {
         closeDialog();
       }
@@ -900,74 +893,51 @@ const handleDestroy = () => {
 
 ### Pattern B: Inline List (stays on same page)
 
-The component stays mounted, so call `closeDialog()` to dismiss the confirmation and `revalidate()` to refresh the list.
+The component stays mounted, so call `closeDialog()`. The list's loader reloads after the action.
 
 ```js
-const handleDestroy = () => {
-  confirm({
-    heading: t("modals.delete_annotation"),
-    message: t("modals.confirm_body"),
-    callback: async closeDialog => {
-      try {
-        await destroyAnnotation(annotation.id);
-        closeDialog();
-        revalidate();
-      } catch {
-        closeDialog();
-      }
-    }
-  });
-};
+callback: async closeDialog => {
+  try {
+    await submit("destroy", { id: annotation.id });
+  } finally {
+    closeDialog();
+  }
+}
 ```
 
 ### Pattern C: Full-Page Entity (navigates to parent list)
 
-Same as routed drawer — navigation unmounts the component. Add a notification before navigating since the user lands on a different page.
+Same as the routed drawer: the intent's `redirectTo` sends the user to the list, so the deleted entity's loader never reruns. `submit` resolves with `{ redirected: true }` as the navigation starts, so the toast is added in time.
 
 ```js
-const handleDelete = () => {
-  confirm({
-    heading: t("modals.delete_project"),
-    message: t("modals.confirm_body"),
-    callback: async closeDialog => {
-      try {
-        await destroy(project.id);
-        addNotification({
-          level: 0,
-          id: `PROJECT_DESTROYED_${project.id}`,
-          heading: t("notifications.project_delete"),
-          body: t("notifications.delete_entity_body", {
-            title: project?.attributes?.titlePlaintext
-          }),
-          expiration: 5000
-        });
-        navigate("/backend/projects/all");
-      } catch {
-        closeDialog();
-        addNotification({
-          level: 2,
-          id: `PROJECT_DESTROY_FAILED_${project.id}`,
-          heading: t("notifications.project_delete_fail"),
-          expiration: 5000
-        });
-      }
-    }
-  });
-};
+callback: async closeDialog => {
+  try {
+    await submit("destroy");
+    addNotification({
+      level: 0,
+      id: `PROJECT_DESTROYED_${project.id}`,
+      heading: t("notifications.project_delete"),
+      expiration: 5000
+    });
+  } catch {
+    closeDialog();
+    addNotification({ level: 2, id: `PROJECT_DESTROY_FAILED_${project.id}`, heading: t("notifications.project_delete_fail"), expiration: 5000 });
+  }
+}
 ```
 
 ### Rules
 
 | Context | Success | Error |
 |---------|---------|-------|
-| Routed drawer | `navigate()` only | `closeDialog()` only |
-| Inline list | `closeDialog()` + `revalidate()` | `closeDialog()` only |
-| Full-page entity | `navigate()` only | `closeDialog()` only |
+| Routed drawer | intent `redirectTo` | `closeDialog()` only |
+| Inline list | `closeDialog()` | `closeDialog()` only |
+| Full-page entity | intent `redirectTo` + notification | `closeDialog()` + notification |
 
-- **Notifications before navigation:** `addNotification()` persists across navigation, so call it before `navigate()`
+- **Redirect from the action, not the component:** an intent's `redirectTo` (or a `redirectTo` in the payload) navigates away without reloading the deleted entity's loader
 - **Error paths never navigate:** The user stays on the current page with the dialog dismissed and an error notification (if applicable)
-- **No `revalidate()` before `navigate()`:** The target route runs its own loaders
-- **No `closeDialog()` before `navigate()`:** Navigation unmounts the component, cleaning up dialog state via React's `useState` lifecycle
+- **Never call `revalidate()`:** React Router reloads loaders after every action
+- **No `closeDialog()` before a redirect:** Navigation unmounts the component, cleaning up dialog state via React's `useState` lifecycle
 
 ---
 

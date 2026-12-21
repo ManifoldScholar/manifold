@@ -1,18 +1,17 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useParams, useRevalidator } from "react-router";
+import { useParams } from "react-router";
 import NavigationBlocker from "components/global/router/NavigationBlocker";
 import Heading from "./Heading";
 import Actions from "./Actions";
 import Log from "./Log";
-import { useApiCallback, useNotifications } from "hooks";
-import { ingestionsAPI } from "api";
+import { useNotifications } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 import useFetchIngestionMessages from "./useFetchIngestionMessages";
 
 export default function IngestContainer({ ingestion, section }) {
   const { ingestionId } = useParams();
   const { t } = useTranslation();
-  const { revalidate } = useRevalidator();
 
   const [log, setLog] = useState("Ready to ingest...");
 
@@ -21,48 +20,38 @@ export default function IngestContainer({ ingestion, section }) {
     setLog
   );
 
-  const doProcess = useApiCallback(ingestionsAPI.process);
-  const doReset = useApiCallback(ingestionsAPI.reset);
+  const { submit } = useActionSubmit("/actions/ingestions");
 
   const { addNotification } = useNotifications();
 
+  const notifyError = error =>
+    addNotification({
+      level: 0,
+      id: `INGESTION_ERROR`,
+      heading: t("texts.ingestion.error.heading"),
+      body: error.message,
+      expiration: 0,
+      scope: ingestion.attributes.state !== "sleeping" ? "global" : "drawer"
+    });
+
   const onReset = async () => {
     if (loading) return;
-
-    const { errors } = await doReset(ingestionId);
-
-    if (!errors) {
+    try {
+      await submit("reset", { id: ingestionId });
       setLog("Ready to ingest...");
-      revalidate();
-    } else {
-      addNotification({
-        level: 0,
-        id: `INGESTION_ERROR`,
-        heading: t("texts.ingestion.error.heading"),
-        body: errors,
-        expiration: 0,
-        scope: ingestion.attributes.state !== "sleeping" ? "global" : "drawer"
-      });
+    } catch (error) {
+      notifyError(error);
     }
   };
 
   const onStart = async () => {
     if (loading) return;
-
-    const { errors } = await doProcess(ingestionId);
-
-    if (!errors) {
+    try {
+      await submit("process", { id: ingestionId });
       setLog(log.concat("\n").concat("Starting ingestion..."));
       startPolling();
-    } else {
-      addNotification({
-        level: 0,
-        id: `INGESTION_ERROR`,
-        heading: t("texts.ingestion.error.heading"),
-        body: errors,
-        expiration: 0,
-        scope: ingestion.attributes.state !== "sleeping" ? "global" : "drawer"
-      });
+    } catch (error) {
+      notifyError(error);
     }
   };
 

@@ -1,29 +1,27 @@
-import { useEffect } from "react";
-import { useOutletContext } from "react-router";
 import {
   AnalyticsFactory,
   Grid,
   RangePicker
 } from "components/backend/analytics";
 import useAnalyticsReport from "hooks/useAnalyticsReport";
+import loadAnalytics from "lib/react-router/loaders/loadAnalytics";
 
-export default function ProjectAnalytics() {
+export const loader = ({ url, context, params }) =>
+  loadAnalytics({
+    url,
+    context,
+    report: "project",
+    params: { record_type: "Project", record_id: params.id }
+  });
+
+export default function ProjectAnalytics({ loaderData }) {
   const {
     analytics,
-    fetchAnalytics,
     updateAnalyticsRange,
     analyticsStartDate,
     analyticsEndDate,
     analyticsRangeInWords
-  } = useAnalyticsReport();
-  const project = useOutletContext();
-
-  useEffect(() => {
-    fetchAnalytics("project", {
-      record_type: "Project",
-      record_id: project.id
-    });
-  }, [project.id, fetchAnalytics]);
+  } = useAnalyticsReport(loaderData);
 
   return (
     <Grid columns={4}>

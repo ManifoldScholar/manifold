@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Trans } from "react-i18next";
 import {
   AnalyticsFactory,
@@ -7,22 +6,21 @@ import {
 } from "components/backend/analytics";
 import PageHeader from "components/backend/layout/PageHeader";
 import useAnalyticsReport from "hooks/useAnalyticsReport";
+import loadAnalytics from "lib/react-router/loaders/loadAnalytics";
 import { Link } from "react-router";
 
-export default function AnalyticsSearchesContainer() {
+export const loader = ({ url, context }) =>
+  loadAnalytics({ url, context, report: "top_searches" });
+
+export default function AnalyticsSearchesContainer({ loaderData }) {
   const {
     analytics,
     analyticsPagination,
     analyticsPaginationClickHandler,
-    fetchAnalytics,
     updateAnalyticsRange,
     analyticsStartDate,
     analyticsEndDate
-  } = useAnalyticsReport();
-
-  useEffect(() => {
-    fetchAnalytics("top_searches");
-  }, [fetchAnalytics]);
+  } = useAnalyticsReport(loaderData);
 
   return (
     <>

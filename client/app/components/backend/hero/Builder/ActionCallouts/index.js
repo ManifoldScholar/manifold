@@ -1,14 +1,12 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import PropTypes from "prop-types";
-import { useRevalidator } from "react-router";
 import { useTranslation } from "react-i18next";
 import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import { autoScrollWindowForElements } from "@atlaskit/pragmatic-drag-and-drop-auto-scroll/element";
 import { extractClosestEdge } from "@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge";
 import Slot from "./Slot";
-import { actionCalloutsAPI } from "api";
-import { useApiCallback } from "hooks";
+import useActionSubmit from "hooks/useActionSubmit";
 import ClientOnly from "components/global/utility/ClientOnly";
 import * as Styled from "./styles";
 
@@ -54,8 +52,7 @@ export default function ActionCallouts({
   actionCalloutSlots
 }) {
   const { t } = useTranslation();
-  const { revalidate } = useRevalidator();
-  const updateCallout = useApiCallback(actionCalloutsAPI.update);
+  const { submit } = useActionSubmit("/actions/action-callouts");
 
   const [instanceId] = useState(() => Symbol("actionCallouts"));
   const [slotCallouts, setSlotCallouts] = useState(() =>
@@ -116,12 +113,11 @@ export default function ActionCallouts({
         ...baseAttributes,
         position: index === 0 ? "top" : index + 1
       };
-      updateCallout(id, { attributes }).then(() => {
-        revalidate();
+      submit("update", { id, attributes }).then(() => {
         if (typeof callback === "function") callback();
       });
     },
-    [updateCallout, revalidate]
+    [submit]
   );
 
   const onKeyboardMove = useCallback(
