@@ -7,8 +7,6 @@ overrides:
   external-editor>tmp: "^0.2.6"
   flat-cache>flatted: "^3.4.2"
   swagger-ui>js-yaml: "^4.3.3"
-  swagger-ui>react: "18.3.1"
-  swagger-ui>react-dom: "18.3.1"
 
 allowBuilds:
   "@scarf/scarf": false

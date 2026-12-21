@@ -123,27 +123,20 @@ export default {
   ssr: true,
   appDirectory: "app",
   future: {
-    v8_middleware: true,
-    unstable_optimizeDeps: true,
-    v8_splitRouteModules: true,
-    v8_trailingSlashAwareDataRequests: true,
-    v8_passThroughRequests: true,
-    v8_viteEnvironmentApi: true
+    unstable_optimizeDeps: true
   }
 };
 ```
 
 Every route renders on the server first. Opt-out is **per-component**, not per-route — components that can't SSR (Swagger UI, the Slate-based ContentEditor, the Ace CodeArea, drag-drop builders) are wrapped in `<ClientOnly>` ([`app/components/global/utility/ClientOnly`](./app/components/global/utility/)). The route still SSRs; the wrapped subtree skips the server render and mounts only after hydration.
 
-`v8_middleware: true` enables React Router's middleware-runs-before-loaders model, which is what makes the bootstrap pattern (next section) work.
+React Router 8 makes several former future flags the only behavior. They shape how this app is written:
 
-`v8_splitRouteModules: true` emits each route's `clientLoader` as its own chunk so it can load in parallel with the component. Leave it at `true`; `"enforce"` fails the build on unsplittable routes.
-
-`v8_trailingSlashAwareDataRequests: true` preserves trailing slashes in data-request URLs. The root data request is now `/_.data` (not `/_root.data`), so any cache or proxy rule keyed on `.data` must also match `_.data`.
-
-`v8_passThroughRequests: true` stops normalizing `request.url`, which on a data request carries a `.data` suffix and internal `_routes`/`index` params. **Loaders, actions, and middleware inspecting the URL must use the `url` argument, never `new URL(request.url)`.** `request` remains correct for headers, `request.json()`, and `request.signal`. Every loader helper (`loadList`, `loadEntity`, `authorize`, `requireLogin`, `checkLibraryMode`, `searchLoader`) takes `url`.
-
-`v8_viteEnvironmentApi: true` opts into Vite's Environment API, under which Vite no longer supplies `isSsrBuild`. [`vite.config.js`](./vite.config.js) therefore sets `noExternal` under `environments.ssr.resolve`, keyed on `command` instead. Keep the server build bundling its dependencies: several (`reakit/Menu` among them) use directory imports that Node's ESM resolver rejects when left external, which fails at request time while still building cleanly.
+- **Middleware always runs before loaders**, which is what makes the bootstrap pattern (next section) work.
+- **Route modules are split**, so each route's `clientLoader` is its own chunk and loads in parallel with the component.
+- **Data requests keep trailing slashes.** The root data request is `/_.data` (not `/_root.data`), so any cache or proxy rule keyed on `.data` must also match `_.data`.
+- **`request` is the raw incoming request.** On a data request its URL carries a `.data` suffix and internal `_routes`/`index` params. **Loaders, actions, and middleware inspecting the URL must use the `url` argument, never `new URL(request.url)`.** `request` remains correct for headers, `request.json()`, and `request.signal`. Every loader helper (`loadList`, `loadEntity`, `authorize`, `requireLogin`, `checkLibraryMode`, `searchLoader`) takes `url`.
+- **Builds use Vite's Environment API**, under which Vite doesn't supply `isSsrBuild`. [`vite.config.js`](./vite.config.js) therefore sets `noExternal` under `environments.ssr.resolve`, keyed on `command` instead. Keep the server build bundling its dependencies: some use directory imports that Node's ESM resolver rejects when left external, which fails at request time while still building cleanly.
 
 ### The server and runtime configuration
 
@@ -649,3 +642,25 @@ Before writing a new route, work through this:
 - **Co-located files?** `styles.js`, `filters.js`, `ErrorBoundary.jsx` are auto-excluded from route resolution; everything else under a route directory becomes a route.
 
 When in doubt, [`backend_data_patterns.md`](./router-migration-guides/backend_data_patterns.md) has the in-depth notes on the loader and form helpers — the patterns it documents apply across all three sections.
+
+---
+
+## 13. Types
+
+TypeScript checks the app, one file at a time ([`tsconfig.json`](./tsconfig.json)):
+
+- `.ts` and `.tsx` files are always checked, in strict mode. Write new modules in TypeScript.
+- A `.js` file is checked once its first line is `// @ts-check`. Its JSDoc becomes its types.
+- Other `.js` files aren't checked. TypeScript still reads their JSDoc to type what they export, so a wrong `@returns` can cause errors elsewhere.
+
+`pnpm typecheck` generates React Router's route types (`react-router typegen`, into the gitignored `.react-router/`) and then runs `tsc`. CI runs it next to lint. A route written in TypeScript imports its own types:
+
+```ts
+import type { Route } from "./+types/settings";
+
+export const loader = async ({ url, context }: Route.LoaderArgs) => { /* ... */ };
+```
+
+The data helpers are already typed: `intentAction`, `useActionSubmit`, `resourceLoader` and `useResourceLoader`, with shared shapes in [`lib/react-router/types.ts`](./app/lib/react-router/types.ts). For example, `useResourceLoader<Annotation[]>(path)` types `data`.
+
+TypeScript is pinned below 6.1 because typescript-eslint, which parses `.ts` files for ESLint, doesn't support newer versions yet. TypeScript 7 (the native compiler) can replace it once it does.

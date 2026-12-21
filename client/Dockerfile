@@ -32,8 +32,9 @@ FROM debian:bookworm-slim AS node
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8
 
+# Node 26 links against libatomic, which the slim image doesn't include.
 RUN apt-get update -qq \
-    && apt-get install -y -qq --no-install-recommends ca-certificates \
+    && apt-get install -y -qq --no-install-recommends ca-certificates libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=mise /usr/local/bin/mise /usr/local/bin/mise
@@ -93,8 +94,9 @@ LABEL service=manifold-client
 ENV LANG=C.UTF-8 \
     PATH="/opt/node/bin:$PATH"
 
+# Node 26 links against libatomic, which the slim image doesn't include.
 RUN apt-get update -qq \
-    && apt-get install -y -qq --no-install-recommends ca-certificates \
+    && apt-get install -y -qq --no-install-recommends ca-certificates libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=node-runtime /opt/node /opt/node

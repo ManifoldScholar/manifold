@@ -78,6 +78,9 @@ services:
     volumes:
       - ./client:/srv/app
       - node_modules:/srv/app/node_modules
+      # React Router writes route types here as root; keep them out of the
+      # host's client/ so `pnpm typecheck` there can write its own.
+      - react_router_types:/srv/app/.react-router
   web:
     tty: true
     stdin_open: true
@@ -225,4 +228,6 @@ volumes:
   uploads:
     driver: local
   node_modules:
+    driver: local
+  react_router_types:
     driver: local

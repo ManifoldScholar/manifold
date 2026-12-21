@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useId } from "react";
 import PropTypes from "prop-types";
-import useResizeObserver from "use-resize-observer";
+import { useResizeObserver } from "use-resize-observer";
 import { CollapseContext } from "contexts";
 import Toggle from "./Toggle";
 import Content from "./Content";
@@ -24,7 +24,7 @@ function Collapse({ initialVisible, children, stubHeight, label }) {
     role: "region",
     "aria-label": label,
     "aria-labelledby": !label ? `${baseId}-label` : undefined,
-    inert: !visible && (!stubHeight || stubHeight < height) ? "" : undefined,
+    inert: !visible && (!stubHeight || stubHeight < height),
     resizeRef
   };
 

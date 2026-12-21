@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { utilityPrimary, buttonUnstyled } from "theme/styles/mixins";
-import { MenuItem as ReakitMenuItem } from "reakit/Menu";
+import { CompositeItem } from "@ariakit/react";
 import IconComposer from "components/global/utility/IconComposer";
 
 export const Icon = styled(IconComposer)`
@@ -24,7 +24,7 @@ export const Label = styled.span`
   }
 `;
 
-export const RGMenuItem = styled(ReakitMenuItem)`
+export const RGMenuItem = styled(CompositeItem)`
   ${buttonUnstyled}
   padding: 16px 12px 16px 24px;
   color: var(--menu-color);

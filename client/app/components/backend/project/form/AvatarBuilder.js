@@ -203,7 +203,7 @@ export default function AvatarBuilder({ wide, label: labelProp }) {
                 role="tabpanel"
                 aria-labelledby={`${id}-default-tab`}
                 className="section-inner"
-                inert={!useDefault ? "" : undefined}
+                inert={!useDefault}
               >
                 <ColorPicker
                   onChange={onColorChange}
@@ -227,7 +227,7 @@ export default function AvatarBuilder({ wide, label: labelProp }) {
                 role="tabpanel"
                 aria-labelledby={`${id}-custom-tab`}
                 className="section-inner"
-                inert={useDefault ? "" : undefined}
+                inert={useDefault}
               >
                 <Form.Upload
                   name="attributes[avatar]"

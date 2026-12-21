@@ -8,7 +8,7 @@ const ControlMenuDisclosurePanel = forwardRef((props, ref) => {
     <Styled.Panel
       id={id}
       ref={ref}
-      {...(!visible ? { inert: "" } : {})}
+      {...(!visible ? { inert: true } : {})}
       className={`reader-header__panels ${
         direction ? `reader-header__panels--${direction}` : ""
       }`}

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { utilityPrimary } from "theme/styles/mixins";
 import MenuItem from "../../parts/MenuItem";
-import { MenuItem as ReakitMenuItem } from "reakit/Menu";
+import { CompositeItem } from "@ariakit/react";
 
 export const Header = styled.div`
   padding: 24px 24px 10px 24px;
@@ -37,11 +37,9 @@ export const Back = styled(MenuItem)`
   &:focus-visible {
     color: var(--color-base-neutral90);
   }
-
-  s
 `;
 
-export const Manage = styled(ReakitMenuItem)`
+export const Manage = styled(CompositeItem)`
   ${utilityPrimary}
   display: flex;
   gap: 8px;

@@ -28,7 +28,7 @@ const UserMenuBody = forwardRef(
         ref={ref}
         className={className}
         data-context={context}
-        inert={!visible ? "" : undefined}
+        inert={!visible}
         {...props}
       >
         {!!currentUser && (

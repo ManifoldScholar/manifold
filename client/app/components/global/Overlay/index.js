@@ -61,7 +61,7 @@ function Overlay({
         role="dialog"
         aria-modal
         aria-labelledby={headerId}
-        inert={!open ? "" : undefined}
+        inert={!open}
       >
         <div>
           <Header

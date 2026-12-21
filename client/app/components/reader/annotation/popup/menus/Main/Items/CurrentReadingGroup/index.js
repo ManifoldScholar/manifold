@@ -31,10 +31,10 @@ function CurrentReadingGroup({
   return (
     <Authorize kind="any">
       <Styled.RGMenuItem
-        {...menu}
+        store={menu}
+        role="menuitem"
         onClick={onClick}
         onTouchEnd={onClick}
-        tabIndex={menu?.visible ? undefined : -1}
         aria-haspopup="menu"
         aria-expanded={activeMenu === "readingGroup"}
         data-name="readingGroup"

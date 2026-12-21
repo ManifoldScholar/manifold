@@ -1,10 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { FunctionButton } from "./buttons";
-import {
-  MenuBar as ReakitMenuBar,
-  MenuItem as ReakitMenuItem,
-  useMenuBarState
-} from "reakit/Menu";
+import { Toolbar, ToolbarItem, useToolbarStore } from "@ariakit/react";
 import * as Styled from "./styles";
 
 export default function ToolbarHTML({
@@ -15,33 +11,32 @@ export default function ToolbarHTML({
   controlsRef
 }) {
   const { t } = useTranslation();
-  const menu = useMenuBarState({
+  const menu = useToolbarStore({
     orientation: "horizontal",
-    loop: true,
-    wrap: "horizontal"
+    focusLoop: true
   });
   return (
-    <ReakitMenuBar
-      as={Styled.Toolbar}
+    <Toolbar
+      render={<Styled.Toolbar />}
       aria-label={t("editor.controls.labels.toolbar_html")}
-      {...menu}
+      store={menu}
     >
-      <ReakitMenuItem
+      <ToolbarItem
         ref={controlsRef}
-        as={FunctionButton}
+        render={<FunctionButton />}
         icon="undo24"
         onClick={onClickUndo}
         isFirst
-        {...menu}
+        store={menu}
       />
-      <ReakitMenuItem
-        as={FunctionButton}
+      <ToolbarItem
+        render={<FunctionButton />}
         icon="redo24"
         onClick={onClickRedo}
-        {...menu}
+        store={menu}
       />
-      <ReakitMenuItem
-        as={FunctionButton}
+      <ToolbarItem
+        render={<FunctionButton />}
         label={
           cssVisible
             ? t("editor.controls.labels.hide_styles")
@@ -49,8 +44,8 @@ export default function ToolbarHTML({
         }
         icon={cssVisible ? "eyeClosed32" : "eyeOpen32"}
         onClick={toggleStyles}
-        {...menu}
+        store={menu}
       />
-    </ReakitMenuBar>
+    </Toolbar>
   );
 }

@@ -33,6 +33,10 @@ jobs:
         working-directory: "./client"
         run: pnpm lint
 
+      - name: "Type check client"
+        working-directory: "./client"
+        run: pnpm typecheck
+
       - name: "Check for unused files and unused or missing dependencies"
         working-directory: "./client"
         run: pnpm knip

@@ -1,8 +1,9 @@
 import { useRef, useState, useEffect, useCallback } from "react";
-import { useMenuState } from "reakit/Menu";
+import { useCompositeStore } from "@ariakit/react";
 
 const MENU_OPTIONS = {
-  loop: true
+  focusLoop: true,
+  orientation: "vertical"
 };
 
 export default function useAnnotationMenu({
@@ -20,7 +21,7 @@ export default function useAnnotationMenu({
    */
   /* eslint-disable react-hooks/rules-of-hooks -- the menu list never changes */
   const menus = Object.fromEntries(
-    menuArray.map(menu => [menu, useMenuState(MENU_OPTIONS)])
+    menuArray.map(menu => [menu, useCompositeStore(MENU_OPTIONS)])
   );
   /* eslint-enable react-hooks/rules-of-hooks */
 

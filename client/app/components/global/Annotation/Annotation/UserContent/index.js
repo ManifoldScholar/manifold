@@ -116,7 +116,7 @@ export default function AnnotationDetail({
           />
           <div
             {...(editDialog.open
-              ? { inert: "", className: "screen-reader-text" }
+              ? { inert: true, className: "screen-reader-text" }
               : {})}
           >
             <Styled.Body>
@@ -194,7 +194,7 @@ export default function AnnotationDetail({
             ref={editDialog.dialogRef}
             id={editUID}
             onKeyDown={handleEditKeyDown}
-            {...(editDialog.open ? {} : { inert: "" })}
+            {...(editDialog.open ? {} : { inert: true })}
           >
             <Editor
               annotation={annotation}

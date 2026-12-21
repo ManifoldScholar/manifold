@@ -45,7 +45,7 @@ export default function Content({
           index={index}
           categoryCount={categoryCount}
         />
-        <Styled.Inner inert={manualCollapsed ? "" : undefined}>
+        <Styled.Inner inert={manualCollapsed}>
           {isMarkdown ? (
             <MarkdownBody category={category} />
           ) : (

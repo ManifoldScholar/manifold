@@ -1,0 +1,43 @@
+{
+  // Type checking is opt-in per file. .ts and .tsx files are always checked.
+  // A .js file is checked once it starts with `// @ts-check`. Run
+  // `pnpm typecheck`; it generates React Router's route types first.
+  "include": ["app/**/*", ".react-router/types/**/*"],
+  "exclude": ["node_modules", "build"],
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "types": ["node", "vite/client"],
+
+    // React Router's generated types sit beside the route files they describe.
+    "rootDirs": [".", "./.react-router/types"],
+
+    // Keep in step with aliases.js.
+    "paths": {
+      "app/*": ["./app/*"],
+      "lib/*": ["./app/lib/*"],
+      "contexts": ["./app/contexts"],
+      "contexts/*": ["./app/contexts/*"],
+      "components/*": ["./app/components/*"],
+      "helpers/*": ["./app/lib/helpers/*"],
+      "hooks": ["./app/hooks"],
+      "hooks/*": ["./app/hooks/*"],
+      "api": ["./app/lib/api"],
+      "api/*": ["./app/lib/api/*"],
+      "utils/*": ["./app/lib/utils/*"],
+      "theme/*": ["./app/theme/*"]
+    }
+  }
+}

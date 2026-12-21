@@ -42,7 +42,7 @@ export default function DrawerWrapper({
     return (
       <>
         <Styled.Overlay
-          inert={!open ? "" : undefined}
+          inert={!open}
           style={{
             "--z-index": identifier === "toc-drawer" ? 150 : 500
           }}

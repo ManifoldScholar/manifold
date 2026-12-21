@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Menu as ReakitMenu, MenuItem as ReakitMenuItem } from "reakit/Menu";
+import { Menu, MenuItem } from "@ariakit/react";
 import { useSlate, ReactEditor } from "slate-react";
 import { Range, Node } from "slate";
 import Utility from "components/global/utility";
@@ -58,47 +58,44 @@ export default function Submenu({ menu, activeAlignment, block, path }) {
   const { t } = useTranslation();
 
   return (
-    <ReakitMenu
-      as={Styled.Content}
+    <Menu
+      store={menu}
+      gutter={7}
+      render={<Styled.Content />}
       aria-label={t("editor.controls.labels.alignment")}
-      {...menu}
     >
-      <ReakitMenuItem
-        as={Styled.InnerButton}
+      <MenuItem
+        render={<Styled.InnerButton />}
         aria-label={t("editor.controls.labels.alignment_left")}
         onClick={onClick("left")}
         data-active={activeAlignment === "manifold-rte-left"}
-        {...menu}
       >
         <Utility.IconComposer icon="RTEAlignLeft32" size={24} />
-      </ReakitMenuItem>
-      <ReakitMenuItem
-        as={Styled.InnerButton}
+      </MenuItem>
+      <MenuItem
+        render={<Styled.InnerButton />}
         aria-label={t("editor.controls.labels.alignment_center")}
         onClick={onClick("center")}
         data-active={activeAlignment === "manifold-rte-center"}
-        {...menu}
       >
         <Utility.IconComposer icon="RTEAlignCenter32" size={24} />
-      </ReakitMenuItem>
-      <ReakitMenuItem
-        as={Styled.InnerButton}
+      </MenuItem>
+      <MenuItem
+        render={<Styled.InnerButton />}
         aria-label={t("editor.controls.labels.alignment_right")}
         onClick={onClick("right")}
         data-active={activeAlignment === "manifold-rte-right"}
-        {...menu}
       >
         <Utility.IconComposer icon="RTEAlignRight32" size={24} />
-      </ReakitMenuItem>
-      <ReakitMenuItem
-        as={Styled.InnerButton}
+      </MenuItem>
+      <MenuItem
+        render={<Styled.InnerButton />}
         aria-label={t("editor.controls.labels.alignment_justify")}
         onClick={onClick("justify")}
         data-active={activeAlignment === "manifold-rte-justify"}
-        {...menu}
       >
         <Utility.IconComposer icon="RTEAlignJustify32" size={24} />
-      </ReakitMenuItem>
-    </ReakitMenu>
+      </MenuItem>
+    </Menu>
   );
 }

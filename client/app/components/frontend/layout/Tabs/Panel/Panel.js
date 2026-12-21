@@ -10,7 +10,7 @@ export default function Panel({ children, className, id }) {
     <Styled.Panel
       className={className}
       {...panelProps}
-      inert={!visible ? "" : undefined}
+      inert={!visible}
       $visible={visible}
     >
       {children}

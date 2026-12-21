@@ -16,7 +16,7 @@ function MainMenu({
   ...restProps
 }) {
   const itemProps = {
-    menu: { ...menu, visible },
+    menu,
     direction,
     activeMenu,
     ...restProps

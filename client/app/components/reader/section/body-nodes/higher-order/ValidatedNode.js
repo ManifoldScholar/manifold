@@ -1,5 +1,4 @@
 import { Component } from "react";
-import ReactDOM from "react-dom";
 import PropTypes from "prop-types";
 import { attributesToProps } from "html-react-parser";
 import humps from "utils/humps";
@@ -33,20 +32,14 @@ export default RenderComponent => {
       }
     }
 
-    /* eslint-disable react/no-find-dom-node -- child refs may be components */
+    // The ref is set on the node's own element, except for embeds that render
+    // a component of their own (H5P). Those aren't scrolled to.
     scrollToEl() {
-      // Normally we want to avoid finding the DOM node for an element. However, we can't
-      // rely on every child node to return the dom node instead of a ref to a react
-      // component, so we're going to do a double check here.
-      if (this.el) {
-        const domEl = ReactDOM.findDOMNode(this.el);
-        if (domEl) {
-          smoothScroll(domEl, 100);
-          domEl.focus({ preventScroll: true });
-        }
+      if (this.el instanceof Element) {
+        smoothScroll(this.el, 100);
+        this.el.focus({ preventScroll: true });
       }
     }
-    /* eslint-enable react/no-find-dom-node */
 
     styleStringToObject(stylesString) {
       const declarations = stylesString.split(";");

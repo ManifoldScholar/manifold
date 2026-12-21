@@ -36,7 +36,7 @@ export default function HeaderPreview({
           foregroundColor || DEFAULTS.foregroundColor,
         "--color-header-foreground-active": activeColor || DEFAULTS.activeColor
       }}
-      inert=""
+      inert
     >
       <SetCSSProperty
         measurement="height"

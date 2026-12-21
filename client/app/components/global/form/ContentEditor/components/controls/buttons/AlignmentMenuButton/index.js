@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 import { useSlate } from "slate-react";
 import { useTranslation } from "react-i18next";
 import Utility from "components/global/utility";
-import { MenuButton as ReakitMenuButton, useMenuState } from "reakit/Menu";
+import { MenuButton, useMenuStore, useStoreState } from "@ariakit/react";
 import AlignmentSubmenu from "./Submenu";
 import { getCommonBlock } from "../../../../utils/slate/getters";
 import { getActiveAlignment } from "./helpers";
@@ -16,12 +16,8 @@ const AlignmentMenuButton = ({ size, ...rest }, ref) => {
 
   const { t } = useTranslation();
 
-  const menu = useMenuState({
-    orientation: "vertical",
-    loop: true,
-    wrap: "vertical",
-    gutter: 7
-  });
+  const menu = useMenuStore({ focusLoop: true });
+  const open = useStoreState(menu, "open");
 
   const condition = node => node.type !== "list-sibling";
   const [block, path] = selection
@@ -36,20 +32,16 @@ const AlignmentMenuButton = ({ size, ...rest }, ref) => {
 
   return (
     <Styled.Wrapper>
-      <ReakitMenuButton
-        as={SharedStyled.Button}
+      <MenuButton
+        store={menu}
+        render={<SharedStyled.Button />}
         ref={ref}
         {...rest}
         aria-label={t("editor.controls.labels.alignment")}
-        data-active={menu.visible || !!activeAlignment}
-        {...menu}
-        onClick={e => {
-          e.preventDefault();
-          menu.toggle();
-        }}
+        data-active={open || !!activeAlignment}
       >
         <Utility.IconComposer icon={outerIcon} size={24} />
-      </ReakitMenuButton>
+      </MenuButton>
       <AlignmentSubmenu
         menu={menu}
         activeAlignment={activeAlignment}
