@@ -1,8 +1,8 @@
-A new comment has been made on "<%= @comment.title %>."
+<%= t(".new_comment_text", title: @comment.title) %>
 
 -----------------------------------------------------------
 <%= @comment.body %>
 -----------------------------------------------------------
 
-To view the thread, copy and paste the following URL into your browser:
+<%= t("notification_mailer.view_thread") %>
 <%= @comment.subject_url %>

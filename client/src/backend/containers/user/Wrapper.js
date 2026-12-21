@@ -123,7 +123,7 @@ function UserWrapper({ confirm }) {
       <Authorize
         entity={user}
         failureNotification={{
-          body: t("groups.unauthorized_edit")
+          body: t("records.users.unauthorized_edit")
         }}
         failureRedirect
         ability={["update"]}

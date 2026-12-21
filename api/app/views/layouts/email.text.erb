@@ -1,5 +1,5 @@
 <% if @user %>
-Hi <%= @user.nickname %>,
+<%= t(".greeting", name: @user.nickname) %>
 <% end %>
 
 <%= yield -%>
@@ -9,8 +9,8 @@ Hi <%= @user.nickname %>,
 
 <% end %>
 --
-Powered by Manifold Scholarship
+<%= t(".powered_by") %>
 http://manifoldapp.org
 
-Manage notification preferences: <%= @client_url %>/subscriptions
-Unsubscribe: <%= @client_url %>/unsubscribe/
+<%= t(".manage_notifications_text", url: "#{@client_url}/subscriptions") %>
+<%= t(".unsubscribe_text", url: "#{@client_url}/unsubscribe/") %>

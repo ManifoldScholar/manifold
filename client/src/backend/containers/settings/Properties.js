@@ -16,7 +16,7 @@ export default function SettingsPropertiesContainer() {
   if (!settings) return null;
   return (
     <div>
-      <PageHeader title="Settings" type="settings" />
+      <PageHeader title={t("titles.settings")} type="settings" />
       <Layout.BackendPanel>
         <FormContainer.Form
           model={settings}

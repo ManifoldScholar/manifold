@@ -43,7 +43,7 @@ export default function BrowseModal(props) {
         <Styled.ModalHeader className="dialog__header">
           <Styled.Heading>
             <Styled.HeaderIcon icon={icon} size={32} />
-            <h2 id={headingId}>Browse Assets</h2>
+            <h2 id={headingId}>{t("actions.browse_assets")}</h2>
           </Styled.Heading>
           <Styled.CloseButton type="button" onClick={onCancel} tabIndex={0}>
             <Styled.CloseText>{t("actions.close")}</Styled.CloseText>

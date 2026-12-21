@@ -5,27 +5,30 @@ export default function commentFilters({ snapshotState = false } = {}) {
     },
     params: [
       {
-        label: "Search...",
+        labelKey: "search.placeholder",
         name: "keyword",
         value: ""
       },
       {
-        label: "Flags",
+        labelKey: "filters.labels.with_flags",
         name: "flags",
         value: "",
         options: [
-          { label: "With and without flags", value: "" },
-          { label: "With flags", value: "true" }
+          { labelKey: "filters.options.with_and_without_flags", value: "" },
+          { labelKey: "filters.options.with_flags", value: "true" }
         ]
       },
       {
-        label: "Order",
+        labelKey: "filters.labels.sort_results",
         name: "order",
         value: "created_at DESC",
         options: [
-          { label: "Newest first", value: "created_at DESC" },
-          { label: "Oldest first", value: "created_at ASC" },
-          { label: "By creator", value: "created_by" }
+          {
+            labelKey: "filters.options.newest_first",
+            value: "created_at DESC"
+          },
+          { labelKey: "filters.options.oldest_first", value: "created_at ASC" },
+          { labelKey: "filters.options.by_creator", value: "created_by" }
         ]
       }
     ]

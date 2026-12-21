@@ -1,5 +1,6 @@
 import React, { PureComponent } from "react";
 import PropTypes from "prop-types";
+import { Translation } from "react-i18next";
 import TextList from "frontend/components/text-list/List";
 import pick from "lodash/pick";
 
@@ -12,7 +13,7 @@ export default class ProjectContentBlockTextsBlock extends PureComponent {
   };
 
   static get title() {
-    return "Texts";
+    return "layout.texts_block_title";
   }
 
   static get icon() {
@@ -84,11 +85,19 @@ export default class ProjectContentBlockTextsBlock extends PureComponent {
           />
         ))}
         {this.visibility.showUncategorized && (
-          <TextList
-            label={this.visibility.showCategoryLabels ? "Uncategorized" : null}
-            texts={this.uncategorizedTexts}
-            {...this.visibility}
-          />
+          <Translation>
+            {t => (
+              <TextList
+                label={
+                  this.visibility.showCategoryLabels
+                    ? t("common.uncategorized_title_case")
+                    : null
+                }
+                texts={this.uncategorizedTexts}
+                {...this.visibility}
+              />
+            )}
+          </Translation>
         )}
       </>
     );

@@ -1,20 +1,20 @@
-Here's your weekly <strong>Manifold</strong> activity update:
+<%= t("notification_mailer.digest.weekly.intro_html") %>
 
 <div>
   <ul class="event-list">
     <% @projects&.each do |project, events| %>
       <% project = project.decorate %>
       <li>
-        <% counted = events.group_by(&:subject_type).map { |type, list| pluralize(list.length, type) } %>
-        <%= counted.to_sentence %> added to <a href="<%= project.url %>"><%= project.title %></a>
+        <% counted = events.group_by(&:subject_type).map { |type, list| t("notification_mailer.digest.weekly.counts.#{type.underscore}", count: list.length) } %>
+        <%= t("notification_mailer.digest.weekly.items_added_html", items: counted.to_sentence, url: project.url, project: project.title) %>
       </li>
     <% end %>
 
     <% @annotations_and_comments&.each do |project, events| %>
       <% project = project.decorate %>
       <li>
-        <% counted = events.group_by(&:subject_type).map { |type, list| pluralize(list.length, type) } %>
-        <%= counted.to_sentence %> added to <a href="<%= project.url %>"><%= project.title %></a>
+        <% counted = events.group_by(&:subject_type).map { |type, list| t("notification_mailer.digest.weekly.counts.#{type.underscore}", count: list.length) } %>
+        <%= t("notification_mailer.digest.weekly.items_added_html", items: counted.to_sentence, url: project.url, project: project.title) %>
       </li>
     <% end %>
   </ul>

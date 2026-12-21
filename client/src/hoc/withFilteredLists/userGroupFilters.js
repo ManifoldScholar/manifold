@@ -5,18 +5,21 @@ export default function userGroupFilters({ snapshotState = false } = {}) {
     },
     params: [
       {
-        label: "Search...",
+        labelKey: "search.placeholder",
         name: "keyword",
         value: ""
       },
       {
-        label: "Order",
+        labelKey: "filters.labels.sort_results",
         name: "order",
         value: "name",
         options: [
-          { label: "Alphabetical by name", value: "name" },
-          { label: "Newest first", value: "created_at DESC" },
-          { label: "Oldest first", value: "created_at ASC" }
+          { labelKey: "filters.options.alphabetical_by_name", value: "name" },
+          {
+            labelKey: "filters.options.newest_first",
+            value: "created_at DESC"
+          },
+          { labelKey: "filters.options.oldest_first", value: "created_at ASC" }
         ]
       }
     ]

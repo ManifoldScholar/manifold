@@ -5,17 +5,23 @@ export default function makerFilters({ snapshotState = false } = {}) {
     },
     params: [
       {
-        label: "Search...",
+        labelKey: "search.placeholder",
         name: "keyword",
         value: ""
       },
       {
-        label: "Order",
+        labelKey: "filters.labels.sort_results",
         name: "order",
         value: "last_name",
         options: [
-          { label: "Alphabetical by first name", value: "first_name" },
-          { label: "Alphabetical by last name", value: "last_name" }
+          {
+            labelKey: "filters.options.alphabetical_by_first_name",
+            value: "first_name"
+          },
+          {
+            labelKey: "filters.options.alphabetical_by_last_name",
+            value: "last_name"
+          }
         ]
       }
     ]

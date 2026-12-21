@@ -113,7 +113,9 @@ export default function SettingsThemeContainer() {
                   )}
                 />
                 <Form.FieldWrapper>
-                  <Form.Label label="Header Preview" />
+                  <Form.Label
+                    label={t("settings.theme.header_preview_label")}
+                  />
                   <HeaderPreview
                     accentColor={getValue("attributes[theme][accentColor]")}
                     foregroundColor={getValue(

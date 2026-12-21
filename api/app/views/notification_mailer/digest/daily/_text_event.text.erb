@@ -1,5 +1,5 @@
 <% if event.subject %>
 <% text = event.subject.decorate %>
-* <%= text.title %><%= " was added to the #{text.category_title}" if text.category.present? %>
+* <%= text.category.present? ? t("notification_mailer.digest.daily.text_added_text", title: text.title, category: text.category.title) : text.title %>
 > <%= text.reader_url %>
 <% end %>

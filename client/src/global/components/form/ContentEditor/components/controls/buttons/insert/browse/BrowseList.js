@@ -38,6 +38,6 @@ export default function BrowseList({
       />
     </>
   ) : (
-    <div>Loading...</div>
+    <div>{t("common.loading_title_case")}</div>
   );
 }

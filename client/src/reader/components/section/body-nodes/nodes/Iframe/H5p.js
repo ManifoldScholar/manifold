@@ -1,16 +1,17 @@
 import React, { Component } from "react";
 import PropTypes from "prop-types";
+import { withTranslation } from "react-i18next";
 
-export default class H5p extends Component {
+class H5p extends Component {
   static propTypes = {
     title: PropTypes.string,
     src: PropTypes.string,
     frameBorder: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-    allowFullScreen: PropTypes.bool
+    allowFullScreen: PropTypes.bool,
+    t: PropTypes.func
   };
 
   static defaultProps = {
-    title: "Manifold H5P Interactive Element",
     allowFullScreen: true
   };
 
@@ -19,7 +20,7 @@ export default class H5p extends Component {
       <>
         <div style={{ maxWidth: "100%" }}>
           <iframe
-            title={this.props.title}
+            title={this.props.title ?? this.props.t("reader.h5p_title")}
             src={this.props.src}
             width="100%"
             height="3000"
@@ -31,3 +32,5 @@ export default class H5p extends Component {
     );
   }
 }
+
+export default withTranslation()(H5p);

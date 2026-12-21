@@ -17,15 +17,15 @@ function sortedPages(pages = []) {
   return out;
 }
 
-export function manifoldLinks() {
+export function manifoldLinks({ t }) {
   const links = [
     {
       to: lh.link("frontendProjectsAll"),
-      title: "Projects"
+      title: t("glossary.project_title_case_other")
     },
     {
       to: lh.link("frontend"),
-      title: "Home"
+      title: t("titles.home")
     }
   ];
   return links;
@@ -51,37 +51,38 @@ export function pageLinks({ pages }) {
 
 export function authenticationLink({
   authentication: { authenticated },
-  commonActions
+  commonActions,
+  t
 }) {
   if (authenticated)
     return {
       onClick: commonActions.logout,
-      title: "Log Out"
+      title: t("navigation.user.log_out")
     };
   return {
     onClick: commonActions.toggleSignInUpOverlay,
-    title: "Log In"
+    title: t("navigation.user.log_in")
   };
 }
 
-export function emailLink({ settings }) {
+export function emailLink({ settings, t }) {
   if (!settings || !settings.attributes.general.contactEmail) return null;
   return {
-    title: "Email",
+    title: t("titles.email"),
     to: lh.link("frontendContact"),
     icon: "socialEmail32"
   };
 }
 
-export function socialLinks({ settings }) {
-  return compact([emailLink({ settings })]);
+export function socialLinks({ settings, t }) {
+  return compact([emailLink({ settings, t })]);
 }
 
 export default function defaultLinks(props) {
   const { pages } = props;
   const links = [authenticationLink(props)];
   return links
-    .concat(manifoldLinks())
+    .concat(manifoldLinks(props))
     .concat(pageLinks({ pages }))
     .concat(socialLinks(props));
 }

@@ -66,6 +66,8 @@
     "unverify": "Are you sure you want to revoke verification?",
     "unverify_body": "This user will no longer be able to annotate, comment, or create reading groups until they are verified by another admin or complete email verification.",
     "verify": "Are you sure you want to verify this user?",
-    "verify_body": "Verified users can annotate and comment on Manifold texts and create public reading groups."
+    "verify_body": "Verified users can annotate and comment on Manifold texts and create public reading groups.",
+    "remove_collectable": "Are you sure you want to remove this item from your collection?",
+    "delete_issue": "Are you sure you want to delete this issue?"
   }
 }

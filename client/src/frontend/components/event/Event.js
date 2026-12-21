@@ -1,9 +1,10 @@
 import React, { PureComponent } from "react";
 import PropTypes from "prop-types";
+import { withTranslation } from "react-i18next";
 import Tile from "./Tile/index";
 import lh from "helpers/linkHandler";
 
-export default class Event extends PureComponent {
+class Event extends PureComponent {
   static displayName = "Event.Event";
 
   static propTypes = {
@@ -11,7 +12,8 @@ export default class Event extends PureComponent {
     itemTag: PropTypes.oneOf(["li", "div"]),
     className: PropTypes.string,
     destroyCallback: PropTypes.func,
-    hideLink: PropTypes.bool
+    hideLink: PropTypes.bool,
+    t: PropTypes.func
   };
 
   eventProps() {
@@ -57,7 +59,7 @@ export default class Event extends PureComponent {
     return {
       type: attr.eventType,
       date: attr.createdAt,
-      header: "Text Added",
+      header: this.props.t("events.text_added"),
       dateFormat: "MMMM dd, yyyy",
       title: attr.subjectTitle,
       icon: "activityText64",
@@ -69,7 +71,7 @@ export default class Event extends PureComponent {
     return {
       type: attr.eventType,
       date: attr.createdAt,
-      header: "Resource Added",
+      header: this.props.t("events.resource_added"),
       dateFormat: "MMMM dd, yyyy",
       title: attr.subjectTitle,
       icon: "activityResource64",
@@ -85,7 +87,7 @@ export default class Event extends PureComponent {
     return {
       type: attr.eventType,
       date: attr.createdAt,
-      header: "Resource Collection Added",
+      header: this.props.t("events.resource_collection_added"),
       dateFormat: "MMMM dd, yyyy",
       title: attr.subjectTitle,
       icon: "activityResource64",
@@ -110,3 +112,5 @@ export default class Event extends PureComponent {
     );
   }
 }
+
+export default withTranslation()(Event);

@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import PropTypes from "prop-types";
 import { useDispatch } from "react-redux";
+import { useTranslation } from "react-i18next";
 import isPlainObject from "lodash/isPlainObject";
 import { Navigate, useLocation } from "react-router-dom";
 import { notificationActions } from "actions";
@@ -19,6 +20,7 @@ export default function Authorize(props) {
     children
   } = props;
 
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const location = useLocation();
   const authentication = useFromStore({ path: "authentication" });
@@ -53,7 +55,7 @@ export default function Authorize(props) {
       error: {
         status: 403,
         method: "GET",
-        heading: "Access Denied"
+        headingKey: "errors.access_denied.header"
       }
     };
 
@@ -90,9 +92,8 @@ export default function Authorize(props) {
   const doNotify = useCallback(
     failureNotificationParam => {
       let error = {
-        heading: "Access Denied.",
-        body:
-          "Please login to proceed. After logging in, you will be automatically redirected.",
+        heading: t("errors.access_denied.header"),
+        body: t("errors.access_denied.authentication"),
         level: 2,
         scope: "authentication"
       };
@@ -101,7 +102,7 @@ export default function Authorize(props) {
       }
       dispatch(notificationActions.addNotification(error));
     },
-    [dispatch]
+    [dispatch, t]
   );
 
   const redirectAndNotify = useCallback(

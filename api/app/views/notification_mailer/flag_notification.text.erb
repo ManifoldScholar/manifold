@@ -1,12 +1,12 @@
-The following <%= @kind %> in "<%= @resource.project.title.titleize %>" has been flagged <%= @resource.flags_count %> <%= "time".pluralize(@resource.flags_count) %>.
+<%= t(".#{@kind}.flagged_text", count: @resource.flags_count, project: @resource.project.title.titleize) %>
 
 -----------------------------------------------------------
 <%= @resource.body %>
 -----------------------------------------------------------
 
 <% if @message %>
-User message: <%= @message %>
+<%= t(".message_text", message: @message) %>
 <% end %>
 
-To view the <%= @kind %>, copy and paste the following URL into your browser:
+<%= t(".#{@kind}.view") %>
 <%= @resource.subject_url %>

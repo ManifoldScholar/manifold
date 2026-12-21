@@ -7,15 +7,17 @@ export default function resourceCollectionFilters({
     },
     params: [
       {
-        label: "Search...",
+        labelKey: "search.placeholder",
         name: "keyword",
         value: ""
       },
       {
-        label: "Order",
+        labelKey: "filters.labels.sort_results",
         name: "order",
         value: "title",
-        options: [{ label: "Alphabetical by title", value: "title" }]
+        options: [
+          { labelKey: "filters.options.alphabetical_by_title", value: "title" }
+        ]
       }
     ]
   };

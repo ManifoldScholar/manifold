@@ -1,0 +1,175 @@
+# Text for the emails Manifold sends. Crowdin syncs this file, so translators see
+# the comments directly above a key. Leave %{placeholders} and HTML tags in place.
+en:
+  layouts:
+    email:
+      title: "A Manifold Email"
+      greeting: "Hi %{name},"
+      manage_notifications: "Manage Notification Settings"
+      unsubscribe_all: "Unsubscribe All"
+      manage_notifications_text: "Manage notification preferences: %{url}"
+      unsubscribe_text: "Unsubscribe: %{url}"
+      powered_by: "Powered by Manifold Scholarship"
+      logo_alt: "Manifold logo and text: Manifold"
+      logo_link_alt: "Manifold logo and text: Manifold Scholarship. Click to visit manifoldapp.org"
+      twitter_alt: "Twitter logo. Click to visit Manifold on Twitter"
+      github_alt: "Github Logo. Click to visit Manifold Source on Github"
+  email_buttons:
+    login: "Login"
+  account_mailer:
+    email_confirmation:
+      subject: "Confirm Your Email"
+      confirm_html: 'Please <a href="%{url}">confirm your email address</a>.'
+      confirm_text: "Please confirm your email address: %{url}"
+    reset_password:
+      subject: "Password reset requested"
+      requested: "You recently requested to reset your password for your account on %{installation}."
+      click_link: "Click the link below to reset it."
+      copy_link: "To reset your password, please copy and paste the following URL into your browser:"
+      button: "Reset your password"
+      ignore: "If you did not request a password reset, please ignore this email. This password reset is only valid for the next 60 minutes."
+    password_change_notification:
+      subject: "Your password has been reset"
+      reset_by_admin: "An administrator has reset your account password on %{installation}."
+      new_password_html: "Your new password is: <strong>%{password}</strong>"
+      new_password_text: "Your new password is: %{password}"
+      change_password: "Please log in now and change your password."
+      change_password_text: "Please log in now and change your password at %{url}"
+    welcome:
+      subject: "Welcome to Manifold!"
+      welcome: "Welcome to %{installation}."
+      welcome_signed_up: "Welcome to %{installation}. Thanks for signing up!"
+      created_by_admin: "An admin user has created a user account for you. Your credentials are as follows:"
+      email_label: "Email:"
+      password_label: "Password:"
+      confirm_html: 'Please <a href="%{url}">confirm your email address</a>.'
+      confirm_text: "Please confirm your email address: %{url}"
+      next_steps: "Once you've logged in, you'll be able to annotate project texts and view your annotations. You'll also be able to engage in discussion about the texts and project resources."
+  contact_mailer:
+    contact_message:
+      subject: "%{name} has a question about %{installation}."
+      name_label: "Full Name:"
+      email_label: "Contact Email:"
+      message_label: "Message:"
+  entitlement_mailer:
+    # Fills in %{subject} in the "Access Granted" subject line.
+    subject_title:
+      journal: 'Journal ("%{title}")'
+      project: 'Project ("%{title}")'
+      project_collection: 'Project Collection ("%{title}")'
+      subscription: "Subscription"
+    # Fills in %{subject} in "You have been granted access %{subject}."
+    subject_description:
+      journal: 'to the journal, "%{title}"'
+      project: 'to the project, "%{title}"'
+      project_collection: 'to the project collection, "%{title}"'
+      subscription: "as a subscriber"
+    created:
+      subject: "Access Granted: %{subject}"
+      granted: "You have been granted access %{subject}."
+      expires_html: 'This will expire on <time datetime="%{iso_date}">%{date}</time>.'
+      expires_text: "This will expire on %{date} (%{iso_date})."
+    pending:
+      subject: "You have a pending entitlement on %{installation}"
+      greeting: "Hi %{name},"
+      granted: 'You have been granted pending access %{subject} on "%{installation}", a Manifold installation.'
+      create_account: "Create and verify an account with this same email address in order to view your content."
+  notification_mailer:
+    # Stands in for a person's name when their account no longer exists.
+    deleted_user: "A deleted user"
+    view_thread: "To view the thread, copy and paste the following URL into your browser:"
+    annotation_notification:
+      subject: "An annotation has been made on %{title}"
+      annotated_html: "%{name} annotated the text <em>%{title}</em>:"
+      annotated_text: "%{name} annotated the text %{title}:"
+      selected_text: "Selected text:"
+      annotation_body: "Annotation body:"
+      view_annotation: "View Annotation"
+      view_annotation_text: "View Annotation: %{url}"
+    comment_notification:
+      subject: "A comment has been made on %{title}"
+      new_comment_html: 'A new comment has been made on <a href="%{url}">%{title}</a>.'
+      new_comment_text: 'A new comment has been made on "%{title}."'
+    reply_notification:
+      subject: "Someone replied to your comment on %{title}"
+      replied_html: '%{name} replied to your comment on <a href="%{url}">%{title}</a>.'
+      replied_text: '%{name} replied to your comment on "%{title}."'
+    reading_group_join_notification:
+      subject: 'Someone joined your reading group "%{group}"'
+      joined: '%{name} joined your reading group "%{group}" on %{date}.'
+      member_count:
+        one: "There is now %{count} member in your group."
+        other: "There are now %{count} members in your group."
+    flag_notification:
+      message_label: "With the latest flag, the user included this comment:"
+      message_text: "User message: %{message}"
+      annotation:
+        subject: "An annotation has been flagged"
+        flagged_html:
+          one: 'The following annotation in <a href="%{url}">%{project}</a> has been flagged %{count} time.'
+          other: 'The following annotation in <a href="%{url}">%{project}</a> has been flagged %{count} times.'
+        flagged_text:
+          one: 'The following annotation in "%{project}" has been flagged %{count} time.'
+          other: 'The following annotation in "%{project}" has been flagged %{count} times.'
+        view: "To view the annotation, copy and paste the following URL into your browser:"
+      comment:
+        subject: "A comment has been flagged"
+        flagged_html:
+          one: 'The following comment in <a href="%{url}">%{project}</a> has been flagged %{count} time.'
+          other: 'The following comment in <a href="%{url}">%{project}</a> has been flagged %{count} times.'
+        flagged_text:
+          one: 'The following comment in "%{project}" has been flagged %{count} time.'
+          other: 'The following comment in "%{project}" has been flagged %{count} times.'
+        view: "To view the comment, copy and paste the following URL into your browser:"
+    digest:
+      daily:
+        subject: "Your Daily Manifold Summary"
+        intro_html: "Here's your daily <strong>Manifold</strong> activity update:"
+        intro_text: "Here's your daily Manifold activity update:"
+        creators: "Creators: %{names}"
+        added_today:
+          annotation: "Annotations Added Today:"
+          comment: "Comments Added Today:"
+          resource: "Resources Added Today:"
+          resource_collection: "Resource Collections Added Today:"
+          text: "Texts Added Today:"
+        new_items:
+          annotation: "New Annotations:"
+          comment: "New Comments:"
+          resource: "New Resources:"
+          resource_collection: "New Resource Collections:"
+          text: "New Texts:"
+        # An annotation or comment, followed by the title it was made on.
+        quote_html: '"<em>%{quote}</em>" on <a href="%{url}">%{title}</a>'
+        quote_text: '"%{quote}" on %{title}'
+        view_thread: "View the whole thread at: %{url}"
+        text_added_html: '<a href="%{url}">%{title}</a> was added to the %{category}'
+        text_added_text: "%{title} was added to the %{category}"
+      weekly:
+        subject: "Your Weekly Manifold Summary"
+        intro_html: "Here's your weekly <strong>Manifold</strong> activity update:"
+        intro_text: "Here's your weekly Manifold activity update:"
+        # %{items} is a list built from the counts below, such as "1 Text and 2 Resources".
+        items_added_html: '%{items} added to <a href="%{url}">%{project}</a>'
+        items_added_text: '%{items} added to "%{project}"'
+        counts:
+          annotation:
+            one: "%{count} Annotation"
+            other: "%{count} Annotations"
+          comment:
+            one: "%{count} Comment"
+            other: "%{count} Comments"
+          resource:
+            one: "%{count} Resource"
+            other: "%{count} Resources"
+          resource_collection:
+            one: "%{count} Resource Collection"
+            other: "%{count} Resource Collections"
+          text:
+            one: "%{count} Text"
+            other: "%{count} Texts"
+  test_mailer:
+    test:
+      subject: "All Manifold email systems are go!"
+      sent_by: "This is a test email sent by your Manifold installation."
+      working: "If you received it, you can rest assured that your email configuration is working as expected."

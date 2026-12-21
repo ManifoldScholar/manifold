@@ -49,6 +49,7 @@
     "you_title_case": "You",
     "yours": "yours",
     "admin": "Admin",
-    "et_al": "{{names}}, et al."
+    "et_al": "{{names}}, et al.",
+    "loading_title_case": "Loading…"
   }
 }

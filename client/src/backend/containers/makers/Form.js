@@ -28,7 +28,6 @@ class MakersFormContainer extends PureComponent {
       <section>
         <FormContainer.Form
           model={maker}
-          modelName="Maker"
           name={requestName}
           update={makersAPI.update}
           create={makersAPI.create}

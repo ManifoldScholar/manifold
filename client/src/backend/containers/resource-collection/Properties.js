@@ -48,7 +48,7 @@ function ResourceCollectionPropertiesContainer() {
           wide
           label={t("resource_collections.forms.slug_label")}
           name="attributes[pendingSlug]"
-          placeholder={t("resource_collections.forms.sluslug_placeholder")}
+          placeholder={t("resource_collections.forms.slug_placeholder")}
         />
         <Form.Upload
           layout="landscape"

@@ -6,11 +6,11 @@ import { useId } from "react";
 
 const COLOR_SCHEME_OPTIONS = [
   {
-    label: "Light",
+    labelKey: "reader.menus.appearance.light",
     value: "light"
   },
   {
-    label: "Dark",
+    labelKey: "reader.menus.appearance.dark",
     value: "dark"
   }
 ];
@@ -55,7 +55,7 @@ export default function ColorSchemeControls({
             className="appearance-menu__button-label"
             aria-hidden
           >
-            {option.label}
+            {t(option.labelKey)}
           </span>
         </div>
       ))}

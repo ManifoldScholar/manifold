@@ -49,7 +49,7 @@ export default function Content({
               <Action ref={dragHandleRef} data-drag-handle>
                 <IconComposer icon="grabber32" size="default" />
                 <span className="screen-reader-text">
-                  {t("actions.dnd.reorder_collectable")}
+                  {t("actions.dnd.reorder")}
                 </span>
               </Action>
             }

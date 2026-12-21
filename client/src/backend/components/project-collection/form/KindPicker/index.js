@@ -35,7 +35,7 @@ class KindPicker extends Component {
         <Utility.Toggle
           handleToggle={this.handleSmartClick}
           selected={selected}
-          label="kind"
+          label={t("project_collections.kind")}
           optionOne={{
             label: t("project_collections.manual"),
             icon: "BECollectionManual64"

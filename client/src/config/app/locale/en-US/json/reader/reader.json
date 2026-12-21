@@ -35,7 +35,11 @@
         "margin_size_increased": "Reader margins increased.",
         "margin_size_decreased_min": "Reader margins decreased to minimum size.",
         "margin_size_increased_max": "Reader margins increased to maximum size.",
-        "reset_option_message": "Reader {{appearanceType}} is set to {{option}}."
+        "reset_option_message": "Reader {{appearanceType}} is set to {{option}}.",
+        "light": "Light",
+        "dark": "Dark",
+        "serif": "Serif",
+        "sans_serif": "Sans-serif"
       },
       "citation": {
         "citation_style": "Citation style:",
@@ -63,7 +67,8 @@
         "copy_selection": "Copy link to selection",
         "remove_highlight": "Remove Highlight",
         "copy_highlight": "Copy Highlight",
-        "view_annotations": "View $t(glossary.annotation_title_case_other)"
+        "view_annotations": "View $t(glossary.annotation_title_case_other)",
+        "change_group": "Change Current Group:"
       },
       "visibility": {
         "all_reading_groups": "All $t(glossary.reading_group_title_case_other)",
@@ -88,6 +93,12 @@
         "project_home": "$t(glossary.project_title_case_one) Home",
         "issue_home": "$t(glossary.issue_truncated_title_case_one) Home",
         "learn_more_about_manifold": "Learn more about <0>$t(app.manifold)</0>"
+      },
+      "site_nav": {
+        "label": "Site Navigation",
+        "project_home": "Project Home",
+        "sign_in": "Sign-in",
+        "learn_more": "Learn More About <0>Manifold</0>"
       }
     },
     "header": {
@@ -129,6 +140,12 @@
       "create_tab_label": "Create New",
       "description": "Choose an existing resource or resource collection, or create a new resource for your annotation.",
       "tabs_header": "Resource Type"
-    }
+    },
+    "default_section_kind": "Chapter",
+    "toc": {
+      "empty": "This text does not have a table of contents.",
+      "about_text": "About This Text"
+    },
+    "h5p_title": "Manifold H5P Interactive Element"
   }
 }

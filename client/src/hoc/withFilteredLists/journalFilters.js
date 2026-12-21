@@ -5,29 +5,44 @@ export default function journalFilters({ snapshotState = false } = {}) {
     },
     params: [
       {
-        label: "Search...",
+        labelKey: "search.placeholder",
         name: "keyword",
         value: ""
       },
       {
-        label: "Draft",
+        labelKey: "filters.labels.by_draft",
         name: "draft",
         value: "",
         options: [
-          { label: "All journals", value: "" },
-          { label: "Only draft journals", value: "true" },
-          { label: "Only published journals", value: "false" }
+          { labelKey: "filters.options.all_journals", value: "" },
+          { labelKey: "filters.options.only_draft_journals", value: "true" },
+          {
+            labelKey: "filters.options.only_published_journals",
+            value: "false"
+          }
         ]
       },
       {
-        label: "Order",
+        labelKey: "filters.labels.sort_results",
         name: "order",
         value: "updated_at DESC",
         options: [
-          { label: "Most recently updated", value: "updated_at ASC" },
-          { label: "Alphabetical by title", value: "sort_title ASC" },
-          { label: "Newest journals first", value: "created_at DESC" },
-          { label: "Oldest journals first", value: "created_at ASC" }
+          {
+            labelKey: "filters.options.most_recently_updated",
+            value: "updated_at ASC"
+          },
+          {
+            labelKey: "filters.options.alphabetical_by_title",
+            value: "sort_title ASC"
+          },
+          {
+            labelKey: "filters.options.newest_journals_first",
+            value: "created_at DESC"
+          },
+          {
+            labelKey: "filters.options.oldest_journals_first",
+            value: "created_at ASC"
+          }
         ]
       }
     ]

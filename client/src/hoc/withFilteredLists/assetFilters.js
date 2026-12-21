@@ -5,30 +5,36 @@ export default function assetFilters({ snapshotState = false } = {}) {
     },
     params: [
       {
-        label: "Search...",
+        labelKey: "search.placeholder",
         name: "keyword",
         value: ""
       },
       {
-        label: "Format",
+        labelKey: "filters.labels.by_format",
         name: "format",
         value: "",
         options: [
-          { label: "All assets", value: "" },
-          { label: "Images", value: "image" },
-          { label: "Videos", value: "video" },
-          { label: "PDFs", value: "pdf" }
+          { labelKey: "filters.options.all_assets", value: "" },
+          { labelKey: "filters.options.images", value: "image" },
+          { labelKey: "filters.options.videos", value: "video" },
+          { labelKey: "filters.options.pdfs", value: "pdf" }
         ]
       },
       {
-        label: "Order",
+        labelKey: "filters.labels.sort_results",
         name: "order",
         value: "updated_at DESC",
         options: [
-          { label: "By recently updated", value: "updated_at DESC" },
-          { label: "By name", value: "name" },
-          { label: "Newest first", value: "created_at DESC" },
-          { label: "Oldest first", value: "created_at ASC" }
+          {
+            labelKey: "filters.options.by_recently_updated",
+            value: "updated_at DESC"
+          },
+          { labelKey: "filters.options.by_name", value: "name" },
+          {
+            labelKey: "filters.options.newest_first",
+            value: "created_at DESC"
+          },
+          { labelKey: "filters.options.oldest_first", value: "created_at ASC" }
         ]
       }
     ]

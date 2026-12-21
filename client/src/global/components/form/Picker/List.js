@@ -1,12 +1,13 @@
 import React, { PureComponent } from "react";
 import List, * as EntitiesList from "backend/components/list/EntitiesList";
 import Utility from "global/components/utility";
+import { withTranslation } from "react-i18next";
 import has from "lodash/has";
 import isFunction from "lodash/isFunction";
 import { Link } from "react-router-dom";
 import lh from "helpers/linkHandler";
 
-export default class PickerListComponent extends PureComponent {
+class PickerListComponent extends PureComponent {
   static displayName = "Form.Picker.List";
 
   static propTypes = {};
@@ -61,7 +62,7 @@ export default class PickerListComponent extends PureComponent {
               event.preventDefault();
               this.callbacks.removeSelection(props.entity, event.target);
             }}
-            aria-label="Remove selection"
+            aria-label={this.props.t("actions.remove_selection")}
           >
             <Utility.IconComposer icon="close32" size={26} />
           </button>
@@ -86,7 +87,7 @@ export default class PickerListComponent extends PureComponent {
     return (
       <div className={this.props.className}>
         <List
-          emptyMessage="None Added"
+          emptyMessage={this.props.t("forms.none_added")}
           listStyle={this.props.listStyle}
           sortableStyle="tight"
           callbacks={this.listCallbacks}
@@ -99,3 +100,5 @@ export default class PickerListComponent extends PureComponent {
   }
   /* eslint-enable react/jsx-pascal-case */
 }
+
+export default withTranslation()(PickerListComponent);

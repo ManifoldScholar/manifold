@@ -1,22 +1,23 @@
 import React from "react";
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 import EntityCollection from "frontend/components/entity/Collection/EntityCollection";
 import DeferredCollectable from "frontend/components/collecting/collection-blocks/DeferredCollectable";
 
-function getTitleForType(type) {
+function getTitleKeyForType(type) {
   switch (type) {
     case "projects":
-      return "Projects";
+      return "glossary.project_title_case_other";
     case "resourceCollections":
-      return "Resource Collections";
+      return "glossary.resource_collection_title_case_other";
     case "resources":
-      return "Resources";
+      return "glossary.resource_title_case_other";
     case "texts":
-      return "Texts";
+      return "glossary.text_title_case_other";
     case "textSections":
-      return "Text Sections";
+      return "glossary.text_section_title_case_other";
     case "journalIssues":
-      return "Journal Issues";
+      return "glossary.issue_title_case_other";
     default:
       return null;
   }
@@ -49,14 +50,16 @@ function CollectionBlockTemplate({
   ResponseComponent,
   ...passThroughProps
 }) {
+  const { t } = useTranslation();
+
   if (!collectedIds?.length) return null;
 
-  const title = getTitleForType(type);
+  const titleKey = getTitleKeyForType(type);
   const icon = getIconForType(type);
 
   return (
     <EntityCollection
-      title={title}
+      title={titleKey && t(titleKey)}
       icon={icon}
       BodyComponent={() => (
         <ListComponent>

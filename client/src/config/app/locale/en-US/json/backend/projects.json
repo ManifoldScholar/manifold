@@ -3,7 +3,6 @@
     "add_button_label": "Add New Project",
     "unauthorized": "You are not allowed to manage projects.",
     "unauthorized_edit": "You are not allowed to edit this project.",
-    "add_button_label": "Add New Project",
     "settings": "Project Settings",
     "activity": "Activity",
     "changes": "Project Changes",
@@ -78,7 +77,8 @@
         "no_targets_unauthorized": "No export targets have been created on this instance. Only administrators may create export targets. To setup export targets, please contact the administrator of this Manifold instance.",
         "add_target_label": "Create a new export target",
         "new_export_label": "New Project Export:",
-        "save": "Export Project"
+        "save": "Export Project",
+        "header": "Project Exports"
       },
       "new": {
         "layout_instructions": "Your project's appearance is modular and highly customizable. The following prompts are to help you get started. If you're unsure of your answers, don't worry, everything can be changed later. Learn more about these Layout options <0>here</0>.",
@@ -127,7 +127,8 @@
       "violet": "Violet",
       "white": "White",
       "color_instructions": "Choose a Background Color",
-      "alt_label": "Thumbnail Alt Text"
+      "alt_label": "Thumbnail Alt Text",
+      "avatar": "Avatar"
     },
     "permissions": {
       "header": "Editor Permissions",

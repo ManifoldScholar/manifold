@@ -78,7 +78,8 @@
       "sort_number_instructions": "This field is only used to numerically sort issues in lists. If blank, Manifold will attempt to derive a number from the issue number.",
       "volume_label": "$t(volumes.number)",
       "volume_instructions": "Optionally, select a volume."
-    }
+    },
+    "edit_header": "Edit Issue"
   },
   "volumes": {
     "header": "Manage Volumes",

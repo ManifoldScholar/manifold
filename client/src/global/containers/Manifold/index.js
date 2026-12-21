@@ -1,6 +1,7 @@
 import { useEffect, useRef, useCallback } from "react";
 import PropTypes from "prop-types";
 import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import ColorScheme from "global/components/ColorScheme";
 import LoadingBar from "global/components/LoadingBar";
@@ -30,6 +31,7 @@ const { request } = entityStoreActions;
 const { visibilityHide } = uiVisibilityActions;
 
 export default function ManifoldContainer({ confirm }) {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
@@ -87,14 +89,14 @@ export default function ManifoldContainer({ confirm }) {
     let notification = key ? notifications[key] : null;
     if (!notification) return;
 
-    if (location.state?.notificationBody)
-      notification = {
-        ...notification,
-        body: location.state.notificationBody
-      };
+    notification = {
+      ...notification,
+      heading: t(notification.heading),
+      body: location.state?.notificationBody ?? t(notification.body)
+    };
 
     dispatch(notificationActions.addNotification(notification));
-  }, [routeNotificationParam, location.state, dispatch]);
+  }, [routeNotificationParam, location.state, dispatch, t]);
 
   const doPostLogout = useCallback(() => {
     navigate("/");

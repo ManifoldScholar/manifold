@@ -1,6 +1,7 @@
 { "extends": [
     "eslint-config-airbnb",
-    "prettier"
+    "prettier",
+    "./.eslintrc.text.js"
   ],
   "parser": "babel-eslint",
   "env": {

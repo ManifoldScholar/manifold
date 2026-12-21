@@ -18,7 +18,8 @@
     "scopes_label": "Search within:",
     "result_types_label": "Show results for:",
     "execute": "Execute search",
-    "global_label": "Site Search"
+    "global_label": "Site Search",
+    "placeholder_email": "Search by email…"
   },
   "filters": {
     "featured_projects": "Featured $t(glossary.project_other)",
@@ -44,7 +45,8 @@
       "by_group": "Reading group",
       "by_privacy": "Privacy",
       "by_type": "Type",
-      "with_flags": "Flags"
+      "with_flags": "Flags",
+      "by_format": "Format"
     },
     "default_options": {
       "generic": "All",
@@ -85,6 +87,55 @@
       "all": "All Notes & Highlights",
       "only_public": "Public Notes",
       "only_private": "Private Notes"
+    },
+    "options": {
+      "all_annotations": "All annotations",
+      "all_assets": "All assets",
+      "all_journals": "All journals",
+      "all_projects": "All projects",
+      "all_reading_groups": "All reading groups",
+      "all_roles": "All roles",
+      "alphabetical_by_first_name": "Alphabetical by first name",
+      "alphabetical_by_last_name": "Alphabetical by last name",
+      "alphabetical_by_name": "Alphabetical by name",
+      "alphabetical_by_title": "Alphabetical by title",
+      "anonymous_groups": "Anonymous groups",
+      "by_creation_date": "By creation date",
+      "by_creator": "By creator",
+      "by_latest_expiration": "By latest expiration",
+      "by_name": "By name",
+      "by_recently_updated": "By recently updated",
+      "by_soonest_expiration": "By soonest expiration",
+      "created_by_anyone": "Created by anyone",
+      "created_by_me": "Created by me",
+      "images": "Images",
+      "most_recently_published": "Most recently published",
+      "most_recently_updated": "Most recently updated",
+      "newest_first": "Newest first",
+      "newest_journals_first": "Newest journals first",
+      "newest_projects_first": "Newest projects first",
+      "newest_resources_first": "Newest resources first",
+      "oldest_first": "Oldest first",
+      "oldest_journals_first": "Oldest journals first",
+      "oldest_projects_first": "Oldest projects first",
+      "only_draft_journals": "Only draft journals",
+      "only_draft_projects": "Only draft projects",
+      "only_published_journals": "Only published journals",
+      "only_published_projects": "Only published projects",
+      "pdfs": "PDFs",
+      "private_annotations": "Private annotations",
+      "private_groups": "Private groups",
+      "public_annotations": "Public annotations",
+      "public_groups": "Public groups",
+      "videos": "Videos",
+      "with_and_without_flags": "With and without flags",
+      "with_flagged_annotations": "With flagged annotations",
+      "with_flags": "With flags",
+      "role_admin": "Role: $t(records.users.role_options.admin)",
+      "role_editor": "Role: $t(records.users.role_options.editor)",
+      "role_project_creator": "Role: $t(records.users.role_options.project_creator)",
+      "role_marketeer": "Role: $t(records.users.role_options.marketeer)",
+      "role_reader": "Role: $t(records.users.role_options.reader)"
     }
   },
   "pagination": {
@@ -129,11 +180,18 @@
   "img_alts": {
     "user_avatar": "User Avatar",
     "avatar_for_name": "{{name}}'s avatar",
-    "publisher_logo": "Publisher Logo: Click to return to the browse page"
+    "publisher_logo": "Publisher Logo: Click to return to the browse page",
+    "press_logo": "Logo of {{name}}"
   },
   "powered_by": {
     "reader_text": "Powered by <mlink><srtext>$t(external_links.opens_in_new)</srtext>Manifold Scholarship</mlink>. Discover more projects in the <dirlink><srtext>$t(external_links.opens_in_new)</srtext>Manifold Directory</dirlink>.",
     "reader_text_without_directory": "Powered by <mlink><srtext>$t(external_links.opens_in_new)</srtext>Manifold Scholarship</mlink>.",
     "frontend_text": "<neutral>Powered by</neutral> <mlink><srtext>$t(external_links.opens_in_new)</srtext>Manifold</mlink> <version>v{{number}}</version>"
+  },
+  "events": {
+    "project_created": "Project Created",
+    "text_added": "Text Added",
+    "resource_added": "Resource Added",
+    "resource_collection_added": "Resource Collection Added"
   }
 }

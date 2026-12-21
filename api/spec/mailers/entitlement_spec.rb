@@ -15,6 +15,14 @@ RSpec.describe EntitlementMailer, type: :mailer do
     it "renders the body" do
       expect(mail.body.encoded).to match(/granted access/i)
     end
+
+    context "when the entitlement expires" do
+      before { entitlement.expires_on = Date.new(2030, 1, 5) }
+
+      it "includes the expiration date" do
+        expect(mail.body.encoded).to include "This will expire on January 5, 2030"
+      end
+    end
   end
 
   describe "pending" do

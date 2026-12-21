@@ -29,7 +29,8 @@ ProjectContentBlockTableOfContentsBlock.propTypes = {
   block: PropTypes.object.isRequired
 };
 
-ProjectContentBlockTableOfContentsBlock.title = "Table of Contents";
+ProjectContentBlockTableOfContentsBlock.title =
+  "layout.table_of_contents_block_title";
 ProjectContentBlockTableOfContentsBlock.icon = "toc64";
 
 export default ProjectContentBlockTableOfContentsBlock;

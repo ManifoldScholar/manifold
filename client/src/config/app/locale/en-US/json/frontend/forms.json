@@ -26,7 +26,8 @@
       "collapse_block": "Collapse block content",
       "edit_dialog_title": "Edit {{title}}",
       "create_dialog_title": "Add New Category Block",
-      "create_dialog_title_markdown": "Add New Markdown Block"
+      "create_dialog_title_markdown": "Add New Markdown Block",
+      "markdown_block": "Markdown Block"
     },
     "reading_group": {
       "drawer_title": "New Reading Group",
@@ -272,7 +273,13 @@
         "confirm_button_label": "Yes, delete my account",
         "confirmation_body": "{{name}} and all its data has been removed from Manifold.",
         "confirmation_header": "We're sorry to see you go!"
-      }
-    }
+      },
+      "data_use_link": "What data does Manifold store about me?"
+    },
+    "announcements": {
+      "selected": "{{label}} was selected",
+      "deselected": "{{label}} was deselected"
+    },
+    "none_added": "None Added"
   }
 }

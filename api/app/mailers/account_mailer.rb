@@ -2,26 +2,34 @@
 
 class AccountMailer < ApplicationMailer
   def email_confirmation(user)
-    @email_confirmation_url = @api_routes.email_confirmation_url_for(user)
-    @user = user
-    mail(to: @user.email, subject: "Confirm Your Email")
+    in_language_of(user) do
+      @email_confirmation_url = @api_routes.email_confirmation_url_for(user)
+      @user = user
+      mail(to: @user.email)
+    end
   end
 
   def reset_password(user, account_link_token: nil)
-    @user = user
-    @account_link_token = account_link_token
-    mail(to: @user.email, subject: "Password reset requested")
+    in_language_of(user) do
+      @user = user
+      @account_link_token = account_link_token
+      mail(to: @user.email)
+    end
   end
 
   def password_change_notification(user)
-    @user = user
-    mail(to: @user.email, subject: "Your password has been reset")
+    in_language_of(user) do
+      @user = user
+      mail(to: @user.email)
+    end
   end
 
   def welcome(user, created_by_admin: false)
-    @email_confirmation_url = @api_routes.email_confirmation_url_for(user)
-    @user = user
-    @created_by_admin = created_by_admin
-    mail(to: @user.email, subject: "Welcome to Manifold!")
+    in_language_of(user) do
+      @email_confirmation_url = @api_routes.email_confirmation_url_for(user)
+      @user = user
+      @created_by_admin = created_by_admin
+      mail(to: @user.email)
+    end
   end
 end

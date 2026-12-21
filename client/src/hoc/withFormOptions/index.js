@@ -1,4 +1,5 @@
 import React, { Component } from "react";
+import { t } from "i18next";
 import PropTypes from "prop-types";
 import isNumber from "lodash/isNumber";
 import has from "lodash/has";
@@ -442,12 +443,16 @@ function withFormOptions(WrappedComponent) {
     };
 
     announceDeselection(value) {
-      const announcement = `${this.valueToLabel(value)} was deselected`;
+      const announcement = t("forms.announcements.deselected", {
+        label: this.valueToLabel(value)
+      });
       this.setState({ announcement });
     }
 
     announceSelection(value) {
-      const announcement = `${this.valueToLabel(value)} was selected`;
+      const announcement = t("forms.announcements.selected", {
+        label: this.valueToLabel(value)
+      });
       this.setState({ announcement });
     }
 

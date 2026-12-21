@@ -23,7 +23,9 @@ export default function Footer({
   return (
     <Styled.Footer>
       <Badge
-        kind={loaded ? resource.attributes.kind : "Loading…"}
+        kind={
+          loaded ? resource.attributes.kind : t("common.loading_title_case")
+        }
         position={position}
         count={totalCount}
       />
@@ -72,7 +74,9 @@ export default function Footer({
       ) : (
         <Styled.Meta>
           <StyledTitle.TitleAndToggle>
-            <StyledTitle.Title as="h3">Loading…</StyledTitle.Title>
+            <StyledTitle.Title as="h3">
+              {t("common.loading_title_case")}
+            </StyledTitle.Title>
           </StyledTitle.TitleAndToggle>
         </Styled.Meta>
       )}

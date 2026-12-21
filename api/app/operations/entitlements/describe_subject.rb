@@ -11,19 +11,19 @@ module Entitlements
 
       Entitlements::Subjects::Matcher.(subject) do |m|
         m.journal do |journal|
-          Success "to the journal, #{journal.title.inspect}"
+          Success I18n.t("entitlement_mailer.subject_description.journal", title: journal.title)
         end
 
         m.project do |project|
-          Success "to the project, #{project.title.inspect}"
+          Success I18n.t("entitlement_mailer.subject_description.project", title: project.title)
         end
 
         m.project_collection do |project_collection|
-          Success "to the project collection, #{project_collection.title.inspect}"
+          Success I18n.t("entitlement_mailer.subject_description.project_collection", title: project_collection.title)
         end
 
         m.subscription do
-          Success "as a subscriber"
+          Success I18n.t("entitlement_mailer.subject_description.subscription")
         end
 
         m.unknown do |subj|

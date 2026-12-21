@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useDispatch } from "react-redux";
 import { commonActions } from "actions/helpers";
 import { requests } from "api";
@@ -5,11 +6,12 @@ import FooterParts from "./Parts";
 import { useFromStore } from "hooks";
 import withPluginReplacement from "hoc/withPluginReplacement";
 import links from "./Parts/helpers/links";
-// import LanguageSelect from "global/components/LanguageSelect";
+import LanguageSelect from "global/components/LanguageSelect";
 import * as Styled from "./styles";
 
 function BrandedFooter({ ...props }) {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const authentication = useFromStore({ path: "authentication" });
   const settings = useFromStore({
     requestKey: "settings",
@@ -29,6 +31,7 @@ function BrandedFooter({ ...props }) {
         <FooterParts.Column position="left">
           <FooterParts.Navigation>
             {links({
+              t,
               authentication,
               settings,
               pages,
@@ -38,7 +41,7 @@ function BrandedFooter({ ...props }) {
           </FooterParts.Navigation>
           <Styled.Actions>
             <FooterParts.Search withTopMargin />
-            {/* <LanguageSelect /> */}
+            <LanguageSelect />
           </Styled.Actions>
         </FooterParts.Column>
       </FooterParts.Columns>

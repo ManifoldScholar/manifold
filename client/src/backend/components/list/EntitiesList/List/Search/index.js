@@ -137,7 +137,12 @@ class ListEntitiesListSearch extends PureComponent {
 
   paramLabel(paramLike) {
     const param = this.ensureParamObject(paramLike);
-    return param.label || "";
+    return this.translatedLabel(param);
+  }
+
+  // Some labels, such as a project's tags, aren't translatable
+  translatedLabel({ label, labelKey }) {
+    return labelKey ? this.props.t(labelKey) : label || "";
   }
 
   paramOptions(paramLike) {
@@ -152,33 +157,6 @@ class ListEntitiesListSearch extends PureComponent {
   hasParam(paramLike) {
     const param = this.ensureParamObject(paramLike);
     return isPlainObject(param);
-  }
-
-  translatedParamLabel(paramLabel) {
-    const t = this.props.t;
-
-    switch (paramLabel) {
-      case "Draft":
-        return t("filters.labels.by_draft");
-      case "Creator":
-        return t("filters.labels.by_creator");
-      case "Privacy":
-        return t("filters.labels.by_privacy");
-      case "Flags":
-        return t("filters.labels.with_flags");
-      case "Order":
-        return t("filters.labels.sort_results");
-      case "Role":
-        return t("filters.labels.by_role");
-      case "Tag":
-        return t("filters.labels.by_tag");
-      case "Kind":
-        return t("filters.labels.by_kind");
-      case "Type":
-        return t("filters.labels.by_type");
-      default:
-        return "";
-    }
   }
 
   resetSearch = event => {
@@ -272,7 +250,7 @@ class ListEntitiesListSearch extends PureComponent {
                                 <Styled.SelectLabel
                                   htmlFor={`${id}-filter-${i}`}
                                 >
-                                  {this.translatedParamLabel(param.label)}
+                                  {this.paramLabel(param)}
                                 </Styled.SelectLabel>
                                 <Styled.Select
                                   id={`${id}-filter-${i}`}
@@ -285,7 +263,7 @@ class ListEntitiesListSearch extends PureComponent {
                                         key={optionIndex}
                                         value={option.value || ""}
                                       >
-                                        {option.label}
+                                        {this.translatedLabel(option)}
                                       </option>
                                     )
                                   )}
@@ -326,7 +304,7 @@ class ListEntitiesListSearch extends PureComponent {
                                       key={optionIndex}
                                       value={option.value || ""}
                                     >
-                                      {option.label}
+                                      {this.translatedLabel(option)}
                                     </option>
                                   )
                                 )}

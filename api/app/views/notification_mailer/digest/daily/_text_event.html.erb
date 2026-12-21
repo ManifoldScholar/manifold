@@ -1,6 +1,10 @@
 <% if event.subject %>
 <% text = event.subject.decorate %>
 <li>
-  <%= link_to text.title, text.reader_url %><%= " was added to the #{text.category.title}" if text.category.present? %>
+  <% if text.category.present? %>
+    <%= t("notification_mailer.digest.daily.text_added_html", url: text.reader_url, title: text.title, category: text.category.title) %>
+  <% else %>
+    <%= link_to text.title, text.reader_url %>
+  <% end %>
 </li>
 <% end %>

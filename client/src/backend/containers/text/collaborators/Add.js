@@ -19,7 +19,9 @@ export default function AddCollaboratorContainer() {
       <Layout.DrawerHeader
         title={
           collaborator
-            ? `Edit ${collaborator.attributes.makerName}`
+            ? t("actions.edit_named", {
+                name: collaborator.attributes.makerName
+              })
             : t("projects.add_contributor_label")
         }
       />

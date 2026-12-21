@@ -9,7 +9,7 @@ export default function ReadingGroupsWrapper() {
       ability="update"
       entity={["readingGroup"]}
       failureNotification={{
-        body: t("readingGroup.unauthorized")
+        body: t("reading_groups.unauthorized")
       }}
       failureRedirect
     >

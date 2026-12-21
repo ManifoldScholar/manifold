@@ -38,7 +38,7 @@ function CommentRow({
   const subjectLabel =
     subjectType === "Resource" ? (
       <>
-        {`On ${subjectType}: `}
+        {t("records.comments.on_resource")}{" "}
         <span
           dangerouslySetInnerHTML={{
             __html: subjectTitle

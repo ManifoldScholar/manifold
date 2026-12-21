@@ -1,5 +1,5 @@
 <% annotation = event.subject.decorate %>
 
 <li>
-  "<em><%= annotation.subject %></em>" on <%= link_to annotation.text_title, annotation.reader_url %>
+  <%= t("notification_mailer.digest.daily.quote_html", quote: annotation.subject, url: annotation.reader_url, title: annotation.text_title) %>
 </li>

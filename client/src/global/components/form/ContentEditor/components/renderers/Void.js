@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { ReactEditor, useFocused, useSelected } from "slate-react";
 import Utility from "global/components/utility";
 import HtmlLabel from "./HtmlLabel";
@@ -13,6 +14,7 @@ export default function VoidRenderer({
   darkMode,
   showHtml
 }) {
+  const { t } = useTranslation();
   const focused = useFocused();
   const selected = useSelected();
 
@@ -57,7 +59,7 @@ export default function VoidRenderer({
             svgProps={{ style: { flexShrink: 0 } }}
             icon="code24"
           />
-          <span>Preview only. Switch to HTML mode to edit this block:</span>
+          <span>{t("editor.preview_only")}</span>
         </Styled.VoidLabel>
         <div ref={ref} />
         <HtmlLabel element={element} visible={showHtml} />

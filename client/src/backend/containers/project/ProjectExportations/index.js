@@ -102,7 +102,7 @@ export default function ProjectExportations({
         onSuccess={refresh}
         doNotWarn
       >
-        <Form.FieldGroup label="Project Exports">
+        <Form.FieldGroup label={t("projects.forms.exports.header")}>
           {hasExportTargets && (
             <Form.Instructions
               instructions={t("projects.forms.exports.instructions")}

@@ -22,7 +22,7 @@ export default function PrivacySettingsContainer() {
                 styleType="primary"
               />
               <Styled.Link to={lh.link("dataUse")}>
-                What data does Manifold store about me?
+                {t("forms.privacy.data_use_link")}
               </Styled.Link>
             </div>
             <CookiesForm />

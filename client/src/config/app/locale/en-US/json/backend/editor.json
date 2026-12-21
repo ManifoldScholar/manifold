@@ -91,7 +91,9 @@
         "span": "Wrap the current selection or insert a span element at a cursor in the current block. Spans can be nested in containers and other spans for styling.",
         "container": "Wrap the current selection, or current block if selection is at a cursor, in an html block element. These elements can be nested. To remove a container or move it up a level in the document hierarchy, select the element in the breadcrumbs bar.",
         "textBlock": "Set the text block for the current selection, or current block if selection is at a cursor. These blocks can be wrapped in containers."
-      }
-    }
+      },
+      "text_placeholder": "[text]"
+    },
+    "preview_only": "Preview only. Switch to HTML mode to edit this block:"
   }
 }

@@ -37,7 +37,7 @@ class NextSection extends PureComponent {
           {this.props.t("navigation.next_entity", {
             entity: text.attributes.sectionKind
               ? text.attributes.sectionKind
-              : "Chapter"
+              : this.props.t("reader.default_section_kind")
           })}
         </header>
         <div className="section-next-section__title">{nextSection.name}</div>

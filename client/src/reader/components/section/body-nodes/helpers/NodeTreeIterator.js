@@ -1,4 +1,5 @@
 import { Fragment, createElement } from "react";
+import { useTranslation } from "react-i18next";
 import Nodes from "../nodes";
 import has from "lodash/has";
 import upperFirst from "lodash/upperFirst";
@@ -8,7 +9,10 @@ import ResourceAnnotationFactory from "reader/components/resource-annotation";
 import { formatLocalAnnotations, getUuids } from "./annotation";
 import * as Styled from "./styles";
 
-const MathError = () => <Styled.Error>MathML error</Styled.Error>;
+const MathError = () => {
+  const { t } = useTranslation();
+  return <Styled.Error>{t("errors.math")}</Styled.Error>;
+};
 
 export default class NodeTreeIterator {
   constructor(bodyProps) {

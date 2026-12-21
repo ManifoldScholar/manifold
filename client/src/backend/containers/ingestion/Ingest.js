@@ -27,7 +27,7 @@ export default function IngestContainer() {
     condition: shouldFetch
   });
 
-  const [log, setLog] = useState("Ready to ingest...");
+  const [log, setLog] = useState(t("texts.ingestion.ready"));
 
   const { loading, startPolling } = useFetchIngestionMessages(
     ingestionId,
@@ -53,7 +53,7 @@ export default function IngestContainer() {
     const { errors } = await doReset(ingestionId);
 
     if (!errors) {
-      setLog("Ready to ingest...");
+      setLog(t("texts.ingestion.ready"));
       setShouldFetch(true);
     } else {
       setErrorNotification(errors);
@@ -66,7 +66,7 @@ export default function IngestContainer() {
     const { errors } = await doProcess(ingestionId);
 
     if (!errors) {
-      setLog(log.concat("\n").concat("Starting ingestion..."));
+      setLog(log.concat("\n").concat(t("texts.ingestion.starting")));
       startPolling();
     } else {
       setErrorNotification(errors);

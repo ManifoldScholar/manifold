@@ -16,7 +16,7 @@ export class ProjectContentBlockResourcesBlock extends PureComponent {
   };
 
   static get title() {
-    return "Resources";
+    return "layout.resources_block_title";
   }
 
   static get icon() {

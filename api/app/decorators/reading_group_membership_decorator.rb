@@ -12,7 +12,7 @@ class ReadingGroupMembershipDecorator < ApplicationDecorator
   end
 
   def created_at
-    object.created_at.strftime("%B %-d, %Y")
+    I18n.l(object.created_at.to_date, format: :long)
   end
 
   def count

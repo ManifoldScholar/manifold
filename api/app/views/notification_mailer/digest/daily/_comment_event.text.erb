@@ -1,3 +1,3 @@
 <% comment = event.subject.decorate %>
-* "<%= comment.body %>" on <%= comment.title %>
-> View the whole thread at: <%= comment.subject_url %>
+* <%= t("notification_mailer.digest.daily.quote_text", quote: comment.body, title: comment.title) %>
+> <%= t("notification_mailer.digest.daily.view_thread", url: comment.subject_url) %>

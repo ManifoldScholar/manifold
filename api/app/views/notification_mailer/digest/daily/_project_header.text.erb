@@ -1,5 +1,5 @@
 ============================================================
 <%= project.title %>
-Creators: <%= project.creator_list %>
+<%= t("notification_mailer.digest.daily.creators", names: project.creator_list) %>
 >> <%= project.url %>
 ============================================================

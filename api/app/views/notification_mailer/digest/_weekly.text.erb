@@ -1,12 +1,12 @@
 
-Here's your weekly Manifold activity update:
+<%= t("notification_mailer.digest.weekly.intro_text") %>
 <% @projects&.each do |project, events| %><% project = project.decorate %>
-<% counted = events.group_by(&:subject_type).map {|type, list| pluralize(list.length, type)} %>
-* <%= counted.to_sentence %> added to "<%= project.title %>"
+<% counted = events.group_by(&:subject_type).map {|type, list| t("notification_mailer.digest.weekly.counts.#{type.underscore}", count: list.length)} %>
+* <%= t("notification_mailer.digest.weekly.items_added_text", items: counted.to_sentence, project: project.title) %>
 > <%= project.url %>
 <% end %>
 <% @annotations_and_comments&.each do |project, events| %><% project = project.decorate %>
-<% counted = events.group_by(&:subject_type).map {|type, list| pluralize(list.length, type)} %>
-* <%= counted.to_sentence %> added to "<%= project.title %>"
+<% counted = events.group_by(&:subject_type).map {|type, list| t("notification_mailer.digest.weekly.counts.#{type.underscore}", count: list.length)} %>
+* <%= t("notification_mailer.digest.weekly.items_added_text", items: counted.to_sentence, project: project.title) %>
 > <%= project.url %>
 <% end %>

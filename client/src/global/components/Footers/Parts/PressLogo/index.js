@@ -1,4 +1,5 @@
 import React, { PureComponent } from "react";
+import { withTranslation } from "react-i18next";
 import withPluginReplacement from "hoc/withPluginReplacement";
 import * as Styled from "./styles";
 
@@ -29,7 +30,7 @@ class PressLogo extends PureComponent {
         rel="noopener noreferrer"
       >
         <Styled.Image
-          alt={`Logo of ${this.pressName}`}
+          alt={this.props.t("img_alts.press_logo", { name: this.pressName })}
           src={this.pressLogo.original}
         />
       </Styled.Link>
@@ -38,6 +39,6 @@ class PressLogo extends PureComponent {
 }
 
 export default withPluginReplacement(
-  PressLogo,
+  withTranslation()(PressLogo),
   "Global.Components.Footer.PressLogo"
 );

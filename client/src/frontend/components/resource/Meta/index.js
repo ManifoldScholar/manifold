@@ -1,5 +1,6 @@
 import { Component } from "react";
 import PropTypes from "prop-types";
+import { withTranslation } from "react-i18next";
 import TagList from "../TagList";
 import { filesize } from "filesize";
 import pickBy from "lodash/pickBy";
@@ -7,13 +8,14 @@ import isNull from "lodash/isNull";
 import Meta from "global/components/meta";
 import * as Styled from "./styles";
 
-export default class ResourceMeta extends Component {
+class ResourceMeta extends Component {
   static displayName = "Resource.Meta";
 
   static propTypes = {
     resource: PropTypes.object,
     layout: PropTypes.string,
-    showTags: PropTypes.bool
+    showTags: PropTypes.bool,
+    t: PropTypes.func
   };
 
   static defaultProps = {
@@ -63,7 +65,9 @@ export default class ResourceMeta extends Component {
 
     return (
       <Styled.Meta>
-        <h2 className="screen-reader-text">Metadata</h2>
+        <h2 className="screen-reader-text">
+          {this.props.t("layout.metadata_block_title")}
+        </h2>
         <Meta.List
           map={keys}
           metadata={metadata}
@@ -78,3 +82,5 @@ export default class ResourceMeta extends Component {
     );
   }
 }
+
+export default withTranslation()(ResourceMeta);

@@ -18,6 +18,11 @@ class PersistentUI
     )
   end
 
+  # @return [String, nil] the language code chosen in the client, e.g. "de-DE"
+  def language
+    preferences.dig(:locale, :language)
+  end
+
   def as_json(_options = nil)
     @preferences.deep_transform_keys { |k| k.to_s.camelize(:lower) }
   end

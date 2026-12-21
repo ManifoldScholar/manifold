@@ -1,5 +1,5 @@
 <div>
-  A new comment has been made on <a href="<%= @comment.subject_url %>"><%= @comment.title %></a>.
+  <%= t(".new_comment_html", url: @comment.subject_url, title: @comment.title) %>
 
   <p style="margin-top: 15px; margin-bottom: 0;">
     <em><%= @comment.body %></em>

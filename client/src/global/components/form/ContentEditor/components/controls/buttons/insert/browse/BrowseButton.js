@@ -16,7 +16,7 @@ export default function BrowseButton(props) {
           e.preventDefault();
           setIsOpen(true);
         }}
-        label="Browse"
+        label={t("actions.browse")}
         size="md"
         background="outline-accent"
       />

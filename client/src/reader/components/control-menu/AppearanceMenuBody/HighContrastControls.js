@@ -38,6 +38,7 @@ export default function HighContrastControls({
                 option ? "high" : "low"
               }`}
             >
+              {/* eslint-disable-line no-restricted-syntax */}
               abc
             </div>
           </button>

@@ -44,7 +44,9 @@ function UserGroupUsers({
   const createMembership = useApiCallback(userGroupMembershipsAPI.create);
   const destroyMembership = useApiCallback(userGroupMembershipsAPI.destroy);
 
-  const toggleLabel = !allVisible ? "Add Members" : "Show Members Only";
+  const toggleLabel = !allVisible
+    ? t("records.user_groups.users.add_members")
+    : t("records.user_groups.users.show_members_only");
 
   const onAddMember = async (id, name) => {
     const heading = t("modals.add_auth_membership", {

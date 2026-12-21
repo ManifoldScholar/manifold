@@ -1,3 +1,4 @@
+import { t } from "i18next";
 import React, { Component } from "react";
 import hoistStatics from "../hoist-non-react-statics";
 import memoize from "lodash/memoize";
@@ -63,7 +64,7 @@ function withFilters(WrappedComponent, filteredLists = {}) {
         listState.params = [];
         listDefinition.params.forEach(paramDefinition => {
           const param = {
-            label: paramDefinition.label,
+            labelKey: paramDefinition.labelKey,
             name: paramDefinition.name,
             as: paramDefinition.as,
             hidden: paramDefinition.hidden || false
@@ -81,7 +82,7 @@ function withFilters(WrappedComponent, filteredLists = {}) {
     }
 
     get resetMessage() {
-      return "Search and filters reset.";
+      return t("filters.reset_announcement");
     }
 
     setParam = (key, paramLike, value) => {

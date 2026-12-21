@@ -1,10 +1,10 @@
 <p>
-  You have been granted access <%= @subject_description %>.
+  <%= t(".granted", subject: @subject_description) %>
 </p>
 <%- if @entitlement.expirable? -%>
   <p>
-    This will expire on <time datetime=<%= @entitlement.expires_on.iso8601.inspect %>><%= @entitlement.expires_on.to_s(:long) %></time>.
+    <%= t(".expires_html", date: l(@entitlement.expires_on, format: :long), iso_date: @entitlement.expires_on.iso8601) %>
   </p>
 <%- end -%>
-<%= render partial: "partials/email/spacer", locals: { height: 10 } %>
-<%= render partial: "partials/email/button", locals: { text: "Login", url: @client_url } %>
+<%= render :partial => "partials/email/spacer", locals: { height: 10 } %>
+<%= render :partial => "partials/email/button", locals: { text: t("email_buttons.login"), url: @client_url } %>

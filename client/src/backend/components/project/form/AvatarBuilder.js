@@ -179,7 +179,7 @@ class AvatarBuilder extends Component {
               className={this.props.wide ? "wide" : undefined}
               name="attributes[avatar]"
               errors={this.props.errors}
-              label="Avatar"
+              label={t("projects.thumbnail.avatar")}
             >
               <fieldset className="avatar-builder">
                 <Form.Label

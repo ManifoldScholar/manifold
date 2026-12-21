@@ -115,6 +115,12 @@
       "reorder_category": "Reorder category",
       "reorder": "Reorder",
       "drag_and_drop": "Drag and drop to reorder"
-    }
+    },
+    "edit_named": "Edit {{name}}",
+    "remove_item": "Remove <0>item</0>",
+    "remove_selection": "Remove selection",
+    "browse_assets": "Browse Assets",
+    "move_item_up": "Move item up one category",
+    "move_item_down": "Move item down one category"
   }
 }

@@ -11,7 +11,6 @@ import { useTranslation } from "react-i18next";
 import HeadContent from "global/components/HeadContent";
 import PageHeader from "backend/components/layout/PageHeader";
 import { RegisterBreadcrumbs } from "global/components/atomic/Breadcrumbs";
-import capitalize from "lodash/capitalize";
 
 function ReadingGroupWrapper({ confirm }) {
   const { t } = useTranslation();
@@ -87,7 +86,7 @@ function ReadingGroupWrapper({ confirm }) {
       <Authorize
         entity={readingGroup}
         failureNotification={{
-          body: t("groups.unauthorized_edit")
+          body: t("reading_groups.unauthorized_edit")
         }}
         failureRedirect
         ability={["update"]}
@@ -105,7 +104,9 @@ function ReadingGroupWrapper({ confirm }) {
           type="readingGroup"
           icon="ReadingGroup24"
           title={readingGroup.attributes.name}
-          subtitle={`${capitalize(readingGroup.attributes.privacy)} Group`}
+          subtitle={t(
+            `reading_groups.privacy.${readingGroup.attributes.privacy}`
+          )}
           actions={utility}
           secondaryLinks={navigation.readingGroup(readingGroup)}
         />
@@ -114,7 +115,7 @@ function ReadingGroupWrapper({ confirm }) {
             <Layout.SecondaryNav
               links={navigation.readingGroup(readingGroup)}
               panel
-              ariaLabel={t("readingGroups.settings")}
+              ariaLabel={t("reading_groups.settings")}
             />
           }
         >
