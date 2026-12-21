@@ -1,0 +1,134 @@
+{
+  "reader": {
+    "actions": {
+      "copy": "Copy",
+      "cite": "Cite",
+      "select_reading_group": "Select $t(glossary.reading_group_one)",
+      "annotate_passage": "$t(actions.annotate) this passage",
+      "visit_resource_page": "$t(actions.visit) $t(glossary.resource_title_case_one) $t(glossary.page_title_case_one)",
+      "return_to_reader": "Return to Reader",
+      "open_resource_modal": "Details for resource “{{title}}”"
+    },
+    "menus": {
+      "appearance": {
+        "reset_to_defaults": "Reset to Defaults",
+        "adjust_appearance": "Adjust appearance",
+        "decrease_margin": "Decrease text margins",
+        "increase_margin": "Increase text margins",
+        "adjust_margin": "Adjust text margins",
+        "increase_font": "Increase font size",
+        "decrease_font": "Decrease font size",
+        "adjust_font": "Adjust font size",
+        "color_scheme": "Color Scheme",
+        "margins": "Margins",
+        "font": "Font",
+        "font_style": "Font style",
+        "high_contrast": "Annotation contrast",
+        "high_contrast_false": "Low",
+        "high_contrast_true": "High",
+        "appearance_reset": "Reader color scheme and typography reset to default settings.",
+        "font_size_decreased": "Reader font size decreased.",
+        "font_size_increased": "Reader font size increased.",
+        "font_size_decreased_min": "Reader font size decreased to minimum size.",
+        "font_size_increased_max": "Reader font size increased to maximum size.",
+        "margin_size_decreased": "Reader margins decreased.",
+        "margin_size_increased": "Reader margins increased.",
+        "margin_size_decreased_min": "Reader margins decreased to minimum size.",
+        "margin_size_increased_max": "Reader margins increased to maximum size.",
+        "reset_option_message": "Reader {{appearanceType}} is set to {{option}}."
+      },
+      "citation": {
+        "citation_style": "Citation style:",
+        "copied": "Copied!",
+        "custom_label": "Suggested citation"
+      },
+      "popup": {
+        "cite": "Cite",
+        "cite_selection": "$t(reader.actions.cite) $t(glossary.selection_one)",
+        "current_group": "Current Group",
+        "manage_groups": "Manage Groups",
+        "current_visibility": "Current $t(common.visibility)",
+        "annotate_selection": "Annotate $t(glossary.selection_one)",
+        "log_in_annotate": "Log in to $t(actions.annotate)",
+        "highlight": "Highlight",
+        "highlight_selection": "$t(reader.menus.popup.highlight) $t(glossary.selection_one)",
+        "unhighlight_selection": "Remove highlight",
+        "you_highlighted": "You Highlighted",
+        "reader_highlighted": "A Reader Highlighted",
+        "attach_resource": "Attach resource to $t(glossary.selection_one)",
+        "app_share": "External App",
+        "share_selection": "$t(actions.share) $t(glossary.selection_one) with external app",
+        "follow_link": "Follow link",
+        "copy": "Copy URL",
+        "copy_selection": "Copy link to selection",
+        "remove_highlight": "Remove Highlight",
+        "copy_highlight": "Copy Highlight",
+        "view_annotations": "View $t(glossary.annotation_title_case_other)"
+      },
+      "visibility": {
+        "all_reading_groups": "All $t(glossary.reading_group_title_case_other)",
+        "show_the_following": "Show the following:",
+        "highlights_label": "Your highlights"
+      },
+      "notes": {
+        "delete_notation": "$t(actions.delete) $t(glossary.notation_title_case_other)",
+        "no_annotations": "No $t(glossary.annotation_other) found",
+        "no_matches_with_filters": "No annotations match the filters set above. Adjust the filters to show more results.",
+        "this_group": "This group",
+        "no_group_annotations_message": "Once someone in the group has highlighted or annotated a passage in this text, it will appear here. To annotate or highlight, select a passage from the text and click the appropriate button on the pop-up menu.",
+        "no_group_annotations": "{{name}} hasn't annotated this text yet",
+        "no_annotations_by_me": "You haven't annotated this text yet",
+        "no_annotations_by_me_message": "Once you’ve highlighted or annotated a passage in this text, it will appear here. To annotate or highlight, select a passage from the text and click the appropriate button on the pop-up menu.",
+        "my_notes": "My $t(glossary.note_title_case_other)",
+        "all_notes": "All $t(glossary.note_other) for group:",
+        "orphaned_notes": "My Notes on Prior Versions",
+        "no_orphans_message": "When a text is edited, Manifold attempts to place annotations in the updated text. If the passage you annotated no longer exists in the text, your annotations will appear here."
+      },
+      "return": {
+        "project_home": "$t(glossary.project_title_case_one) Home",
+        "issue_home": "$t(glossary.issue_truncated_title_case_one) Home",
+        "learn_more_about_manifold": "Learn more about <0>$t(app.manifold)</0>"
+      }
+    },
+    "header": {
+      "contents": "Contents",
+      "reader_settings_search": "Reader Settings and Search",
+      "reader_appearance": "Reader Appearance"
+    },
+    "my_private_annotations": "My Private $t(glossary.annotation_title_case_other)",
+    "my_public_annotations": "My Public $t(glossary.annotation_title_case_other)",
+    "full_text": "Full Text",
+    "section_description": "Start reading this text on {{appName}}",
+    "section_label": "Text Section",
+    "report_annotation": {
+      "header": "Report {{ type }}",
+      "instructions": "Administrators of this instance will be notified.",
+      "placeholder": "Optionally, include a message about why you are reporting this content.",
+      "message_input_label": "Message"
+    },
+    "annotated_passage": "Annotated passage",
+    "highlight_aria_label": "Begin highlight; {{chunk}}; end highlight.",
+    "annotation_aria_label": "Begin annotation; {{chunk}}; end annotation.",
+    "annotation_highlight_aria_label": "Begin highlight and annotation; {{chunk}}; end highlight and annotation.",
+    "resource_display": {
+      "header": "1. Choose a Display Style",
+      "instructions": "Please select how you would like this resource to display within your text.",
+      "inline": {
+        "title": "Inline",
+        "description": "A small button appears inline, after the annotated text. Thumbnail previews and titles will appear in the margins (or the footer for narrower screens)."
+      },
+      "block": {
+        "title": "Block",
+        "description": "A large preview block appears within the flow of the main text, just below the annotated portion. This larger preview includes metadata and controls.",
+        "selection_warning": "Note: Resource blocks can only be inserted at the end of a block-level element, such as a paragraph. If you’d like to display this resource as a block, adjust your selection so it extends to the end of a block."
+      },
+      "submit_label": "Next"
+    },
+    "resource_drawer": {
+      "header": "2. Select a Resource",
+      "create_tab_label": "Create New",
+      "description": "Choose an existing resource or resource collection, or create a new resource for your annotation.",
+      "tabs_header": "Resource Type"
+    }
+  }
+}
