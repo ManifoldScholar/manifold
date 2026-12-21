@@ -1,0 +1,51 @@
+{
+  "entitlements": {
+    "expires": "",
+    "header": "",
+    "instructions_project": "",
+    "instructions_journal": "",
+    "instructions_user_groups": "",
+    "button_label": "",
+    "new": {
+      "header": "",
+      "user_select_label": "",
+      "user_select_placeholder": "",
+      "expiration_label": "",
+      "expiration_instructions": "",
+      "submit_label": ""
+    },
+    "pending": {
+      "header": "",
+      "add_button_label": "",
+      "add_header": "",
+      "add_instructions": "",
+      "user_group_label": "",
+      "email": "",
+      "email_instructions": "",
+      "first_name": "",
+      "last_name": "",
+      "entitlement_group_label": "",
+      "target_label": "",
+      "target_placeholder": "",
+      "entity_id": "",
+      "id_instructions": "",
+      "id_placeholder": "",
+      "expiration": "",
+      "expiration_instructions": "",
+      "save_label": "",
+      "import_button_label": "",
+      "import_header": "",
+      "upload_label": "",
+      "upload_instructions": "",
+      "name_label": "",
+      "name_instructions": "",
+      "submit_label": ""
+    },
+    "imports": {
+      "header": "",
+      "view_pending_label": "",
+      "view_imports_label": "",
+      "results_header": ""
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "tables": {
+    "generic": {
+      "title": "",
+      "list": "",
+      "view_details": ""
+    },
+    "reading_groups": {
+      "headers": {
+        "name": "",
+        "role": "",
+        "members": "",
+        "activity": "",
+        "actions": ""
+      }
+    },
+    "reading_group_members": {
+      "headers": {
+        "name": "",
+        "role": "",
+        "activity": "",
+        "note_style": "",
+        "actions": ""
+      }
+    }
+  }
+}

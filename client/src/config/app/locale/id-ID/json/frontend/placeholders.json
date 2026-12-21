@@ -1,0 +1,120 @@
+{
+  "placeholders": {
+    "link": "",
+    "documentation_button_label": "",
+    "reading_group": {
+      "customize": "",
+      "settings": ""
+    },
+    "resource_collection": "",
+    "resource_collection_annotations": "",
+    "resource_annotations": "",
+    "table_of_contents": "",
+    "comments": {
+      "edit": "",
+      "reply": "",
+      "discuss_entity": "",
+      "unauthenticated": "",
+      "unauthenticated_full": "",
+      "unverified": "",
+      "deleted": ""
+    },
+    "my_starred": {
+      "title": "",
+      "body": "",
+      "animation_label": ""
+    },
+    "annotations_filtered": {
+      "title": "",
+      "body": ""
+    },
+    "annotations_group": {
+      "no_user": {
+        "title": "",
+        "body": ""
+      },
+      "user_not_member": {
+        "title": "",
+        "body": ""
+      },
+      "user_is_member": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "annotations_my": {
+      "title": "",
+      "body": ""
+    },
+    "journal_issues": {
+      "authorized": {
+        "title": "",
+        "body": ""
+      },
+      "unauthorized": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "journals": {
+      "authorized": {
+        "title": "",
+        "body": ""
+      },
+      "unauthorized": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "project_collections_admin": {
+      "title": "",
+      "body": ""
+    },
+    "projects": {
+      "authorized": {
+        "title": "",
+        "body": ""
+      },
+      "unauthorized": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "project_collections": {
+      "authorized": {
+        "title": "",
+        "body": ""
+      },
+      "unauthorized": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "reading_groups": {
+      "no_user": {
+        "title": "",
+        "body": ""
+      },
+      "public": {
+        "title": "",
+        "body": ""
+      },
+      "user": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "resource_collections": {
+      "authorized": {
+        "title": "",
+        "body": ""
+      },
+      "unauthorized": {
+        "title": "",
+        "body": ""
+      }
+    },
+    "volume_no_issues": "",
+    "journal_no_issues": ""
+  }
+}

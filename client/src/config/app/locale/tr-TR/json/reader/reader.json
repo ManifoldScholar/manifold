@@ -1,0 +1,134 @@
+{
+  "reader": {
+    "actions": {
+      "copy": "",
+      "cite": "",
+      "select_reading_group": "",
+      "annotate_passage": "",
+      "visit_resource_page": "",
+      "return_to_reader": "",
+      "open_resource_modal": ""
+    },
+    "menus": {
+      "appearance": {
+        "reset_to_defaults": "",
+        "adjust_appearance": "",
+        "decrease_margin": "",
+        "increase_margin": "",
+        "adjust_margin": "",
+        "increase_font": "",
+        "decrease_font": "",
+        "adjust_font": "",
+        "color_scheme": "",
+        "margins": "",
+        "font": "",
+        "font_style": "",
+        "high_contrast": "",
+        "high_contrast_false": "",
+        "high_contrast_true": "",
+        "appearance_reset": "",
+        "font_size_decreased": "",
+        "font_size_increased": "",
+        "font_size_decreased_min": "",
+        "font_size_increased_max": "",
+        "margin_size_decreased": "",
+        "margin_size_increased": "",
+        "margin_size_decreased_min": "",
+        "margin_size_increased_max": "",
+        "reset_option_message": ""
+      },
+      "citation": {
+        "citation_style": "",
+        "copied": "",
+        "custom_label": ""
+      },
+      "popup": {
+        "cite": "",
+        "cite_selection": "",
+        "current_group": "",
+        "manage_groups": "",
+        "current_visibility": "",
+        "annotate_selection": "",
+        "log_in_annotate": "",
+        "highlight": "",
+        "highlight_selection": "",
+        "unhighlight_selection": "",
+        "you_highlighted": "",
+        "reader_highlighted": "",
+        "attach_resource": "",
+        "app_share": "",
+        "share_selection": "",
+        "follow_link": "",
+        "copy": "",
+        "copy_selection": "",
+        "remove_highlight": "",
+        "copy_highlight": "",
+        "view_annotations": ""
+      },
+      "visibility": {
+        "all_reading_groups": "",
+        "show_the_following": "",
+        "highlights_label": ""
+      },
+      "notes": {
+        "delete_notation": "",
+        "no_annotations": "",
+        "no_matches_with_filters": "",
+        "this_group": "",
+        "no_group_annotations_message": "",
+        "no_group_annotations": "",
+        "no_annotations_by_me": "",
+        "no_annotations_by_me_message": "",
+        "my_notes": "",
+        "all_notes": "",
+        "orphaned_notes": "",
+        "no_orphans_message": ""
+      },
+      "return": {
+        "project_home": "",
+        "issue_home": "",
+        "learn_more_about_manifold": ""
+      }
+    },
+    "header": {
+      "contents": "",
+      "reader_settings_search": "",
+      "reader_appearance": ""
+    },
+    "my_private_annotations": "",
+    "my_public_annotations": "",
+    "full_text": "",
+    "section_description": "",
+    "section_label": "",
+    "report_annotation": {
+      "header": "",
+      "instructions": "",
+      "placeholder": "",
+      "message_input_label": ""
+    },
+    "annotated_passage": "",
+    "highlight_aria_label": "",
+    "annotation_aria_label": "",
+    "annotation_highlight_aria_label": "",
+    "resource_display": {
+      "header": "",
+      "instructions": "",
+      "inline": {
+        "title": "",
+        "description": ""
+      },
+      "block": {
+        "title": "",
+        "description": "",
+        "selection_warning": ""
+      },
+      "submit_label": ""
+    },
+    "resource_drawer": {
+      "header": "",
+      "create_tab_label": "",
+      "description": "",
+      "tabs_header": ""
+    }
+  }
+}

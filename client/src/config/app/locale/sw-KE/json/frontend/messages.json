@@ -1,0 +1,76 @@
+{
+  "messages": {
+    "empty_journal_heading": "",
+    "empty_journal_body": "",
+    "item_moved_category": "",
+    "item_moved_position": "",
+    "category_moved": "",
+    "collected": "",
+    "uncollected": "",
+    "collection_added": "",
+    "collection_removed": "",
+    "collection_update_error": "",
+    "confirm": "",
+    "content_block_warning_heading": "",
+    "content_block_warning_note": "",
+    "showing_resource": "",
+    "unsaved_changes": "",
+    "no_results": "",
+    "no_sections": "",
+    "unverified_to_comment": "",
+    "annotation_summary": {
+      "highlight": "",
+      "annotation": "",
+      "source": ""
+    },
+    "reading_group": {
+      "privacy_change": {
+        "heading": "",
+        "private_to_public": "",
+        "anonymous_to_public": "",
+        "anonymous_to_private": ""
+      },
+      "join": {
+        "heading": "",
+        "message": "",
+        "join_not_found_heading": "",
+        "join_not_found_message": "",
+        "join_failure_heading": "",
+        "join_failure_message": ""
+      },
+      "destroy_heading": "",
+      "destroy_message": "",
+      "archive_heading": "",
+      "archive_message": "",
+      "admin_warning": ""
+    },
+    "membership": {
+      "destroy_heading": "",
+      "destroy_message": "",
+      "leave_heading": "",
+      "leave_message": "",
+      "role_change": {
+        "heading": "",
+        "member_to_moderator": "",
+        "moderator_to_member": ""
+      }
+    },
+    "project_authorization_warning": {
+      "heading": "",
+      "body": ""
+    },
+    "project_authorization_notice": {
+      "heading": "",
+      "body": ""
+    },
+    "cookies_banner": {
+      "header": "",
+      "body": "",
+      "body_annonymous_user": "",
+      "settings_button_label": "",
+      "accept_button_label": "",
+      "accept_label_truncated": "",
+      "decline_button_label": ""
+    }
+  }
+}

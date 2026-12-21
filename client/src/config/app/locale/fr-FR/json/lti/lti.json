@@ -1,0 +1,93 @@
+{
+  "lti": {
+    "title": "",
+    "status": {
+      "loading": "",
+      "invalid_heading": "",
+      "invalid_body": ""
+    },
+    "header": {
+      "help": "",
+      "my_links": ""
+    },
+    "actions": {
+      "back_to_search": "",
+      "view_contents": ""
+    },
+    "landing": {
+      "title": "",
+      "subtitle": "",
+      "placeholder": "",
+      "message_heading": "",
+      "message_body": "",
+      "message_body_single": ""
+    },
+    "search": {
+      "title": "",
+      "title_with_keyword": "",
+      "empty_prompt": "",
+      "no_results": "",
+      "no_facets_selected": "",
+      "result_count_one": "",
+      "result_count_other": "",
+      "results_include": "",
+      "more": "",
+      "less": ""
+    },
+    "text_detail": {
+      "toc_empty": ""
+    },
+    "toggle": {
+      "link": "",
+      "linked": "",
+      "add_item": "",
+      "remove_item": ""
+    },
+    "cart": {
+      "heading": "",
+      "empty_heading": "",
+      "empty_body": "",
+      "add_to_course": "",
+      "saving": "",
+      "single_link_note": "",
+      "submit_error": ""
+    },
+    "breadcrumb": {
+      "search": "",
+      "project": "",
+      "text": "",
+      "resourceCollection": ""
+    },
+    "types_one": {
+      "project": "",
+      "text": "",
+      "textSection": "",
+      "resource": "",
+      "resourceCollection": ""
+    },
+    "types_plural": {
+      "project": "",
+      "text": "",
+      "textSection": "",
+      "resource": "",
+      "resourceCollection": ""
+    },
+    "order": {
+      "label": "",
+      "recently_updated": "",
+      "recently_published": "",
+      "alphabetical": ""
+    },
+    "pagination": {
+      "previous_page": "",
+      "next_page": "",
+      "current_page": "",
+      "of_total": "",
+      "per_page_label": "",
+      "count_one": "",
+      "count_other": "",
+      "screen_reader_count_one": "",
+      "screen_reader_count_other": ""
+    }
+  }
+}

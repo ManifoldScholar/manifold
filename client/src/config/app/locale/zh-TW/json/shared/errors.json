@@ -1,0 +1,51 @@
+{
+  "errors": {
+    "text_missing": "",
+    "content_block": {
+      "no_contents": "",
+      "no_activity": "",
+      "no_markdown": "",
+      "no_texts": "",
+      "no_resources": "",
+      "no_metadata": "",
+      "default": ""
+    },
+    "no_content": "",
+    "video_playback": {
+      "heading": "",
+      "body": "",
+      "download": ""
+    },
+    "audio_playback": "",
+    "unauthorized": {
+      "heading": "",
+      "body": "",
+      "privacy_body": ""
+    },
+    "no_collapse_context": "",
+    "color_scheme": "",
+    "fatal": {
+      "heading_line_one": "",
+      "heading_line_two": "",
+      "dismiss_link": ""
+    },
+    "logo_styles": "",
+    "upload_failed": "",
+    "cookies_banner": "",
+    "section_reorder": "",
+    "toc_reorder": "",
+    "invalid_html_save": "",
+    "invalid_html_switch": "",
+    "access_denied": {
+      "header": "",
+      "authentication": "",
+      "authorization": "",
+      "authorization_reading_group": "",
+      "authorization_reading_group_edit": "",
+      "no_admin_access": "",
+      "authorization_admin": "",
+      "authorization_admin_type": "",
+      "authorization_admin_reading_group": ""
+    }
+  }
+}

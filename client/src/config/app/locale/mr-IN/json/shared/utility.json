@@ -1,0 +1,139 @@
+{
+  "search": {
+    "title": "",
+    "form": "",
+    "results": "",
+    "instructions": "",
+    "placeholder": "",
+    "placeholder_long": "",
+    "no_results": "",
+    "no_facets_selected": "",
+    "no_search_term": "",
+    "show_all_excerpts": "",
+    "show_only_relevant": "",
+    "annotation_title": "",
+    "description_project_scope": "",
+    "description_full_scope": "",
+    "everything": "",
+    "scopes_label": "",
+    "result_types_label": "",
+    "execute": "",
+    "global_label": ""
+  },
+  "filters": {
+    "featured_projects": "",
+    "reset_announcement": "",
+    "reset_search": "",
+    "reset_filters": "",
+    "reset_search_and_filters": "",
+    "show_all": "",
+    "labels": {
+      "filter_results": "",
+      "sort_results": "",
+      "by_kind": "",
+      "by_subject": "",
+      "by_member": "",
+      "order_collection": "",
+      "by_section": "",
+      "by_tag": "",
+      "by_text": "",
+      "by_status": "",
+      "by_creator": "",
+      "by_role": "",
+      "by_draft": "",
+      "by_group": "",
+      "by_privacy": "",
+      "by_type": "",
+      "with_flags": ""
+    },
+    "default_options": {
+      "generic": "",
+      "members": ""
+    },
+    "sort_options": {
+      "none_selected": "",
+      "alphabetical": "",
+      "reverse_alpha": "",
+      "published_asc": "",
+      "published_desc": "",
+      "modified_asc": "",
+      "modified_desc": ""
+    },
+    "group_sort_options": {
+      "newest_first": "",
+      "oldest_first": "",
+      "earliest_start_date": "",
+      "latest_start_date": "",
+      "earliest_end_date": "",
+      "latest_end_date": ""
+    },
+    "group_status_options": {
+      "active": "",
+      "archived": ""
+    },
+    "collection_sort_options": {
+      "created_at_desc": "",
+      "created_at_asc": "",
+      "updated_at_desc": "",
+      "updated_at_asc": "",
+      "title_asc": "",
+      "title_desc": "",
+      "publication_date_desc": "",
+      "publication_date_asc": ""
+    },
+    "annotations": {
+      "all": "",
+      "only_public": "",
+      "only_private": ""
+    }
+  },
+  "pagination": {
+    "previous": "",
+    "previous_short": "",
+    "previous_page": "",
+    "next": "",
+    "next_page": "",
+    "go_to_page": "",
+    "page_number": "",
+    "next_slide": "",
+    "previous_slide": "",
+    "pagination": "",
+    "compact": "",
+    "aria_label": ""
+  },
+  "dates": {
+    "added": "",
+    "added_title_case": "",
+    "added_on": "",
+    "created_title_case": "",
+    "resource_added": "",
+    "type_of_resource_added": "",
+    "collection_created": "",
+    "published": "",
+    "published_title_case": "",
+    "updated": "",
+    "updated_title_case": "",
+    "ago": "",
+    "date": "",
+    "start_date": "",
+    "end_date": "",
+    "hours": "",
+    "hours_truncated": "",
+    "minutes": "",
+    "minutes_truncated": "",
+    "seconds": "",
+    "seconds_truncated": "",
+    "expires": "",
+    "expires_title_case": ""
+  },
+  "img_alts": {
+    "user_avatar": "",
+    "avatar_for_name": "",
+    "publisher_logo": ""
+  },
+  "powered_by": {
+    "reader_text": "",
+    "reader_text_without_directory": "",
+    "frontend_text": ""
+  }
+}
