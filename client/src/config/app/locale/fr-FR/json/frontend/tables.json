@@ -1,26 +1,26 @@
 {
   "tables": {
     "generic": {
-      "title": "{{label}} Table",
-      "list": "{{label}} List",
-      "view_details": "$t(actions.view) Details"
+      "title": "",
+      "list": "",
+      "view_details": ""
     },
     "reading_groups": {
       "headers": {
-        "name": "Name",
-        "role": "Role",
-        "members": "Members",
-        "activity": "Activity",
-        "actions": "Actions"
+        "name": "",
+        "role": "",
+        "members": "",
+        "activity": "",
+        "actions": ""
       }
     },
     "reading_group_members": {
       "headers": {
-        "name": "Member Name",
-        "role": "Role",
-        "activity": "Activity",
-        "note_style": "Note Style",
-        "actions": "Actions"
+        "name": "",
+        "role": "",
+        "activity": "",
+        "note_style": "",
+        "actions": ""
       }
     }
   }
