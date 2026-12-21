@@ -1,0 +1,25 @@
+{
+  "resource_collections": {
+    "add_button_label": "",
+    "settings": "",
+    "unauthorized": "",
+    "show_all_projects": "",
+    "show_collection_projects": "",
+    "add_resource": "",
+    "remove_resource": "",
+    "remove_resource_error": "",
+    "forms": {
+      "title_label": "",
+      "title_placeholder": "",
+      "descript_label": "",
+      "descript_placeholder": "",
+      "slug_label": "",
+      "slug_placeholder": "",
+      "image_label": "",
+      "save": "",
+      "new_title": "",
+      "new_instructions": "",
+      "new_save": ""
+    }
+  }
+}
