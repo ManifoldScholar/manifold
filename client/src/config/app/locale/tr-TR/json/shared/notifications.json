@@ -1,0 +1,30 @@
+{
+  "notifications": {
+    "bulk_delete_success": "",
+    "bulk_delete_success_body_one": "",
+    "bulk_delete_success_body_other": "",
+    "delete_entity_body": "",
+    "delete_record_body": "",
+    "email_failure": "",
+    "email_failure_body": "",
+    "email_success": "",
+    "email_success_body": "",
+    "entitlement_import_success": "",
+    "entitlement_import_success_body": "",
+    "feature_delete": "",
+    "journal_delete": "",
+    "project_delete": "",
+    "page_delete": "",
+    "reading_group_delete": "",
+    "reading_group_update_failure": "",
+    "reading_group_update_failure_body": "",
+    "resource_collection_delete": "",
+    "resource_delete": "",
+    "text_delete": "",
+    "text_delete_body": "",
+    "user_delete": "",
+    "user_group_delete": "",
+    "volume_body": "",
+    "volume_delete": ""
+  }
+}
