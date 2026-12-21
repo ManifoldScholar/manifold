@@ -114,7 +114,7 @@ function DrawerContent(props, forwardedRef) {
     "aria-labelledby": headerId,
     onBlur: handleBlur,
     $fullHeight: focusTrap,
-    inert: !open ? "" : undefined,
+    inert: !open,
     ...additionalDrawerProps
   };
 

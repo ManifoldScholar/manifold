@@ -5,7 +5,7 @@ import {
   buttonUnstyled
 } from "theme/styles/mixins";
 import IconComposer from "components/global/utility/IconComposer";
-import BaseMaskedInput from "react-text-mask";
+import { InputMask } from "@react-input/mask";
 
 const TOGGLE_SIZE = 32;
 const TOGGLE_PADDING = 12;
@@ -34,7 +34,7 @@ export const CalendarIcon = styled(IconComposer)`
   transform: translateY(-45%);
 `;
 
-export const MaskedInput = styled(BaseMaskedInput)`
+export const MaskedInput = styled(InputMask)`
   font-family: var(--font-family-sans);
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.015em;

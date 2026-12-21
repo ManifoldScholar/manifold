@@ -1,76 +1,68 @@
-import React, { Component } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 function getDisplayName(WrappedComponent) {
   return WrappedComponent.displayName || WrappedComponent.name || "Component";
 }
 
+/**
+ * Gives a component `setScreenReaderStatus(message)`, which announces a
+ * message to screen readers for a second.
+ *
+ * With `renderLiveRegion` false, the wrapped component places the live region
+ * itself: it also receives `renderLiveRegion(role)` and
+ * `currentScreenReaderStatus`.
+ */
 export default function withScreenReaderStatus(
   WrappedComponent,
   renderLiveRegion = true
 ) {
-  const displayName = `WithScreenReaderStatus('${getDisplayName(
+  function WithScreenReaderStatus(props) {
+    const [message, setMessage] = useState(null);
+    const timeout = useRef(null);
+
+    useEffect(() => () => clearTimeout(timeout.current), []);
+
+    const setScreenReaderStatus = useCallback(nextMessage => {
+      setMessage(nextMessage);
+      clearTimeout(timeout.current);
+      timeout.current = setTimeout(() => setMessage(null), 1000);
+    }, []);
+
+    const liveRegion = useCallback(
+      (role = "status") => {
+        const roleProps =
+          role === "alert"
+            ? { role: "alert" }
+            : { role: "status", "aria-live": "polite" };
+        return (
+          <div {...roleProps} aria-atomic className="screen-reader-text">
+            {message}
+          </div>
+        );
+      },
+      [message]
+    );
+
+    const childProps = renderLiveRegion
+      ? { setScreenReaderStatus }
+      : {
+          setScreenReaderStatus,
+          renderLiveRegion: liveRegion,
+          currentScreenReaderStatus: message
+        };
+
+    return (
+      <>
+        {renderLiveRegion && liveRegion()}
+        <WrappedComponent {...props} {...childProps} />
+      </>
+    );
+  }
+
+  WithScreenReaderStatus.displayName = `WithScreenReaderStatus('${getDisplayName(
     WrappedComponent
   )})`;
-
-  class WithScreenReaderStatus extends Component {
-    static WrappedComponent = WrappedComponent;
-
-    static displayName = displayName;
-
-    constructor(props) {
-      super(props);
-      this.state = { message: null };
-    }
-
-    componentWillUnmount() {
-      clearTimeout(this.timeout);
-    }
-
-    get childProps() {
-      const base = {
-        setScreenReaderStatus: this.setStatus
-      };
-      if (renderLiveRegion) return base;
-      return {
-        renderLiveRegion: this.renderLiveRegion,
-        currentScreenReaderStatus: this.state.message,
-        ...base
-      };
-    }
-
-    setStatus = message => {
-      // temporarily update state with new message
-      this.setState({ message });
-
-      // remove message
-      this.timeout = setTimeout(() => {
-        this.setState({ message: null });
-      }, 1000);
-    };
-
-    renderLiveRegion = (role = "status") => {
-      const roleProps =
-        role === "alert"
-          ? { role: "alert" }
-          : { role: "status", "aria-live": "polite" };
-      return (
-        <div {...roleProps} aria-atomic className="screen-reader-text">
-          {this.state.message}
-        </div>
-      );
-    };
-
-    render() {
-      const props = { ...this.props, ...this.childProps };
-
-      return (
-        <>
-          {renderLiveRegion && this.renderLiveRegion()}
-          {React.createElement(WrappedComponent, props)}
-        </>
-      );
-    }
-  }
+  WithScreenReaderStatus.WrappedComponent = WrappedComponent;
 
   return WithScreenReaderStatus;
 }

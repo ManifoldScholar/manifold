@@ -1,16 +1,14 @@
 import styled from "styled-components";
 import { outlineOnFocus } from "theme/styles/mixins";
-import { Menu as ReakitMenu } from "reakit/Menu";
+import { Composite } from "@ariakit/react";
 
 const transitionDuration = "0.3s";
 
-export const Menu = styled(ReakitMenu)`
-  /* overrides to reakit inline styles */
-  position: absolute !important;
-  top: 0 !important;
-  left: 50% !important;
-  display: block !important;
-  /* end overrides to reakit inline styles */
+export const Menu = styled(Composite)`
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: block;
   color: var(--menu-color);
   background-color: var(--menu-bg-color);
   border-radius: var(--box-border-radius);
@@ -28,13 +26,11 @@ export const Menu = styled(ReakitMenu)`
   }
 
   &[data-direction="down"] {
-    /* override reakit inline styles */
-    top: 0 !important;
+    top: 0;
   }
 
   &[data-direction="up"] {
-    /* override reakit inline styles */
-    top: auto !important;
+    top: auto;
     bottom: 0;
   }
 

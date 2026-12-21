@@ -66,7 +66,7 @@ function ShareMenu({
       onKeyDown={onKeyDown}
     >
       <BackButton
-        menu={{ ...menu, visible }}
+        menu={menu}
         onClick={onBackClick}
         kind="any"
         label={t("navigation.back")}
@@ -75,7 +75,7 @@ function ShareMenu({
       <Styled.Actions>
         {canCite && (
           <MenuItem
-            menu={{ ...menu, visible }}
+            menu={menu}
             onClick={handleCiteClick}
             kind="any"
             label={t("reader.menus.popup.cite")}
@@ -85,7 +85,7 @@ function ShareMenu({
         )}
         {canShare && (
           <MenuItem
-            menu={{ ...menu, visible }}
+            menu={menu}
             onClick={handleShareClick}
             kind="any"
             label={t("reader.menus.popup.app_share")}
@@ -94,7 +94,7 @@ function ShareMenu({
           />
         )}
         <MenuItem
-          menu={{ ...menu, visible }}
+          menu={menu}
           onClick={handleCopyClick}
           kind="any"
           label={copyLabel}

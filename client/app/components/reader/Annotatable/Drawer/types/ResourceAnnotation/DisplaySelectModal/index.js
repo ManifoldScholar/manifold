@@ -42,7 +42,7 @@ export default function DisplaySelectModal({
   return (
     <Styled.Dialog
       ref={dialog.dialogRef}
-      inert={!dialog.open ? "" : undefined}
+      inert={!dialog.open}
       aria-labelledby={id}
     >
       <Styled.Form onSubmit={handleSubmit}>

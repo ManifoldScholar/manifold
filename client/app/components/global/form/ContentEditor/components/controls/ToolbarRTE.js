@@ -11,11 +11,7 @@ import {
   SpanButton,
   AlignmentMenuButton
 } from "./buttons";
-import {
-  MenuBar as ReakitMenuBar,
-  MenuItem as ReakitMenuItem,
-  useMenuBarState
-} from "reakit/Menu";
+import { Toolbar, ToolbarItem, useToolbarStore } from "@ariakit/react";
 import { Node } from "slate";
 import { useSlateStatic, useSlateSelection } from "slate-react";
 import { getAncestors } from "../../utils/slate/getters";
@@ -28,10 +24,9 @@ import * as Styled from "./styles";
 export default function ToolbarRTE({ onClickUndo, onClickRedo, darkMode }) {
   const { t } = useTranslation();
 
-  const menu = useMenuBarState({
+  const menu = useToolbarStore({
     orientation: "horizontal",
-    loop: true,
-    wrap: "horizontal"
+    focusLoop: true
   });
 
   const editor = useSlateStatic();
@@ -78,32 +73,32 @@ export default function ToolbarRTE({ onClickUndo, onClickRedo, darkMode }) {
 
   return (
     <>
-      <ReakitMenuBar
-        as={Styled.Toolbar}
+      <Toolbar
+        render={<Styled.Toolbar />}
         aria-label={t("editor.controls.labels.toolbar_rte")}
-        {...menu}
+        store={menu}
       >
         <Styled.ToolGroup>
-          <ReakitMenuItem
-            as={FunctionButton}
+          <ToolbarItem
+            render={<FunctionButton />}
             icon="undo24"
             onClick={onClickUndo}
             tooltip="undo"
             isFirst
-            {...menu}
+            store={menu}
           />
-          <ReakitMenuItem
-            as={FunctionButton}
+          <ToolbarItem
+            render={<FunctionButton />}
             icon="redo24"
             onClick={onClickRedo}
             tooltip="redo"
-            {...menu}
+            store={menu}
           />
           <Styled.ToolbarSpacer />
         </Styled.ToolGroup>
         <Styled.ToolGroup>
-          <ReakitMenuItem
-            as={BlockSelect}
+          <ToolbarItem
+            render={<BlockSelect />}
             name="container"
             ariaLabel={t("editor.controls.labels.layout_block_select")}
             options={[
@@ -130,13 +125,13 @@ export default function ToolbarRTE({ onClickUndo, onClickRedo, darkMode }) {
               }
             ]}
             color="var(--color-base-violet45)"
-            {...menu}
+            store={menu}
           />
           <Styled.ToolbarSpacer />
         </Styled.ToolGroup>
         <Styled.ToolGroup>
-          <ReakitMenuItem
-            as={BlockSelect}
+          <ToolbarItem
+            render={<BlockSelect />}
             name="textBlock"
             ariaLabel={t("editor.controls.labels.text_block_select")}
             options={[
@@ -152,69 +147,73 @@ export default function ToolbarRTE({ onClickUndo, onClickRedo, darkMode }) {
                 label: t("editor.controls.labels.text_block_select_placeholder")
               }
             ]}
-            {...menu}
+            store={menu}
           />
           <Styled.ToolbarSpacer />
         </Styled.ToolGroup>
         <Styled.ToolGroup>
-          <ReakitMenuItem as={SpanButton} format="span" {...menu} />
+          <ToolbarItem render={<SpanButton />} format="span" store={menu} />
           <Styled.ToolbarSpacer />
         </Styled.ToolGroup>
         <Styled.ToolGroup>
-          <ReakitMenuItem
-            as={MarkButton}
+          <ToolbarItem
+            render={<MarkButton />}
             icon="bold24"
             format="bold"
-            {...menu}
+            store={menu}
           />
-          <ReakitMenuItem
-            as={MarkButton}
+          <ToolbarItem
+            render={<MarkButton />}
             icon="italic24"
             format="italic"
-            {...menu}
+            store={menu}
           />
-          <ReakitMenuItem
-            as={MarkButton}
+          <ToolbarItem
+            render={<MarkButton />}
             icon="underline24"
             format="underline"
-            {...menu}
+            store={menu}
           />
-          <ReakitMenuItem
-            as={MarkButton}
+          <ToolbarItem
+            render={<MarkButton />}
             icon="strikethrough24"
             format="strikethrough"
-            {...menu}
+            store={menu}
           />
-          <ReakitMenuItem
-            as={MarkButton}
+          <ToolbarItem
+            render={<MarkButton />}
             icon="code24"
             format="code"
-            {...menu}
+            store={menu}
           />
           <Styled.ToolbarSpacer />
         </Styled.ToolGroup>
         <Styled.ToolGroup>
-          <ReakitMenuItem as={AlignmentMenuButton} {...menu} />
-          <ReakitMenuItem
-            as={BlockButton}
+          <ToolbarItem render={<AlignmentMenuButton />} store={menu} />
+          <ToolbarItem
+            render={<BlockButton />}
             icon="orderedList24"
             format="ol"
-            {...menu}
+            store={menu}
           />
-          <ReakitMenuItem
-            as={BlockButton}
+          <ToolbarItem
+            render={<BlockButton />}
             icon="unorderedList24"
             format="ul"
-            {...menu}
+            store={menu}
           />
           <Styled.ToolbarSpacer />
         </Styled.ToolGroup>
         <Styled.ToolGroup>
-          <ReakitMenuItem as={LinkButton} icon="RTELink24" {...menu} />
-          <ReakitMenuItem as={ImageButton} icon="RTEImage24" {...menu} />
-          <ReakitMenuItem as={IframeButton} icon="iframe24" {...menu} />
+          <ToolbarItem render={<LinkButton />} icon="RTELink24" store={menu} />
+          <ToolbarItem
+            render={<ImageButton />}
+            icon="RTEImage24"
+            store={menu}
+          />
+          <ToolbarItem render={<IframeButton />} icon="iframe24" store={menu} />
         </Styled.ToolGroup>
-      </ReakitMenuBar>
+      </Toolbar>
       <Styled.BreadcrumbsBar $darkMode={darkMode}>
         <Styled.Breadcrumbs>
           {!isEmpty(ancestors) &&

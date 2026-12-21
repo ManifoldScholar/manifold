@@ -1,18 +1,17 @@
 import PropTypes from "prop-types";
-import { isEmpty } from "lodash-es";
-import { MenuItemRadio } from "reakit/Menu";
+import { CompositeItem } from "@ariakit/react";
 import * as Styled from "./styles";
 
 function RGMenuItem({ menu, label, onClick, selected, value, privateGroup }) {
-  const as = !isEmpty(menu) ? MenuItemRadio : "button";
-  const itemProps = !isEmpty(menu)
+  // Outside a menu (the annotation editor's picker), this is a plain button.
+  const as = menu ? CompositeItem : "button";
+  const itemProps = menu
     ? {
-        ...menu,
-        tabIndex: menu.visible ? undefined : -1,
-        onChange: onClick,
-        value,
-        checked: selected,
-        name: "readingGroupOption"
+        store: menu,
+        role: "menuitemradio",
+        "aria-checked": !!selected,
+        onClick,
+        value
       }
     : {
         onClick,

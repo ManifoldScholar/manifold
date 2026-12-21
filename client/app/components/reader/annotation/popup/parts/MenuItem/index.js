@@ -19,11 +19,11 @@ function MenuItem({
       {children && children}
       {!children && (
         <Styled.MenuItem
-          {...menu}
+          store={menu}
+          role="menuitem"
           {...menuProps}
           onClick={onClick}
           onTouchEnd={onClick}
-          tabIndex={menu.visible ? undefined : -1}
         >
           {icon && <Styled.Icon icon={icon} size={24} />}
           <Styled.Label aria-hidden={!!srLabel}>{label}</Styled.Label>

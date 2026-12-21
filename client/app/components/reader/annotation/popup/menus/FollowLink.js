@@ -36,7 +36,7 @@ function FollowLink({
     >
       <Styled.Actions>
         <MenuItem
-          menu={{ ...menu, visible }}
+          menu={menu}
           as="a"
           href={link?.href}
           target="_blank"
@@ -46,7 +46,7 @@ function FollowLink({
           icon="arrowRight32"
         />
         <MenuItem
-          menu={{ ...menu, visible }}
+          menu={menu}
           onClick={handleAnnotateClick}
           kind="any"
           label={t("actions.annotate")}

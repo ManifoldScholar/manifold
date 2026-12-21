@@ -2,9 +2,11 @@
  * Handles errors in route actions. Returns standardized error response
  * or re-throws redirects.
  *
- * @param {Error|Object|Response} error - The error to handle
+ * @param {any} error - The error to handle: what the API client rejected
+ *   with, an Error, or a Response
  * @param {string} [fallbackMessage] - Used when the error carries no detail of its own
- * @returns {Object} Object with errors array, or throws Response for redirects
+ * @returns {{ errors: import("../types").ApiError[], status?: number }}
+ *   The errors, or throws the Response for redirects
  */
 export default function handleActionError(
   error,

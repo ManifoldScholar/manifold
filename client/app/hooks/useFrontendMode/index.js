@@ -11,7 +11,7 @@ export default function useFrontendMode() {
   const settings = useSettings();
 
   const projectMatch = matches.find(m => m.id === PROJECT_ROUTE_ID);
-  const project = projectMatch?.data ?? null;
+  const project = projectMatch?.loaderData ?? null;
 
   const frontendMeta = [...matches].reverse().find(m => m.handle?.frontendMode);
   const isProjectHomepage =

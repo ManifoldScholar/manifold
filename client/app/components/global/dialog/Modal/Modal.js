@@ -38,7 +38,7 @@ export default function Modal({
       ref={dialog.dialogRef}
       aria-labelledby={labelledBy}
       onKeyDown={handleEsc}
-      {...(!dialog.open ? { inert: "" } : {})}
+      {...(!dialog.open ? { inert: true } : {})}
     >
       <Styled.Wrapper>
         <div className={classNames("dialog", className)} style={style}>

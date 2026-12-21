@@ -1,9 +1,9 @@
 import styled from "styled-components";
 import { utilityPrimary, buttonUnstyled } from "theme/styles/mixins";
-import { MenuItem as ReakitMenuItem } from "reakit/Menu";
+import { CompositeItem } from "@ariakit/react";
 import IconComposer from "components/global/utility/IconComposer";
 
-export const MenuItem = styled(ReakitMenuItem)`
+export const MenuItem = styled(CompositeItem)`
   ${buttonUnstyled}
   ${utilityPrimary}
   display: flex;

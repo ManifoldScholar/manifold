@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useTranslation, Trans } from "react-i18next";
 import AcceptTermsCheckbox from "./AcceptTermsCheckbox";
 import { useSettings } from "hooks";
@@ -50,9 +50,12 @@ export default function AcceptTerms({ handleViewChange }) {
     />
   );
 
-  if (!termsPage) {
-    handleViewChange("create");
-  }
+  // Without a terms page there is nothing to accept: go straight to the
+  // signup form. This changes the parent's state, so it can't run during
+  // render.
+  useEffect(() => {
+    if (!termsPage) handleViewChange("create");
+  }, [termsPage, handleViewChange]);
 
   return termsPage ? (
     <>

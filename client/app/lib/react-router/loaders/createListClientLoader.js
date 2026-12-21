@@ -9,7 +9,8 @@ import parseListParams from "./parseListParams";
  * @param {string} config.hydrateKey - Unique key for window hydration flag
  * @param {Function} config.fetchFn - Function to fetch data: (filters, pagination) => Promise<data>
  * @param {Object} config.options - Options to pass to parseListParams (includes defaultFilters, paginationKeys, etc.)
- * @returns {Function} clientLoader function with hydrate = true
+ * @returns {((args: import("react-router").ClientLoaderFunctionArgs) => Promise<unknown>) & { hydrate: true }}
+ *   clientLoader function with hydrate = true
  */
 export default function createListClientLoader({
   hydrateKey,

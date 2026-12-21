@@ -4,7 +4,7 @@ export default function useLoaderEntity(type) {
   const matches = useMatches();
   let found = null;
   matches.some(match => {
-    const data = match.data;
+    const data = match.loaderData;
     if (!data) return false;
     if (data.type === type) {
       found = data;

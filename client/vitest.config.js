@@ -1,20 +1,11 @@
 import { defineConfig } from "vitest/config";
-import { transformWithEsbuild } from "vite";
 import aliases from "./aliases.js";
+import jsxInJs from "./jsxInJs.js";
 
 // Separate from vite.config.js because React Router's plugin doesn't work in
 // Vitest.
-const jsxInJs = {
-  name: "jsx-in-js",
-  enforce: "pre",
-  transform(code, id) {
-    if (!/\.jsx?$/.test(id) || id.includes("node_modules")) return null;
-    return transformWithEsbuild(code, id, { loader: "jsx", jsx: "automatic" });
-  }
-};
-
 const shared = {
-  plugins: [jsxInJs],
+  plugins: [jsxInJs()],
   resolve: { alias: aliases }
 };
 
@@ -27,7 +18,7 @@ export default defineConfig({
         test: {
           name: "server",
           environment: "node",
-          include: ["app/**/*.test.js"],
+          include: ["app/**/*.test.{js,ts}"],
           setupFiles: ["app/test/setup.js"],
           env: { CLIENT_SERVER_API_URL: "http://api.test" }
         }
@@ -38,7 +29,7 @@ export default defineConfig({
         test: {
           name: "browser",
           environment: "jsdom",
-          include: ["app/**/*.test.jsx"],
+          include: ["app/**/*.test.{jsx,tsx}"],
           setupFiles: ["app/test/setup.js", "app/test/setupBrowser.js"],
           env: { CLIENT_SERVER_API_URL: "http://api.test" }
         }

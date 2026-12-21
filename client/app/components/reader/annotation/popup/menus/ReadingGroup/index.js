@@ -37,7 +37,7 @@ function ReadingGroupMenu({
       onKeyDown={onKeyDown}
     >
       <Styled.Back
-        menu={{ ...menu, visible }}
+        menu={menu}
         onClick={onBackClick}
         kind="any"
         label={t("navigation.back")}
@@ -51,7 +51,7 @@ function ReadingGroupMenu({
       <Styled.ButtonGroup role="group">
         {canEngagePublicly && (
           <RGMenuItem
-            menu={{ ...menu, visible }}
+            menu={menu}
             label={t("reader.my_public_annotations")}
             value="public"
             onClick={() => onSelect("public")}
@@ -59,7 +59,7 @@ function ReadingGroupMenu({
           />
         )}
         <RGMenuItem
-          menu={{ ...menu, visible }}
+          menu={menu}
           label={t("reader.my_private_annotations")}
           value="private"
           onClick={() => onSelect("private")}
@@ -70,7 +70,7 @@ function ReadingGroupMenu({
           readingGroups.map(rg => (
             <RGMenuItem
               key={rg.id}
-              menu={{ ...menu, visible }}
+              menu={menu}
               label={rg.attributes.name}
               value={rg.id}
               onClick={() => onSelect(rg.id)}
@@ -81,10 +81,9 @@ function ReadingGroupMenu({
         {canAccessReadingGroups && (
           <Styled.Footer>
             <Styled.Manage
-              {...menu}
-              visible={visible}
-              as={Link}
-              to="/my/groups"
+              store={menu}
+              role="menuitem"
+              render={<Link to="/my/groups" />}
             >
               <span>{t("reader.menus.popup.manage_groups")}</span>
               <IconComposer icon="link24" size="default" />

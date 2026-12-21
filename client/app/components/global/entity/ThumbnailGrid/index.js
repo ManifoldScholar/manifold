@@ -1,7 +1,7 @@
 import { useState } from "react";
 import * as Styled from "./styles";
 import PropTypes from "prop-types";
-import useResizeObserver from "use-resize-observer";
+import { useResizeObserver } from "use-resize-observer";
 
 export default function ThumbnailGrid({
   minItemWidth = "250px",

@@ -7,6 +7,7 @@ import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
+import tseslint from "typescript-eslint";
 import aliases from "./aliases.js";
 
 // The resolver expects each alias to map to a list of paths.
@@ -94,6 +95,18 @@ const coreRules = {
 };
 
 const reactRules = {
+  // React 19 treats `inert` as a boolean, so inert="" means not inert.
+  "no-restricted-syntax": [
+    "error",
+    {
+      selector: "JSXAttribute[name.name='inert'] > Literal",
+      message: "`inert` is a boolean: write `inert` or `inert={condition}`."
+    },
+    {
+      selector: "Property[key.name='inert'] > Literal[value='']",
+      message: "`inert` is a boolean: use `inert: true` or a condition."
+    }
+  ],
   // Off: props are documented with PropTypes by choice, not everywhere.
   "react/prop-types": "off",
   // Off: reports components returned by functions, which don't need a name.
@@ -149,6 +162,7 @@ export default defineConfig([
   globalIgnores([
     ".react-router",
     "build",
+    "dist",
     "tmp",
     "playwright-report",
     "test-results",
@@ -159,7 +173,7 @@ export default defineConfig([
   ]),
   js.configs.recommended,
   {
-    files: ["**/*.{js,jsx}"],
+    files: ["**/*.{js,jsx,ts,tsx}"],
     plugins: {
       "import-x": importX,
       // These two don't support ESLint 10 yet without this wrapper.
@@ -173,10 +187,13 @@ export default defineConfig([
     },
     linterOptions: { reportUnusedDisableDirectives: "error" },
     settings: {
-      react: { version: "18.3" },
-      "import-x/extensions": [".js", ".jsx"],
+      react: { version: "19.3" },
+      "import-x/extensions": [".js", ".jsx", ".ts", ".tsx"],
       "import-x/resolver-next": [
-        createNodeResolver({ alias, extensions: [".js", ".jsx", ".json"] })
+        createNodeResolver({
+          alias,
+          extensions: [".js", ".jsx", ".ts", ".tsx", ".json"]
+        })
       ]
     },
     rules: {
@@ -187,6 +204,21 @@ export default defineConfig([
       ...reactRules,
       ...accessibilityRules,
       ...importRules
+    }
+  },
+  // TypeScript files: the TypeScript parser, and its recommended rules, which
+  // also turn off core rules that the type checker covers.
+  ...tseslint.configs.recommended.map(config => ({
+    ...config,
+    files: ["**/*.{ts,tsx}"]
+  })),
+  {
+    files: ["**/*.{ts,tsx}"],
+    rules: {
+      // The type checker resolves named imports, including type-only ones.
+      "import-x/named": "off",
+      // Props are typed, so PropTypes would only repeat them.
+      "react/prop-types": "off"
     }
   },
   {

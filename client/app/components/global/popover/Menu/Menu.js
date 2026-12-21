@@ -122,7 +122,7 @@ export default function PopoverMenu({ disclosure, actions }) {
           tabIndex={-1}
           aria-orientation="vertical"
           aria-labelledby={toggleId}
-          inert={!open ? "" : undefined}
+          inert={!open}
         >
           {actions.map(
             ({ id: actionId, label, onClick, disabled = false, ...rest }) => (

@@ -7,8 +7,8 @@ import Utility from "components/global/utility";
 import ClientOnly from "components/global/utility/ClientOnly";
 import * as Styled from "./styles";
 
-const placeholderChar = "\u005F";
-const mask = [/\d/, /\d/, "/", /\d/, /\d/, "/", /\d/, /\d/, /\d/, /\d/];
+const mask = "__/__/____";
+const replacement = { _: /\d/ };
 
 function DatePickerComponent({ parentId, inputId, value, onChange, label }) {
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -32,10 +32,9 @@ function DatePickerComponent({ parentId, inputId, value, onChange, label }) {
             id={inputId}
             value={inputValue}
             type="text"
-            guide
             mask={mask}
+            replacement={replacement}
             placeholder="mm/dd/yyyy"
-            placeholderChar={placeholderChar}
             autoComplete="off"
             onChange={onInputChange}
             onClick={() => {}}

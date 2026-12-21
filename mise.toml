@@ -5,7 +5,7 @@ includes = ["mise/tasks"]
 mise_version = "2026.12.4"
 ruby_version = "3.4.13"
 pnpm_version = "12.25.1"
-node_version = "22.24.0"
+node_version = "26.15.1"
 node_engine = '{{ vars.node_version | split(pat=".") | first }}.x'
 
 [tools.ruby]
