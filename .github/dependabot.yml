@@ -50,7 +50,8 @@ updates:
   - package-ecosystem: "github-actions"
     directories:
       - "/"
-      - "/.github/actions/setup-node"
+      - "/.github/actions/mise"
+      - "/.github/actions/setup"
       - "/.github/actions/setup-ruby"
     schedule:
       interval: "monthly"

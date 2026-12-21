@@ -27,16 +27,15 @@ jobs:
       - name: "Checkout code"
         uses: actions/checkout@v7
 
-      - run: corepack enable
-      - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup
 
       - name: "Lint client"
         working-directory: "./client"
-        run: yarn lint
+        run: pnpm lint
 
       - name: "Check for unused dependencies"
         working-directory: "./client"
-        run: yarn depcheck
+        run: pnpm depcheck
 
   client-build:
     if: github.event.pull_request.draft == false
@@ -46,12 +45,11 @@ jobs:
       - name: "Checkout code"
         uses: actions/checkout@v7
 
-      - run: corepack enable
-      - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup
 
       - name: "Build client"
         working-directory: "./client"
-        run: yarn build
+        run: pnpm build
 
   api-lint:
     if: github.event.pull_request.draft == false
@@ -88,8 +86,7 @@ jobs:
 
       - uses: ./.github/actions/setup-ruby
 
-      - run: corepack enable
-      - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup
 
       - name: "Install Pandoc"
         run: |

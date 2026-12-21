@@ -1,0 +1,21 @@
+minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  - "@castiron/*"
+
+overrides:
+  editorconfig>minimatch: "^9.0.9"
+  external-editor>tmp: "^0.2.6"
+  flat-cache>flatted: "^3.4.2"
+  shell-quote: "^1.12.0"
+  swagger-ui-react>js-yaml: "^4.3.3"
+  swagger-ui>js-yaml: "^4.3.3"
+  swagger-ui>react: "18.3.1"
+  swagger-ui>react-dom: "18.3.1"
+
+allowBuilds:
+  "@scarf/scarf": false
+  "@tree-sitter-grammars/tree-sitter-yaml": false
+  core-js: false
+  core-js-pure: false
+  tree-sitter: false
+  tree-sitter-json: false
