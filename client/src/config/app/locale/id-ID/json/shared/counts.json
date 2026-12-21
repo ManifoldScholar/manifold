@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "bulk_actions_match": "",
+    "categorized_and_uncategorized_issues": "",
+    "categorized_issues_one": "",
+    "categorized_issues_other": "",
+    "comment_one": "",
+    "comment_other": "",
+    "default_issues_one": "",
+    "default_issues_other": "",
+    "empty_volume_and_issues": "",
+    "empty_volume_one": "",
+    "empty_volume_other": "",
+    "entity_total": "",
+    "flag_one": "",
+    "flag_other": "",
+    "my_starred": "",
+    "range": "",
+    "range_sr": "",
+    "text_annotations_one": "",
+    "text_annotations_other": "",
+    "text_highlights_one": "",
+    "text_highlights_other": "",
+    "uncategorized_issues_one": "",
+    "uncategorized_issues_other": "",
+    "project_one": "",
+    "project_other": "",
+    "volume_one": "",
+    "volume_other": "",
+    "issue_one": "",
+    "issue_other": ""
+  }
+}
