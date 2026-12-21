@@ -1,0 +1,81 @@
+import { useReducer, useMemo } from "react";
+import { Outlet, redirect } from "react-router";
+import Layout from "components/reader/layout";
+import Footers from "components/global/Footers";
+import Header from "components/reader/Header";
+import { textsAPI } from "api";
+import { useBodyClass } from "hooks";
+import { ReaderContext } from "app/contexts";
+import EventTracker, { EVENTS } from "components/global/EventTracker";
+import { useAuthentication, useReaderLocationChange } from "hooks";
+import { readerReducer, initialReaderState } from "app/contexts/readerReducer";
+import loadEntity from "lib/react-router/loaders/loadEntity";
+import { ErrorBoundary } from "./ErrorBoundary";
+import ReaderOverlay from "components/reader/ReaderOverlay";
+
+export { ErrorBoundary };
+
+export const loader = async ({ params, context, url }) => {
+  const text = await loadEntity({
+    context,
+    fetchFn: () => textsAPI.show(params.textId),
+    url
+  });
+
+  const isBaseRoute =
+    url.pathname === `/read/${params.textId}` ||
+    url.pathname === `/read/${params.textId}/`;
+  if (isBaseRoute) {
+    throw redirect(
+      `/read/${params.textId}/section/${text.attributes.startTextSectionId}`
+    );
+  }
+
+  return text;
+};
+
+export default function ReaderRoute({ loaderData: text }) {
+  const { currentUser } = useAuthentication();
+
+  const [readerState, dispatch] = useReducer(
+    readerReducer,
+    currentUser?.attributes?.persistentUi?.reader,
+    persisted =>
+      persisted
+        ? readerReducer(initialReaderState, {
+            type: "HYDRATE",
+            payload: persisted
+          })
+        : initialReaderState
+  );
+
+  useReaderLocationChange(dispatch);
+
+  const contextValue = useMemo(() => ({ ...readerState, dispatch }), [
+    readerState
+  ]);
+
+  const { colorScheme, highContrast } = readerState.colors;
+  const bodyClass = `reader scheme-${colorScheme || "light"} ${
+    highContrast ? "high-contrast" : ""
+  }`;
+
+  useBodyClass(bodyClass);
+
+  return (
+    <ReaderContext.Provider value={contextValue}>
+      <EventTracker event={EVENTS.VIEW_RESOURCE} resource={text} />
+      <Header />
+      <ReaderOverlay />
+      <main
+        id="skip-to-main"
+        tabIndex={-1}
+        className="main-content flex-viewport"
+      >
+        <Outlet context={text} />
+      </main>
+      <Footers.ReaderFooter text={text} />
+      <Layout.PostFooter />
+    </ReaderContext.Provider>
+  );
+}

@@ -1,5 +1,8 @@
 node_modules
-dist
+build
 coverage
+tmp
+.yarn
+.env*.local
 *.log
 .eslintcache

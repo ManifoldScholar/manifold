@@ -65,31 +65,27 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
 
 COPY ./ /srv/app
 
-# Stage 4: Development build
+# Stage 4: Development server
 FROM base AS development
 
 LABEL service=manifold-client
 
-EXPOSE 3010 3011 3012
+EXPOSE 13100
 
-ENV BROWSERSLIST_IGNORE_OLD_DATA=beQuiet
-
-CMD ["pnpm", "run", "watch"]
+CMD ["pnpm", "dev"]
 
 # Stage 5: Production build
 FROM base AS build
 
-ENV BROWSERSLIST_IGNORE_OLD_DATA=beQuiet
-ENV BUILD_IN=""
-
-RUN pnpm build:prod
+RUN pnpm build
 
 # Stage 6: Install Node on its own, at a fixed path, for the production image.
 FROM node AS node-runtime
 
 RUN cp -a "$(mise where node)" /opt/node
 
-# Stage 7: Production image
+# Stage 7: Production server. The build is the same for every deployment; the
+# server reads its configuration from the environment.
 FROM debian:bookworm-slim AS production
 
 LABEL service=manifold-client
@@ -105,8 +101,9 @@ COPY --from=node-runtime /opt/node /opt/node
 
 WORKDIR /srv/app
 
-ENV BROWSERSLIST_IGNORE_OLD_DATA=beQuiet
+ENV NODE_ENV=production
 
 COPY --from=build /srv/app /srv/app
 
-CMD ["./node_modules/.bin/npm-run-all", "_build:browser-config", "_serve:ssr"]
+# Run node directly so that it receives signals from Docker.
+CMD ["node", "--enable-source-maps", "--max-old-space-size=512", "server.js"]
