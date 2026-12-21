@@ -1,0 +1,97 @@
+{
+  "editor": {
+    "forms": {
+      "iframe_insert_heading": "",
+      "iframe_update_heading": "",
+      "iframe_url_label": "",
+      "title_label": "",
+      "image_insert_heading": "",
+      "image_update_heading": "",
+      "image_url_label": "",
+      "alt_text_label": "",
+      "link_insert_heading": "",
+      "link_url_label": "",
+      "link_text_label": "",
+      "labelled_by_uid": "",
+      "described_by_uid": ""
+    },
+    "controls": {
+      "labels": {
+        "toolbar_html": "",
+        "toolbar_rte": "",
+        "show_styles": "",
+        "hide_styles": "",
+        "iframe": "",
+        "image": "",
+        "link": "",
+        "span": "",
+        "format": "",
+        "text_block_select": "",
+        "text_block_select_placeholder": "",
+        "layout_block_select": "",
+        "layout_block_select_placeholder": "",
+        "show_html": "",
+        "hide_html": "",
+        "lift": "",
+        "alignment": "",
+        "alignment_left": "",
+        "alignment_center": "",
+        "alignment_right": "",
+        "alignment_justify": ""
+      },
+      "toggles": {
+        "html_label": "",
+        "html_label_mobile": "",
+        "rte_label": "",
+        "rte_label_mobile": "",
+        "dark_mode_label": "",
+        "light_mode_label": ""
+      }
+    },
+    "elements": {
+      "placeholder": ""
+    },
+    "tooltips": {
+      "labels": {
+        "p": "",
+        "span": "",
+        "h1": "",
+        "h2": "",
+        "h3": "",
+        "h4": "",
+        "h5": "",
+        "h6": "",
+        "ol": "",
+        "ul": "",
+        "blockquote": "",
+        "link": "",
+        "pre": "",
+        "italic": "",
+        "strikethrough": "",
+        "bold": "",
+        "underline": "",
+        "code": "",
+        "undo": "",
+        "redo": "",
+        "img": "",
+        "iframe": "",
+        "container": "",
+        "textBlock": "",
+        "div": "",
+        "header": "",
+        "footer": "",
+        "section": "",
+        "article": "",
+        "figure": "",
+        "figcaption": ""
+      },
+      "descriptions": {
+        "img": "",
+        "iframe": "",
+        "span": "",
+        "container": "",
+        "textBlock": ""
+      }
+    }
+  }
+}
