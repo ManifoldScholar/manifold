@@ -22,6 +22,12 @@ FactoryBot.define do
       attachment { ::TestHelpers::RESOURCE_SAMPLES.join("sample.csv").open }
     end
 
+    trait :h5p do
+      external_url { nil }
+      kind { "interactive" }
+      sub_kind { "h5p" }
+    end
+
     trait :image do
       attachment { ::TestHelpers::RESOURCE_SAMPLES.join("sample.png").open }
     end

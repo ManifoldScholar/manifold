@@ -58,7 +58,7 @@ module ResourceAttachmentValidation
   end
 
   def validate_interactive_fields
-    errors.add(:external_url, "can't be blank") unless external_url.present?
+    errors.add(:external_url, "can't be blank") unless external_url.present? || h5p?
     errors.empty?
   end
 

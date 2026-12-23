@@ -126,6 +126,21 @@
       "import_ready": "The import is ready to begin. The list below is a preview of what will happen. Press the \"start import\" button below to begin.",
       "pending_heading": "This import is still pending.",
       "pending_body": "Click Continue in the form below to parse the import before mapping the data."
+    },
+    "h5p": {
+      "source_label": "Source",
+      "source_iframe": "A web address",
+      "source_h5p": "H5P activity",
+      "save_first": "Save this resource, and then you can create or upload its H5P activity here.",
+      "editor_title": "H5P activity editor",
+      "no_editor": "The H5P editor can't be opened right now. Reload the page to try again.",
+      "save_failed": "Nothing was saved, because the H5P activity couldn't be saved. Check the activity for missing or invalid fields, then try again.",
+      "share_public": "Anyone with this link can see the activity. Use the link to place it in a text, or the code to embed it on another site.",
+      "share_private": "The public can't see this activity until its project is published and open to everyone. You can already place the link in a text.",
+      "link": "Link",
+      "embed_code": "Embed code",
+      "copy": "Copy",
+      "copied": "Copied"
     }
   }
 }

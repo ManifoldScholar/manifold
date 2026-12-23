@@ -1,0 +1,30 @@
+{
+  "name": "manifold-h5p",
+  "private": true,
+  "type": "module",
+  "description": "Optional H5P authoring and playback service for Manifold.",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "setup": "sh scripts/fetch-h5p-assets.sh && pnpm build:client",
+    "build:client": "esbuild src/client/edit.js src/client/embed.js --bundle --minify --outdir=public",
+    "start": "node src/index.js",
+    "test": "node --test --test-concurrency=1 --test-timeout=60000 --test-force-exit test/*.test.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1194.0",
+    "@lumieducation/h5p-express": "11.0.15",
+    "@lumieducation/h5p-mongos3": "11.0.15",
+    "@lumieducation/h5p-server": "11.0.15",
+    "@lumieducation/h5p-svg-sanitizer": "11.0.15",
+    "@lumieducation/h5p-webcomponents": "11.0.15",
+    "esbuild": "0.28.2",
+    "express": "5.3.0",
+    "express-fileupload": "1.6.0",
+    "jsonwebtoken": "9.0.3",
+    "pg": "8.23.1"
+  },
+  "packageManager": "pnpm@12.25.1"
+}

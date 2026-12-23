@@ -1,15 +1,10 @@
-import { expect, logIn, test } from "./fixtures.js";
+import { expect, logIn, openProject, test } from "./fixtures.js";
 
 test("an administrator can edit a project", async ({ page }) => {
   const subtitle = `or, The Whale ${Date.now()}`;
   await logIn(page, "admin");
 
-  await page.goto("/backend/projects/all");
-  await page
-    .getByRole("main")
-    .getByRole("link", { name: /Moby-Dick/ })
-    .first()
-    .click();
+  await openProject(page, "Moby-Dick");
   await page.getByRole("link", { name: "Properties" }).click();
   await page.getByLabel("Subtitle").fill(subtitle);
   await page.getByRole("button", { name: /^Save/ }).click();
@@ -33,12 +28,7 @@ test("an administrator can title a Markdown block, which readers don't see", asy
   const title = `Week 1: schedule ${stamp}`;
   const body = `Read chapters 1 to 3 (${stamp})`;
   await logIn(page, "admin");
-  await page.goto("/backend/projects/all");
-  await page
-    .getByRole("main")
-    .getByRole("link", { name: /Moby-Dick/ })
-    .first()
-    .click();
+  await openProject(page, "Moby-Dick");
   await page.getByRole("link", { name: "Layout" }).click();
   await page
     .getByRole("button", { name: 'Add content block "Markdown"' })

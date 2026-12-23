@@ -44,6 +44,7 @@ module ResourceAttributeResets
 
   def reset_non_interactive_attributes
     attributes = %w(external_id external_type)
+    attributes << "external_url" if h5p?
     attachments = %w(attachment variant_format_one variant_format_two
                      high_res)
     reset_attributes(attributes, attachments)

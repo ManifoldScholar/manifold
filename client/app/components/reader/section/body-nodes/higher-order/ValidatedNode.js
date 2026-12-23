@@ -32,8 +32,6 @@ export default RenderComponent => {
       }
     }
 
-    // The ref is set on the node's own element, except for embeds that render
-    // a component of their own (H5P). Those aren't scrolled to.
     scrollToEl() {
       if (this.el instanceof Element) {
         smoothScroll(this.el, 100);

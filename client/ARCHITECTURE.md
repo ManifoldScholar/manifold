@@ -286,6 +286,8 @@ export default function FeaturesList() {
 
 `submit(intent, payload)` returns a promise. It resolves with the action's result once React Router has reloaded the page's loaders, so the UI already shows the change. If the API returns errors, it rejects with an `ActionError` carrying `error.status` and `error.body.errors`. After the write, the loaders reload and the list updates without a manual `refresh()`.
 
+A field that saves something of its own, such as an H5P activity in its service's iframe, does it with [`useBeforeSubmit`](./app/hooks/useBeforeSubmit.js). The form waits for it before submitting, and isn't sent if it fails.
+
 **3. An on-demand load: resource route + `useResourceLoader`.** Some data isn't part of any page: a search modal, a slideshow's next page, the annotations in a reader drawer. A file under `routes/data/` serves it as a resource route, which has a loader and no component:
 
 ```js

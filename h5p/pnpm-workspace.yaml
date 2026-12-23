@@ -1,0 +1,7 @@
+minimumReleaseAge: 4320
+
+overrides:
+  underscore: "^1.13.8"
+
+allowBuilds:
+  esbuild: false

@@ -23,7 +23,7 @@ class Resource < ApplicationRecord
   TYPEAHEAD_ATTRIBUTES = [:title].freeze
   ALLOWED_KINDS = %w(image video audio link pdf document file spreadsheet presentation
                      interactive).freeze
-  ALLOWED_SUB_KINDS = %w(external_video).freeze
+  ALLOWED_SUB_KINDS = %w(external_video h5p).freeze
   IFRAME_ALLOWS_ATTRIBUTES = %w(camera fullscreen).freeze
 
   has_paper_trail meta: {
@@ -83,6 +83,7 @@ class Resource < ApplicationRecord
   validate :validate_kind_fields
   validate :validate_interactive_dimensions
   validate :validate_iframe_allows
+  validate :validate_h5p_enabled, if: :sub_kind_changed?
 
   scope :by_project, lambda { |project|
     return all unless project.present?
@@ -119,6 +120,7 @@ class Resource < ApplicationRecord
   before_update :reset_stale_fields
   after_commit :queue_fetch_thumbnail, on: [:create, :update]
   after_commit :trigger_event_creation, on: [:create]
+  after_commit :delete_h5p_activity, on: [:destroy]
 
   multisearch_parent_name :project
 
@@ -241,6 +243,14 @@ class Resource < ApplicationRecord
     kind == "video" && sub_kind == "external_video"
   end
 
+  # Whether this resource is an activity in the H5P service, which stores it under
+  # this resource's id.
+  #
+  # @see H5pService
+  def h5p?
+    kind == "interactive" && sub_kind == "h5p"
+  end
+
   def youtube?
     external_video? && external_type == "youtube"
   end
@@ -291,6 +301,16 @@ class Resource < ApplicationRecord
     else
       merge_errors! outcome.errors
     end
+  end
+
+  def validate_h5p_enabled
+    errors.add(:sub_kind, "needs the H5P service, which isn't set up") if h5p? && !H5pService.enabled?
+  end
+
+  # Whatever kind it is now, since a resource keeps its activity when it changes
+  # to another kind, in case it's changed back.
+  def delete_h5p_activity
+    DeleteH5pActivityJob.perform_later(id) if H5pService.enabled?
   end
 
   def trigger_event_creation

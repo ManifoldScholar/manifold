@@ -22,18 +22,18 @@ const IframeButton = ({ icon, size, ...rest }, ref) => {
   const { t } = useTranslation();
 
   const addIframe = close => {
-    const url = urlRef?.current?.inputElement?.value;
+    const url = urlRef.current?.value;
     if (!url) return;
-    const title = titleRef?.current?.inputElement?.value;
+    const title = titleRef.current?.value;
     if (!url) return;
     close();
     return insertIframe(editor, url, title);
   };
 
   const updateIframe = attrs => close => {
-    const url = urlRef?.current?.inputElement?.value ?? attrs.src;
+    const url = urlRef.current?.value ?? attrs.src;
     if (!url) return;
-    const title = titleRef?.current?.inputElement?.value;
+    const title = titleRef.current?.value;
     const type = /api\/proxy\//.test(url) ? "video" : "iframe";
     close();
     Transforms.setNodes(editor, {

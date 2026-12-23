@@ -185,11 +185,14 @@ Rails.application.routes.draw do
         end
       end
 
+      resources :h5p_activities, only: [:show]
+
       resources :resources, only: [:show, :update, :destroy] do
         scope module: :resources do
           namespace :relationships do
             resources :comments, controller: "/api/v1/comments"
             resources :text_tracks
+            resource :h5p_editor, only: [:show], controller: "h5p_editor"
             resources :annotations, only: [:index]
           end
         end

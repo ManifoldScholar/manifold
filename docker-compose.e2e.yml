@@ -10,6 +10,14 @@ services:
       CLIENT_URL: http://localhost:23100
       DOMAIN: localhost
       MANIFOLD_SETTINGS_STORAGE_PRIMARY: file
+      H5P_URL: http://localhost:23130
+      H5P_SERVER_URL: http://h5p:13130
+      H5P_TOKEN_SECRET: this-is-a-fake-h5p-secret-do-not-use-in-production
+  h5p:
+    profiles: !reset []
+    ports: !override ["127.0.0.1:23130:13130"]
+    environment:
+      H5P_MANIFOLD_ORIGIN: http://localhost:23100
   client:
     build:
       target: production

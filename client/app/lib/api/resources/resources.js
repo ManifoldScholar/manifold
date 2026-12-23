@@ -35,6 +35,14 @@ export default {
     };
   },
 
+  h5pEditor(id) {
+    return {
+      endpoint: `/api/v1/resources/${id}/relationships/h5p_editor`,
+      method: "GET",
+      options: {}
+    };
+  },
+
   forSection(sectionId, textId, filterIgnored = {}) {
     return {
       endpoint: `/api/v1/texts/${textId}/relationships/text_sections/${sectionId}/resources`,

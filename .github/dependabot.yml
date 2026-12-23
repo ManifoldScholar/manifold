@@ -25,6 +25,26 @@ updates:
           - "minor"
           - "patch"
 
+  # Lumi's packages are pinned, because the service replaces parts of them: see
+  # h5p/README.md before upgrading them.
+  - package-ecosystem: "npm"
+    directory: "/h5p"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    groups:
+      lumi:
+        patterns:
+          - "@lumieducation/*"
+      # Group everything else that isn't a major bump in one PR.
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
   - package-ecosystem: "bundler"
     directory: "/api"
     schedule:

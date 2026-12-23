@@ -20,7 +20,7 @@ compose() {
 finish() {
   status=$?
   if [ "$status" -ne 0 ]; then
-    compose logs --tail 50 web client || true
+    compose logs --tail 50 web client h5p || true
   fi
   if [ -z "${KEEP_STACK:-}" ]; then
     compose down --volumes --remove-orphans
@@ -29,7 +29,7 @@ finish() {
 }
 trap finish EXIT
 
-compose up --build --detach --wait --wait-timeout 600 web client
+compose up --build --detach --wait --wait-timeout 600 web client h5p
 compose exec --no-TTY web bin/rails runner - < client/e2e/seed.rb
 
 pnpm --dir client test:e2e "$@"
