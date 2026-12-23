@@ -1,4 +1,4 @@
-import { expect, logIn, test } from "./fixtures.js";
+import { expect, logIn, openEditor, test } from "./fixtures.js";
 
 test("an administrator can edit a project", async ({ page }) => {
   const subtitle = `or, The Whale ${Date.now()}`;
@@ -23,6 +23,43 @@ test("a reader can't reach the admin area", async ({ page }) => {
   await logIn(page, "reader");
   const response = await page.goto("/backend/projects/all");
   expect(response.status()).toBe(403);
+});
+
+test("an administrator can restore a section's text after deleting it", async ({
+  page
+}) => {
+  await logIn(page, "admin");
+  await openEditor(page, "Loomings");
+  const text = page.locator("#content-editable");
+  const save = page.getByRole("button", { name: "Save", exact: true });
+  const saved = () =>
+    page.waitForResponse(
+      response => response.request().method() === "POST" && response.ok()
+    );
+
+  await expect(text).toContainText("Call me Ishmael.");
+  await text.click();
+  await page.keyboard.press("ControlOrMeta+A");
+  await page.keyboard.press("Backspace");
+  await page.keyboard.type("Oops");
+  await expect(text).not.toContainText("Ishmael");
+  // The editor hands its text to the form at most every half second
+  await page.waitForTimeout(600);
+  await Promise.all([saved(), save.click()]);
+
+  await page.getByRole("button", { name: "Version History" }).click();
+  const dialog = page.getByRole("dialog", { name: "Version History" });
+  const versions = dialog.getByRole("listitem");
+  await expect(versions.first()).toContainText("Current text");
+  await versions
+    .filter({ hasText: "10 words" })
+    .first()
+    .getByRole("button", { name: "Restore" })
+    .click();
+
+  await expect(dialog).toBeHidden();
+  await expect(text).toContainText("Call me Ishmael.");
+  await expect(text).not.toContainText("Oops");
 });
 
 test("an administrator can title a Markdown block, which readers don't see", async ({

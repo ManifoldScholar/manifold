@@ -108,6 +108,34 @@
       "hide_instructions": "Exclude this section from the reader section order. Note: a section with this setting activated will still be available via direct link.",
       "hide_start_instructions": "This section is currently the text's starting section and cannot be hidden."
     },
+    "autosave": {
+      "status": {
+        "unsaved": "Unsaved changes",
+        "saving": "Saving…",
+        "saved": "Saved as a draft. Readers see it once you select Save.",
+        "device": "Can't reach Manifold. Your changes are kept in this browser and will be sent when it's back.",
+        "failed": "Your changes aren't saved. Keep this page open until you're back online, or copy your text elsewhere."
+      },
+      "save_offline": "You're offline, so this can't be saved yet.",
+      "recovered": "This is your unsaved text from",
+      "recovered_outdated": "This section has been saved since you wrote this unsaved text. If you save, yours will replace it. Yours is from",
+      "discard": "Discard it"
+    },
+    "versions": {
+      "open": "Version History",
+      "heading": "Version History",
+      "instructions": "Restoring a version replaces this section's text for readers right away. The text it replaces stays in this list.",
+      "empty": "No versions yet. Manifold keeps one each time this section's text is saved.",
+      "load_error": "The versions could not be loaded.",
+      "saved": "Saved",
+      "saved_by": "Saved by {{name}}",
+      "unsaved": "Unsaved text from the editor",
+      "word_count_one": "{{count}} word",
+      "word_count_other": "{{count}} words",
+      "current": "Current text",
+      "restore": "Restore",
+      "restored": "Version restored"
+    },
     "toc": {
       "edit_header": "Edit TOC Entry",
       "add_header": "Add TOC Entry",

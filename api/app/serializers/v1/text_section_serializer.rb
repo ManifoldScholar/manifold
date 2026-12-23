@@ -23,6 +23,13 @@ module V1
         )
       )
       typed_attribute :body, Types::String.optional
+      typed_attribute :body_hash, Types::String.meta(
+        description: "Changes when the body does",
+        read_only: true
+      ) do |object|
+        # Too large for a JavaScript number
+        object.body_hash.to_s
+      end
       typed_attribute :citations, Types::Serializer::Citations
       metadata(metadata: true, properties: true, formatted: true)
       typed_attribute :social_description, Types::String.meta(read_only: true).optional

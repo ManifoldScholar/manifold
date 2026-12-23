@@ -218,6 +218,10 @@ Rails.application.routes.draw do
         scope module: :text_sections do
           namespace :relationships do
             resources :annotations, only: [:create, :update]
+            resources :versions, only: [:index] do
+              post :restore, on: :member
+            end
+            resource :draft, only: [:show, :update, :destroy]
           end
         end
       end

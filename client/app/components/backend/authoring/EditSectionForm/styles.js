@@ -4,7 +4,7 @@ import FormContainer from "components/global/form/Container";
 export const Form = styled(FormContainer.Form)`
   --Form-row-gap: 20px;
 
-  padding-bottom: 125px;
+  padding-bottom: 190px;
 `;
 
 export const ButtonOverlay = styled.div`

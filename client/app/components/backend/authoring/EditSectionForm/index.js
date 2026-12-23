@@ -7,6 +7,8 @@ import { useTranslation } from "react-i18next";
 import { serializeToSlate } from "components/global/form/ContentEditor/serializers";
 import { formatHtml } from "components/global/form/ContentEditor/utils/helpers";
 import { has } from "lodash-es";
+import Autosave from "./Autosave";
+import useRecoveredDraft from "./useRecoveredDraft";
 import * as Styled from "./styles";
 
 const defaultValue = [
@@ -35,19 +37,25 @@ const getInitialHtmlValue = value => {
 
 export default function EditSectionForm({
   section,
+  draft,
+  userId,
   textId,
   fetcher,
-  stylesheets
+  stylesheets,
+  onReset
 }) {
   const { t } = useTranslation();
   const intentRef = useRef(null);
 
-  const initialSlateValue = useMemo(() => {
-    return getInitialSlateValue(section?.attributes.body);
-  }, [section?.attributes.body]);
+  const recovered = useRecoveredDraft({ section, draft, userId });
+  const initialBody = recovered?.body ?? section.attributes.body;
+  const initialSlateValue = useMemo(
+    () => getInitialSlateValue(initialBody),
+    [initialBody]
+  );
   const initialHtmlValue = useMemo(
-    () => getInitialHtmlValue(section?.attributes.body),
-    [section?.attributes.body]
+    () => getInitialHtmlValue(initialBody),
+    [initialBody]
   );
 
   const formatData = (data, model) => {
@@ -97,7 +105,16 @@ export default function EditSectionForm({
     }
   }, [initialSlateValue, t]);
 
+  // Submitting without a connection would replace the editor with an error page
+  const [triedOffline, setTriedOffline] = useState(false);
+  const stopIfOffline = e => {
+    setTriedOffline(!navigator.onLine);
+    if (!navigator.onLine) e.preventDefault();
+    return !navigator.onLine;
+  };
+
   const handleSaveAndCloseClick = e => {
+    if (stopIfOffline(e)) return;
     if (hasErrors) {
       e.preventDefault();
       return setWarnErrors("save");
@@ -107,7 +124,7 @@ export default function EditSectionForm({
 
   const saveRef = useRef();
 
-  return section ? (
+  return (
     <Styled.Form
       model={section}
       name={"be-text-section-update"}
@@ -135,19 +152,31 @@ export default function EditSectionForm({
           showSaveAndClose
           cancelUrl={`/backend/projects/text/${textId}/sections`}
           submitLabel="actions.save"
+          onSaveClick={stopIfOffline}
           onSaveAndCloseClick={handleSaveAndCloseClick}
           saveRef={saveRef}
-        />
+        >
+          <Autosave
+            section={section}
+            userId={userId}
+            recovered={recovered}
+            onReset={onReset}
+            triedOffline={triedOffline}
+          />
+        </Form.DrawerButtons>
       </Styled.ButtonOverlay>
     </Styled.Form>
-  ) : null;
+  );
 }
 
 EditSectionForm.displayName = "Text.Sections.EditForm";
 
 EditSectionForm.propTypes = {
   textId: PropTypes.string.isRequired,
-  section: PropTypes.object,
+  section: PropTypes.object.isRequired,
+  draft: PropTypes.object,
+  userId: PropTypes.string.isRequired,
   fetcher: PropTypes.object.isRequired,
-  stylesheets: PropTypes.array
+  stylesheets: PropTypes.array,
+  onReset: PropTypes.func.isRequired
 };

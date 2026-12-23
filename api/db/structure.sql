@@ -3254,6 +3254,21 @@ CREATE VIEW public.text_section_aggregations AS
 
 
 --
+-- Name: text_section_drafts; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.text_section_drafts (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    text_section_id uuid NOT NULL,
+    creator_id uuid NOT NULL,
+    body text NOT NULL,
+    base_body_hash character varying,
+    created_at timestamp(6) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp(6) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+
+--
 -- Name: text_section_node_links; Type: VIEW; Schema: public; Owner: -
 --
 
@@ -3300,6 +3315,22 @@ CREATE SEQUENCE public.text_section_stylesheets_id_seq
 --
 
 ALTER SEQUENCE public.text_section_stylesheets_id_seq OWNED BY public.text_section_stylesheets.id;
+
+
+--
+-- Name: text_section_versions; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.text_section_versions (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    text_section_id uuid NOT NULL,
+    creator_id uuid,
+    kind character varying DEFAULT 'saved'::character varying NOT NULL,
+    body text NOT NULL,
+    word_count integer DEFAULT 0 NOT NULL,
+    created_at timestamp(6) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    updated_at timestamp(6) without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
 
 
 --
@@ -4534,6 +4565,14 @@ ALTER TABLE ONLY public.text_exports
 
 
 --
+-- Name: text_section_drafts text_section_drafts_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.text_section_drafts
+    ADD CONSTRAINT text_section_drafts_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: text_section_nodes text_section_nodes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -4547,6 +4586,14 @@ ALTER TABLE ONLY public.text_section_nodes
 
 ALTER TABLE ONLY public.text_section_stylesheets
     ADD CONSTRAINT text_section_stylesheets_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: text_section_versions text_section_versions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.text_section_versions
+    ADD CONSTRAINT text_section_versions_pkey PRIMARY KEY (id);
 
 
 --
@@ -6749,6 +6796,20 @@ CREATE UNIQUE INDEX index_text_exports_uniqueness ON public.text_exports USING b
 
 
 --
+-- Name: index_text_section_drafts_on_creator_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_text_section_drafts_on_creator_id ON public.text_section_drafts USING btree (creator_id);
+
+
+--
+-- Name: index_text_section_drafts_on_text_section_id_and_creator_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_text_section_drafts_on_text_section_id_and_creator_id ON public.text_section_drafts USING btree (text_section_id, creator_id);
+
+
+--
 -- Name: index_text_section_nodes_actual_ancestors; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -6830,6 +6891,20 @@ CREATE INDEX index_text_section_stylesheets_on_stylesheet_id ON public.text_sect
 --
 
 CREATE INDEX index_text_section_stylesheets_on_text_section_id ON public.text_section_stylesheets USING btree (text_section_id);
+
+
+--
+-- Name: index_text_section_versions_newest; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_text_section_versions_newest ON public.text_section_versions USING btree (text_section_id, kind, created_at);
+
+
+--
+-- Name: index_text_section_versions_on_creator_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_text_section_versions_on_creator_id ON public.text_section_versions USING btree (creator_id);
 
 
 --
@@ -7469,6 +7544,14 @@ ALTER TABLE ONLY public.reading_group_composite_entries
 
 
 --
+-- Name: text_section_drafts fk_rails_0ffee4b343; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.text_section_drafts
+    ADD CONSTRAINT fk_rails_0ffee4b343 FOREIGN KEY (creator_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
 -- Name: pg_search_documents fk_rails_114aa6d248; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -7741,6 +7824,14 @@ ALTER TABLE ONLY public.ingestion_messages
 
 
 --
+-- Name: text_section_drafts fk_rails_5982d84168; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.text_section_drafts
+    ADD CONSTRAINT fk_rails_5982d84168 FOREIGN KEY (text_section_id) REFERENCES public.text_sections(id) ON DELETE CASCADE;
+
+
+--
 -- Name: reading_group_resources fk_rails_5b9a9060bb; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -7778,6 +7869,14 @@ ALTER TABLE ONLY public.import_selection_matches
 
 ALTER TABLE ONLY public.manifold_oai_set_links
     ADD CONSTRAINT fk_rails_61f6bce33f FOREIGN KEY (manifold_oai_record_id) REFERENCES public.manifold_oai_records(id) ON DELETE CASCADE;
+
+
+--
+-- Name: text_section_versions fk_rails_6468c6fcdb; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.text_section_versions
+    ADD CONSTRAINT fk_rails_6468c6fcdb FOREIGN KEY (creator_id) REFERENCES public.users(id) ON DELETE SET NULL;
 
 
 --
@@ -7874,6 +7973,14 @@ ALTER TABLE ONLY public.entitlement_grants
 
 ALTER TABLE ONLY public.project_exportations
     ADD CONSTRAINT fk_rails_8bd0a6e3f6 FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE SET NULL;
+
+
+--
+-- Name: text_section_versions fk_rails_8bee196ace; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.text_section_versions
+    ADD CONSTRAINT fk_rails_8bee196ace FOREIGN KEY (text_section_id) REFERENCES public.text_sections(id) ON DELETE CASCADE;
 
 
 --
@@ -8307,6 +8414,8 @@ ALTER TABLE ONLY public.reading_group_composite_entries
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261223180000'),
+('20261223170000'),
 ('20261123172839'),
 ('20261118204603'),
 ('20261117001157'),

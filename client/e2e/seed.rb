@@ -25,6 +25,9 @@ Content::TextsBlock.create!(project: project) unless project.content_blocks.exis
 # Let the annotation test start from an unannotated text
 project.texts.flat_map(&:annotations).each(&:destroy!)
 
+# And the editor tests without text left over from a run that failed
+TextSectionDraft.where(text_section: project.text_sections).delete_all
+
 unless project.texts.exists?
   text = Text.new(project: project, creator: admin, published: true)
   text.titles.build(value: "The Whale", kind: "main")

@@ -1,5 +1,7 @@
+import { useContext, useMemo, useState } from "react";
 import { redirect, useOutletContext, useFetcher } from "react-router";
-import { sectionsAPI, queryApi } from "api";
+import { sectionsAPI, sectionDraftsAPI, queryApi } from "api";
+import { AppContext } from "app/contexts";
 import loadEntity from "lib/react-router/loaders/loadEntity";
 import handleActionError from "lib/react-router/helpers/handleActionError";
 import EditSectionForm from "components/backend/authoring/EditSectionForm";
@@ -7,11 +9,19 @@ import EditSectionForm from "components/backend/authoring/EditSectionForm";
 export const handle = { drawer: "editor" };
 
 export const loader = async ({ params, context, url }) => {
-  return loadEntity({
-    context,
-    fetchFn: () => sectionsAPI.show(params.sectionId, params.id),
-    url
-  });
+  const [section, draft] = await Promise.all([
+    loadEntity({
+      context,
+      fetchFn: () => sectionsAPI.show(params.sectionId, params.id),
+      url
+    }),
+    // Don't let a missing draft keep anyone from the section
+    queryApi(sectionDraftsAPI.show(params.sectionId), context).then(
+      response => response?.data ?? null,
+      () => null
+    )
+  ]);
+  return { section, draft };
 };
 
 export async function action({ request, context, params }) {
@@ -32,9 +42,18 @@ export async function action({ request, context, params }) {
   }
 }
 
-export default function EditSection({ loaderData: section }) {
+export default function EditSection({ loaderData }) {
+  const { draft } = loaderData;
+  const { name, body } = loaderData.section.attributes;
+  // The form drops unsaved changes when its model is replaced, and React Router
+  // reloads the section even after a save that failed
+  const section = useMemo(() => loaderData.section, [name, body]); // eslint-disable-line react-hooks/exhaustive-deps
+  const { auth } = useContext(AppContext);
   const fetcher = useFetcher();
   const text = useOutletContext();
+
+  // Slate only reads its value once, so replacing its text needs a new editor
+  const [resets, setResets] = useState(0);
 
   const appliesToAllStylesheets = text.relationships.stylesheets
     ?.filter(s => s.attributes.appliesToAllTextSections)
@@ -51,7 +70,11 @@ export default function EditSection({ loaderData: section }) {
 
   return (
     <EditSectionForm
+      key={resets}
+      onReset={() => setResets(count => count + 1)}
       section={section}
+      draft={draft}
+      userId={auth.user.id}
       textId={text.id}
       fetcher={fetcher}
       stylesheets={stylesheets}
