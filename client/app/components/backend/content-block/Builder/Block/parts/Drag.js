@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import Utility from "components/global/utility";
 import PopoverMenu from "components/global/popover/Menu";
 import { withTranslation } from "react-i18next";
+import blockName from "../../../helpers/blockName";
 
 class ProjectContentBlockInListPartsDrag extends PureComponent {
   static displayName = "Project.Content.Block.InList.Part.Drag";
@@ -15,6 +16,8 @@ class ProjectContentBlockInListPartsDrag extends PureComponent {
     index: PropTypes.number,
     entityCount: PropTypes.number,
     entityId: PropTypes.string,
+    blockTitle: PropTypes.string,
+    adminTitle: PropTypes.string,
     t: PropTypes.func,
     announce: PropTypes.func
   };
@@ -30,7 +33,11 @@ class ProjectContentBlockInListPartsDrag extends PureComponent {
       this.popoverDisclosureRef.current.focus();
     }
 
-    const translatedTitle = this.props.t(this.props.blockTitle);
+    const translatedTitle = blockName(
+      this.props.t,
+      this.props.blockTitle,
+      this.props.adminTitle
+    );
     const from = this.props.index + 1;
     this.props.announce(
       this.props.t("actions.dnd.moved_to_position", {

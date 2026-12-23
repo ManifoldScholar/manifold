@@ -65,6 +65,44 @@ RSpec.describe "ContentBlocks API", type: :request do
     end
   end
 
+  describe "the admin title of a Markdown block" do
+    let(:content_block) { FactoryBot.create(:markdown_block, admin_title: "Course schedule") }
+    let(:project_path) { api_v1_project_path(content_block.project) }
+    let(:blocks_path) { api_v1_project_relationships_content_blocks_path(content_block.project) }
+
+    it "can be set by an admin" do
+      patch path, headers: admin_headers, params: build_json_payload(attributes: { admin_title: "Reading list" })
+      expect(api_response.dig("data", "attributes", "adminTitle")).to eq "Reading list"
+    end
+
+    it "is empty on a block saved without one" do
+      ContentBlock.where(id: content_block.id).update_all(configuration: { style: "normal", body: "Hello" })
+
+      get path, headers: admin_headers
+      expect(api_response.dig("data", "attributes")).to include("adminTitle" => nil, "body" => "Hello", "renderable" => true)
+    end
+
+    it "is sent to an admin with the project and in its list of blocks", :aggregate_failures do
+      content_block
+
+      [project_path, blocks_path].each do |url|
+        get url, headers: admin_headers
+        expect(response.body).to include "Course schedule"
+      end
+    end
+
+    it "is never sent to readers", :aggregate_failures do
+      [{}, reader_headers].each do |headers|
+        [path, project_path, blocks_path].each do |url|
+          get url, headers: headers
+          expect(response).to have_http_status(:ok)
+          expect(response.body).to include content_block.id
+          expect(response.body).not_to match(/Course schedule|adminTitle/)
+        end
+      end
+    end
+  end
+
   describe "destroys a content block" do
     context "when the user is an admin" do
       it "has a 204 status code" do

@@ -17,6 +17,14 @@ class ProjectContentTypeFormMarkdown extends PureComponent {
   render() {
     return (
       <>
+        <Form.TextInput
+          label={this.props.t("content_blocks.markdown.admin_title")}
+          instructions={this.props.t(
+            "content_blocks.markdown.admin_title_instructions"
+          )}
+          name="attributes[adminTitle]"
+          wide
+        />
         <Form.TextArea
           focusOnMount
           label={this.props.t("content_blocks.markdown.body")}

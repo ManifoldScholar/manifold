@@ -45,6 +45,10 @@ class ProjectContentBlockIdentity extends PureComponent {
     }
   }
 
+  get adminTitle() {
+    return this.props.entity?.attributes.adminTitle;
+  }
+
   get visible() {
     if (!this.props.entity) return;
     return this.props.entity.attributes.visible;
@@ -70,6 +74,11 @@ class ProjectContentBlockIdentity extends PureComponent {
         />
         <span className={titleClasses}>
           {translatedTitle}
+          {this.adminTitle && (
+            <span className="backend-content-block__admin-title">
+              {this.adminTitle}
+            </span>
+          )}
           {this.showVisibility && !this.visible && (
             <span className="backend-content-block__label">
               {this.props.t("common.hidden")}

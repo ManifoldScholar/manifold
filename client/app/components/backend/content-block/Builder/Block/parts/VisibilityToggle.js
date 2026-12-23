@@ -2,6 +2,7 @@ import { PureComponent } from "react";
 import PropTypes from "prop-types";
 import Utility from "components/global/utility";
 import { withTranslation } from "react-i18next";
+import blockName from "../../../helpers/blockName";
 
 class ProjectContentBlockVisibilityToggle extends PureComponent {
   static displayName = "Project.Content.Block.Parts.VisibilityToggle";
@@ -24,7 +25,11 @@ class ProjectContentBlockVisibilityToggle extends PureComponent {
 
   render() {
     const baseClass = "backend-content-block";
-    const translatedTitle = this.props.t(this.props.blockTitle);
+    const translatedTitle = blockName(
+      this.props.t,
+      this.props.blockTitle,
+      this.entity.attributes.adminTitle
+    );
 
     if (!this.props.visible) return null;
 
@@ -48,7 +53,9 @@ class ProjectContentBlockVisibilityToggle extends PureComponent {
     return (
       <button
         className={`${baseClass}__button`}
-        aria-label={this.props.t("layout.show_block")}
+        aria-label={this.props.t("layout.show_block", {
+          blockTitle: translatedTitle
+        })}
         onClick={this.props.entityCallbacks.showBlock}
       >
         <Utility.IconComposer

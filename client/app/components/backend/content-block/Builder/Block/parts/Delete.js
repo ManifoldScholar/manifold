@@ -2,6 +2,7 @@ import { PureComponent } from "react";
 import PropTypes from "prop-types";
 import Utility from "components/global/utility";
 import { withTranslation } from "react-i18next";
+import blockName from "../../../helpers/blockName";
 
 class ProjectContentBlockInListPartsDelete extends PureComponent {
   static displayName = "Project.Content.Block.InList.Parts.Delete";
@@ -10,12 +11,17 @@ class ProjectContentBlockInListPartsDelete extends PureComponent {
     baseClass: PropTypes.string.isRequired,
     clickHandler: PropTypes.func.isRequired,
     blockTitle: PropTypes.string,
+    adminTitle: PropTypes.string,
     t: PropTypes.func
   };
 
   render() {
     const className = `${this.props.baseClass}__icon ${this.props.baseClass}__icon--light`;
-    const translatedTitle = this.props.t(this.props.blockTitle);
+    const translatedTitle = blockName(
+      this.props.t,
+      this.props.blockTitle,
+      this.props.adminTitle
+    );
 
     return (
       <button

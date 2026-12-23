@@ -1,4 +1,8 @@
-window.ace.define(
+// Imported, not read from window: the production bundle runs this file before
+// Ace has set its global.
+import ace from "ace-builds";
+
+ace.define(
   "ace/theme/idle_fingers",
   ["require", "exports", "module", "ace/lib/dom"],
   (acequire, exports) => {

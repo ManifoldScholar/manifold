@@ -96,6 +96,8 @@
       "select_resources_info": "Select up to 10 resources to display. If none are selected, featured resources will be shown first, followed by the most recently added resources."
     },
     "markdown": {
+      "admin_title": "Admin title",
+      "admin_title_instructions": "Optional, up to 100 characters. Helps you find this block in the list. Readers never see it.",
       "body": "Body",
       "style": "Style"
     },

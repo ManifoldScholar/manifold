@@ -7,7 +7,8 @@ module Content
     include ::HasFormattedAttributes
 
     has_configured_attributes style: [:string, { default: "normal" }],
-                              body: :string
+                              body: :string,
+                              admin_title: :string
 
     has_formatted_attribute :body, renderer_options: {
       filter_html: false,
@@ -18,5 +19,9 @@ module Content
     }
 
     validates :style, presence: true, inclusion: { in: %w(shaded normal) }
+
+    # Tells blocks apart in the backend. It isn't named `title` because the
+    # client shows readers the title of any block that has one.
+    validates :admin_title, length: { maximum: 100 }
   end
 end
