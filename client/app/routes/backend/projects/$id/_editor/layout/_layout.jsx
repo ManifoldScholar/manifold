@@ -42,7 +42,7 @@ export default function ProjectLayoutContainer({ loaderData }) {
         model={project}
       />
       <ContentBlock.Builder project={project} contentBlocks={contentBlocks}>
-        {(pendingBlock, clearPendingBlock) => (
+        {(clearPendingBlock, pendingBlock) => (
           <OutletWithDrawers
             drawerProps={{
               closeUrl,

@@ -22,6 +22,14 @@ module V1
     typed_attribute :hideable, Types::Bool.meta(read_only: true), &:hideable?
     typed_attribute :renderable, Types::Bool.meta(read_only: true), &:renderable?
 
+    # Here rather than on the Markdown serializer because this one renders a
+    # project's list of blocks. Private: never sent to readers.
+    typed_attribute :admin_title, Types::String.optional.meta(
+      description: "Names a Markdown block in the backend. Present only for users who can update the block."
+    ), private: true do |object|
+      object.try(:admin_title)
+    end
+
     typed_belongs_to :project
 
     def self.include_abilities?(_object, _params)

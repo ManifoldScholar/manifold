@@ -22,7 +22,16 @@ RSpec.describe Content::MarkdownBlock do
   end
 
   it "has the correct available attributes" do
-    expect(markdown_block.available_attributes).to contain_exactly(:style, :body)
+    expect(markdown_block.available_attributes).to contain_exactly(:style, :body, :admin_title)
+  end
+
+  it "does not need an admin title" do
+    expect(FactoryBot.build(:markdown_block, admin_title: nil)).to be_valid
+  end
+
+  it "limits the admin title to 100 characters" do
+    expect(FactoryBot.build(:markdown_block, admin_title: "a" * 100)).to be_valid
+    expect(FactoryBot.build(:markdown_block, admin_title: "a" * 101)).not_to be_valid
   end
 
   describe "#renderable?" do

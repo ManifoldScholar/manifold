@@ -127,6 +127,12 @@ export default `
       }
     }
 
+    &__admin-title {
+      margin-inline-start: 10px;
+      color: var(--color-base-neutral45);
+      overflow-wrap: anywhere;
+    }
+
     &__label {
       ${blockLabelRound}
       position: relative;

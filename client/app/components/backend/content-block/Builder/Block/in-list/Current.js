@@ -65,6 +65,7 @@ export default class ProjectContentBlockInListCurrent extends PureComponent {
                   baseClass={baseClass}
                   clickHandler={this.props.entityCallbacks.deleteBlock}
                   blockTitle={block.title}
+                  adminTitle={this.entity.attributes.adminTitle}
                 />
               </Authorize>
               <Authorize entity={this.entity} ability="update">
@@ -79,6 +80,7 @@ export default class ProjectContentBlockInListCurrent extends PureComponent {
                   baseClass={baseClass}
                   clickHandler={this.props.entityCallbacks.editBlock}
                   blockTitle={block.title}
+                  adminTitle={this.entity.attributes.adminTitle}
                 />
                 <Drag
                   visible={this.orderable}
@@ -86,6 +88,7 @@ export default class ProjectContentBlockInListCurrent extends PureComponent {
                   dragHandleRef={this.props.dragHandleRef}
                   entityCallbacks={this.props.entityCallbacks}
                   blockTitle={block.title}
+                  adminTitle={this.entity.attributes.adminTitle}
                   entityId={this.entity.id}
                   index={this.props.index}
                   entityCount={this.props.entityCount}
