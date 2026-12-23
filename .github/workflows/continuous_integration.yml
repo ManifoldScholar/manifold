@@ -94,6 +94,50 @@ jobs:
         working-directory: "./client"
         run: pnpm build
 
+  h5p-tests:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:13.12-alpine
+        ports: ["5432:5432"]
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: h5p_test
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+
+    steps:
+      - name: "Checkout code"
+        uses: actions/checkout@v7
+
+      - name: "Install tools via mise"
+        uses: ./.github/actions/mise
+        with:
+          install_args: "node pnpm"
+
+      - name: "Install node packages"
+        working-directory: "./h5p"
+        run: pnpm install --frozen-lockfile
+
+      - name: "Download H5P and build the frames' scripts"
+        working-directory: "./h5p"
+        run: pnpm run setup
+
+      - name: "Start S3"
+        run: docker compose up --detach --wait seaweedfs
+
+      - name: "Run H5P service tests"
+        working-directory: "./h5p"
+        env:
+          TEST_DATABASE_URL: "postgres://postgres:postgres@localhost:5432/h5p_test"
+          S3_ENDPOINT: "http://localhost:13115"
+          S3_ACCESS_KEY_ID: manifold
+          S3_SECRET_ACCESS_KEY: manifold-dev-secret
+        run: pnpm test
+
   api-lint:
     if: github.event.pull_request.draft == false
 

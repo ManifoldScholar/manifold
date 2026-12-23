@@ -18,6 +18,17 @@ m.api_url ||= ENV["CLIENT_BROWSER_API_URL"] || m.url
 m.mammoth_path ||= ENV["MAMMOTH_PATH"] || Rails.root.join("..", "client/node_modules/mammoth/bin/mammoth")
 m.private_key ||= ENV["PRIVATE_KEY"] || OpenSSL::PKey::RSA.new(2048)
 
+# The optional H5P service. See h5p/README.md.
+m.h5p = {
+  # Its address for browsers. It must not share an origin with Manifold.
+  url: ENV["H5P_URL"].presence,
+  # Its address for the API, if that's different.
+  server_url: ENV["H5P_SERVER_URL"].presence,
+  # Shared with the service. Never use SECRET_KEY_BASE: whoever has that can sign
+  # in as anyone.
+  token_secret: ENV["H5P_TOKEN_SECRET"].presence
+}
+
 m.url_options = {
   protocol: m.protocol,
   host: m.domain

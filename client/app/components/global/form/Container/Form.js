@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import Developer from "components/global/developer";
@@ -131,33 +131,66 @@ export default function FormContainer({
     [dirty, source]
   );
 
+  // Work that fields do before the form is sent: see useBeforeSubmit
+  const tasks = useRef(new Set());
+  const runningTasks = useRef(false);
+  const [taskUnsaved, setTaskUnsaved] = useState(false);
+  const registerTask = useCallback(task => {
+    tasks.current.add(task);
+    return () => tasks.current.delete(task);
+  }, []);
+
+  const send = useCallback(() => {
+    const data = formatData
+      ? formatData(dirty, source)
+      : {
+          attributes: { ...source.attributes, ...dirty.attributes },
+          relationships: adjustRelationships(dirty.relationships)
+        };
+
+    const json = JSON.stringify(data);
+
+    if (fetcher) {
+      fetcher.submit(json, {
+        method: "post",
+        encType: "application/json",
+        ...(action ? { action } : {})
+      });
+    } else if (submit) {
+      submit(json, {
+        method: "post",
+        encType: "application/json"
+      });
+    }
+  }, [dirty, source, formatData, fetcher, submit, action]);
+
+  // The values can change while tasks run, so send the latest
+  const latestSend = useRef(send);
+  useEffect(() => {
+    latestSend.current = send;
+  }, [send]);
+
   const handleSubmit = useCallback(
-    event => {
+    async event => {
       if (event) event.preventDefault();
-
-      const data = formatData
-        ? formatData(dirty, source)
-        : {
-            attributes: { ...source.attributes, ...dirty.attributes },
-            relationships: adjustRelationships(dirty.relationships)
-          };
-
-      const json = JSON.stringify(data);
-
-      if (fetcher) {
-        fetcher.submit(json, {
-          method: "post",
-          encType: "application/json",
-          ...(action ? { action } : {})
-        });
-      } else if (submit) {
-        submit(json, {
-          method: "post",
-          encType: "application/json"
-        });
+      if (tasks.current.size === 0) {
+        send();
+        return;
       }
+
+      if (runningTasks.current) return;
+      runningTasks.current = true;
+      try {
+        await Promise.all([...tasks.current].map(task => task()));
+      } catch {
+        // The field that failed says so
+        return;
+      } finally {
+        runningTasks.current = false;
+      }
+      latestSend.current();
     },
-    [dirty, source, formatData, fetcher, submit, action]
+    [send]
   );
 
   // Errors from fetcher.data or passed prop (from actionData)
@@ -171,6 +204,8 @@ export default function FormContainer({
       sourceModel: source,
       getModelValue,
       triggerSubmit: handleSubmit,
+      registerTask,
+      setTaskUnsaved,
       isSubmitting: fetcher?.state === "submitting",
       styleType: className.includes("form-secondary") ? "secondary" : "primary",
       ...(groupErrors ? {} : { errors })
@@ -181,6 +216,7 @@ export default function FormContainer({
       source,
       getModelValue,
       handleSubmit,
+      registerTask,
       className,
       groupErrors,
       errors,
@@ -188,7 +224,8 @@ export default function FormContainer({
     ]
   );
 
-  const isBlocking = !doNotWarn && !fetcher?.data?.success && changed;
+  const isBlocking =
+    !doNotWarn && ((!fetcher?.data?.success && changed) || taskUnsaved);
 
   const errorsToRender = errors?.length
     ? groupErrors

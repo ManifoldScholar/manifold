@@ -119,6 +119,31 @@ services:
       - rails-log:/srv/app/log
       - rails-tmp:/srv/app/tmp
       - uploads:/srv/app/public/system
+  # Optional: docker compose --profile h5p up
+  h5p:
+    profiles: ["h5p"]
+    build:
+      context: h5p
+      additional_contexts:
+        root: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+      seaweedfs:
+        condition: service_healthy
+    env_file:
+      - ./docker/h5p/h5p.env
+    ports:
+      - "13130:13130"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:13130/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 10s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
   worker:
     build:
       context: api

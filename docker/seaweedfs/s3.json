@@ -9,7 +9,7 @@
     },
     {
       "name": "anonymous",
-      "actions": ["Read"]
+      "actions": ["Read:manifold-storage"]
     }
   ]
 }

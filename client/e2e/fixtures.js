@@ -21,4 +21,21 @@ export async function logIn(page, name) {
     .toContain("authToken");
 }
 
+/**
+ * Waits for an admin page that opens on its analytics. They add their dates to
+ * the address after loading, which cancels a click on a link made before that.
+ */
+export const waitForAnalytics = page => page.waitForURL(/\/analytics\?start=/);
+
+/** Opens a project's admin page. */
+export async function openProject(page, title) {
+  await page.goto("/backend/projects/all");
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: new RegExp(title) })
+    .first()
+    .click();
+  await waitForAnalytics(page);
+}
+
 export { expect };

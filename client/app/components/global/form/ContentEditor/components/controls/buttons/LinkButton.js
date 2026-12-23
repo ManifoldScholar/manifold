@@ -23,8 +23,8 @@ const LinkButton = ({ icon, size, ...rest }, ref) => {
   const { t } = useTranslation();
 
   const addLink = close => {
-    const url = urlRef?.current?.inputElement?.value;
-    const text = textRef?.current?.inputElement?.value;
+    const url = urlRef.current?.value;
+    const text = textRef.current?.value;
     if (!url) return;
     close();
     wrapLink(editor, url, text);

@@ -13,6 +13,12 @@ module V1
     typed_attribute :external_id, Types::String.optional
     typed_attribute :external_type, Types::String.optional
     typed_attribute :external_url, Types::Serializer::URL
+    typed_attribute :h5p_embed_url, Types::Serializer::URL.optional.meta(
+      read_only: true,
+      description: "Where to load an H5P activity from. For activities that aren't public, it works only for a few hours."
+    ) do |object, params|
+      H5pService.embed_url(object, params[:current_user])
+    end
     typed_attribute :kind, Types::String.enum("link")
     typed_attribute :minimum_height, Types::String.optional
     typed_attribute :minimum_width, Types::String.optional

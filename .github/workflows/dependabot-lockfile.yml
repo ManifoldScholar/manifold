@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "client/package.json"
+      - "h5p/package.json"
 
 permissions:
   contents: write
@@ -25,14 +26,15 @@ jobs:
         with:
           install_args: "node pnpm"
 
-      - name: "Update lockfile"
-        working-directory: "./client"
-        run: pnpm install --no-frozen-lockfile
+      - name: "Update lockfiles"
+        run: |
+          pnpm --dir client install --no-frozen-lockfile
+          pnpm --dir h5p install --no-frozen-lockfile
 
       - name: "Commit updated lockfile"
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add client/pnpm-lock.yaml
+          git add client/pnpm-lock.yaml h5p/pnpm-lock.yaml
           git diff --staged --quiet || git commit -m "Update pnpm-lock.yaml"
           git push

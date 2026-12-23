@@ -74,6 +74,7 @@
     },
     "oauth": {
       "logging_in": "Logging you in..."
-    }
+    },
+    "h5p_unavailable": "This activity isn't available right now."
   }
 }

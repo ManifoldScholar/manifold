@@ -125,6 +125,9 @@ module V1
       require_terms_and_conditions: Types::Bool,
       google_analytics_enabled: Types::Bool,
       manifold_analytics_enabled: Types::Bool,
+      h5p_url: Types::Serializer::URL.optional.meta(
+        description: "The address of the H5P service, or null if there isn't one."
+      ),
       manifold_version: Types::Hash.schema(
         version: Types::String,
         segments: Types::Array.of(Types::Integer).optional.meta(

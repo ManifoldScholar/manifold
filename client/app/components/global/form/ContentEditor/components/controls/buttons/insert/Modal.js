@@ -2,6 +2,7 @@ import { useId } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import Button from "components/global/atomic/Button";
+import { FormContext } from "contexts";
 import * as Styled from "./styles";
 
 export default function InsertModal({
@@ -52,7 +53,8 @@ export default function InsertModal({
       </Styled.ModalHeader>
       <Styled.ModalBody className="dialog__body">
         <Styled.Form onSubmit={handleSubmit}>
-          {form}
+          {/* These fields aren't part of the form that contains the editor */}
+          <FormContext.Provider value={null}>{form}</FormContext.Provider>
           <Styled.ButtonGroup>
             {typeof onSubmit === "function" && (
               <Button

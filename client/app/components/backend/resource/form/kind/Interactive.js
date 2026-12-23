@@ -1,55 +1,77 @@
-import { PureComponent } from "react";
 import PropTypes from "prop-types";
+import { useTranslation } from "react-i18next";
 import Form from "components/global/form";
-import { withTranslation } from "react-i18next";
+import { useSettings } from "hooks";
+import H5p from "./H5p";
 
-class ResourceFormKindInteractive extends PureComponent {
-  static displayName = "Resource.Form.Kind.Interactive";
+export default function ResourceFormKindInteractive({
+  sourceModel,
+  getModelValue,
+  ...props
+}) {
+  const { t } = useTranslation();
+  const h5pAvailable = !!useSettings()?.attributes?.calculated?.h5pUrl;
+  const isH5p = getModelValue("attributes[subKind]") === "h5p";
+  const fieldProps = { ...props, getModelValue };
 
-  static propTypes = {
-    getModelValue: PropTypes.func,
-    t: PropTypes.func
-  };
-
-  render() {
-    return (
-      <>
-        <Form.TextInput
-          label={this.props.t("resources.new.iframe_url")}
-          name="attributes[externalUrl]"
-          placeholder={this.props.t("resources.new.iframe_url_placeholder")}
-          {...this.props}
-        />
-        <Form.TextInput
-          label={this.props.t("resources.new.min_width")}
-          placeholder={this.props.t("resources.new.min_width_placeholder")}
-          name="attributes[minimumWidth]"
-          instructions={this.props.t("resources.new.width_height_instructions")}
-          {...this.props}
-        />
-        <Form.TextInput
-          label={this.props.t("resources.new.min_height")}
-          placeholder={this.props.t("resources.new.min_height_placeholder")}
-          name="attributes[minimumHeight]"
-          instructions={this.props.t("resources.new.width_height_instructions")}
-          {...this.props}
-        />
-        <Form.SwitchArray
-          name="attributes[iframeAllows]"
+  return (
+    <>
+      {(h5pAvailable || isH5p) && (
+        <Form.Radios
+          name="attributes[subKind]"
+          label={t("resources.h5p.source_label")}
+          defaultValue=""
           options={[
-            {
-              label: this.props.t("resources.new.iframe_allow_fullscreen"),
-              value: "fullscreen"
-            },
-            {
-              label: this.props.t("resources.new.iframe_allow_camera"),
-              value: "camera"
-            }
+            { value: "", label: t("resources.h5p.source_iframe") },
+            { value: "h5p", label: t("resources.h5p.source_h5p") }
           ]}
+          inline
+          wide
         />
-      </>
-    );
-  }
+      )}
+      {isH5p ? (
+        <H5p resource={sourceModel} />
+      ) : (
+        <>
+          <Form.TextInput
+            label={t("resources.new.iframe_url")}
+            name="attributes[externalUrl]"
+            placeholder={t("resources.new.iframe_url_placeholder")}
+            {...fieldProps}
+          />
+          <Form.TextInput
+            label={t("resources.new.min_width")}
+            placeholder={t("resources.new.min_width_placeholder")}
+            name="attributes[minimumWidth]"
+            instructions={t("resources.new.width_height_instructions")}
+            {...fieldProps}
+          />
+          <Form.TextInput
+            label={t("resources.new.min_height")}
+            placeholder={t("resources.new.min_height_placeholder")}
+            name="attributes[minimumHeight]"
+            instructions={t("resources.new.width_height_instructions")}
+            {...fieldProps}
+          />
+        </>
+      )}
+      <Form.SwitchArray
+        name="attributes[iframeAllows]"
+        options={[
+          {
+            label: t("resources.new.iframe_allow_fullscreen"),
+            value: "fullscreen"
+          },
+          { label: t("resources.new.iframe_allow_camera"), value: "camera" }
+        ]}
+      />
+    </>
+  );
 }
 
-export default withTranslation()(ResourceFormKindInteractive);
+ResourceFormKindInteractive.displayName = "Resource.Form.Kind.Interactive";
+
+ResourceFormKindInteractive.propTypes = {
+  sourceModel: PropTypes.object,
+  getModelValue: PropTypes.func.isRequired
+};

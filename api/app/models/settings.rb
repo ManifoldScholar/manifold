@@ -161,6 +161,7 @@ class Settings < ApplicationRecord
       require_terms_and_conditions: Page.by_purpose(:terms_and_conditions).exists?,
       google_analytics_enabled: google_analytics_enabled,
       manifold_analytics_enabled: manifold_analytics_enabled,
+      h5p_url: H5pService.url,
     }
   end
 

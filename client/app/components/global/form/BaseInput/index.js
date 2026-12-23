@@ -36,7 +36,8 @@ export default function BaseInput({
   resetOnMount,
   value: valueProp,
   onChange: onChangeProp,
-  errors: errorsProp
+  errors: errorsProp,
+  ref
 }) {
   const inputRef = useRef(null);
   const timeoutRef = useRef(null);
@@ -109,6 +110,8 @@ export default function BaseInput({
         inputRef.current = input;
         /* eslint-disable-next-line no-param-reassign -- shares the input with the color picker's ref */
         if (colorRef) colorRef.current = input;
+        /* eslint-disable-next-line no-param-reassign -- gives the input to the parent */
+        if (ref) ref.current = input;
       }}
       id={id}
       name={name}
@@ -204,7 +207,8 @@ BaseInput.propTypes = {
   reset: PropTypes.bool,
   resetOnMount: PropTypes.bool,
   onChange: PropTypes.func,
-  errors: PropTypes.array
+  errors: PropTypes.array,
+  ref: PropTypes.object
 };
 
 export { BaseInput as FormBaseInput };

@@ -22,17 +22,17 @@ const ImageButton = ({ icon, size, ...rest }, ref) => {
   const altRef = useRef(null);
 
   const addImage = close => {
-    const url = urlRef?.current?.inputElement?.value;
+    const url = urlRef.current?.value;
     if (!url) return;
-    const alt = altRef?.current?.inputElement?.value;
+    const alt = altRef.current?.value;
     close();
     return insertImage(editor, url, alt);
   };
 
   const updateImage = attrs => close => {
-    const url = urlRef?.current?.inputElement?.value ?? attrs.src;
+    const url = urlRef.current?.value ?? attrs.src;
     if (!url) return;
-    const alt = altRef?.current?.inputElement?.value;
+    const alt = altRef.current?.value;
     close();
     Transforms.setNodes(editor, {
       htmlAttrs: { ...attrs, src: url, alt }
