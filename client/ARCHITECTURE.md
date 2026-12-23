@@ -419,6 +419,10 @@ The app exposes a global notification system through [`NotificationProvider`](./
 
 Only when you need a return value other than `{ success: true, result }`, `{ errors }` or a redirect. For several intents on one route, use `intentAction`. Use `unauthorizedError()` for auth gating, which keeps response shapes consistent with `formAction` and `intentAction`.
 
+### The exception: autosave
+
+[`useAutosave`](./app/hooks/useAutosave/index.js), which saves the text section editor's drafts, calls the API directly instead of submitting to a route action. When a submission can't reach the server, React Router replaces the page with its error boundary, and autosave exists for the moment the connection drops. It keeps each change in `localStorage` until the API confirms it. Don't copy this for ordinary writes.
+
 ### Opting out of revalidation
 
 When an action shouldn't reload every loader on the page, export `shouldRevalidate` from the route. It receives the submitted `json`, so it can skip specific intents. For example, the content-block drawer skips the reload after a delete, because the drawer is about to close:

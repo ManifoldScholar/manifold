@@ -13,7 +13,8 @@ export default function DrawerButtons({
   disableSubmit = false,
   onSaveClick,
   onSaveAndCloseClick,
-  saveRef
+  saveRef,
+  children
 }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -63,6 +64,7 @@ export default function DrawerButtons({
           <span>{t("actions.cancel")}</span>
         </button>
       )}
+      {children}
     </Styled.ButtonGroup>
   );
 }
@@ -72,5 +74,6 @@ DrawerButtons.propTypes = {
   cancelUrl: PropTypes.string,
   onCancelClick: PropTypes.func,
   submitLabel: PropTypes.string,
-  disableSubmit: PropTypes.bool
+  disableSubmit: PropTypes.bool,
+  children: PropTypes.node
 };

@@ -10,6 +10,7 @@ class TextSection < ApplicationRecord
   include FriendlyId
   include Metadata
   include HasKeywordSearch
+  include KeepsBodyVersions
   include SearchIndexable
   include SerializedAbilitiesFor
   include SoftDeletionSupport
@@ -56,6 +57,7 @@ class TextSection < ApplicationRecord
            dependent: :destroy,
            inverse_of: :text_sections
   has_many :ingestions, dependent: :nullify, inverse_of: :text_section
+  has_many :drafts, class_name: "TextSectionDraft", dependent: :delete_all, inverse_of: :text_section
 
   attribute :body_json, :indifferent_hash
 

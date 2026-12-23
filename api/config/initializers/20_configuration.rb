@@ -18,6 +18,9 @@ m.api_url ||= ENV["CLIENT_BROWSER_API_URL"] || m.url
 m.mammoth_path ||= ENV["MAMMOTH_PATH"] || Rails.root.join("..", "client/node_modules/mammoth/bin/mammoth")
 m.private_key ||= ENV["PRIVATE_KEY"] || OpenSSL::PKey::RSA.new(2048)
 
+# How many versions of each text section's body to keep. See TextSectionVersion.
+m.text_versions_kept = ENV["TEXT_VERSIONS_KEPT"].presence || 25
+
 m.url_options = {
   protocol: m.protocol,
   host: m.domain

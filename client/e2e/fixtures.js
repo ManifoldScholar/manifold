@@ -21,4 +21,22 @@ export async function logIn(page, name) {
     .toContain("authToken");
 }
 
+/** Opens one of The Whale's sections in the editor. Returns the editor's URL. */
+export async function openEditor(page, name) {
+  await page.goto("/projects/moby-dick");
+  const read = await page
+    .locator('a[href*="/read/"]')
+    .first()
+    .getAttribute("href");
+  const textId = read.split("/read/")[1].split("/")[0];
+  await page.goto(`/backend/projects/text/${textId}/sections`);
+  await page
+    .getByRole("listitem")
+    .filter({ hasText: name })
+    .locator('a[href$="/edit"]')
+    .click();
+  await expect(page.locator("#content-editable")).toBeVisible();
+  return page.url();
+}
+
 export { expect };

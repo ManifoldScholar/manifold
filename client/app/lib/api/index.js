@@ -17,6 +17,8 @@ export { default as projectsAPI } from "./resources/projects";
 export { default as projectExportationsAPI } from "./resources/projectExportations";
 export { default as resourcesAPI } from "./resources/resources";
 export { default as sectionsAPI } from "./resources/sections";
+export { default as sectionDraftsAPI } from "./resources/sectionDrafts";
+export { default as sectionVersionsAPI } from "./resources/sectionVersions";
 export { default as settingsAPI } from "./resources/settings";
 export { default as statisticsAPI } from "./resources/statistics";
 export { default as subjectsAPI } from "./resources/subjects";
