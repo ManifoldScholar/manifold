@@ -49,7 +49,7 @@ jobs:
 
       - name: Create rc release PR
         if: steps.flip.outputs.changed == 'true'
-        uses: googleapis/release-please-action@v4
+        uses: googleapis/release-please-action@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           target-branch: beta
